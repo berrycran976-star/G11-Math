@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 11: Methods of Differentiation — Grade 11 Maths</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans Myanmar', system-ui, -apple-system, sans-serif;
+      background-color: #0b1120;
+      color: #e2e8f0;
+    }
+    .font-mono-math {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .formula-card {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.65));
+      border: 1px solid rgba(167, 139, 250, 0.25);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .formula-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(167, 139, 250, 0.55);
+      box-shadow: 0 10px 24px -8px rgba(139, 92, 246, 0.25);
+    }
+    #calc-3d-canvas {
+      cursor: grab;
+      touch-action: none;
+    }
+    #calc-3d-canvas:active {
+      cursor: grabbing;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-violet-500/30 selection:text-violet-200">
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 text-sm font-extrabold text-white shadow-lg shadow-violet-500/20">
+          Ch 11
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="rounded-md border border-violet-500/30 bg-violet-500/10 px-2 py-0.5 text-[11px] font-semibold text-violet-300">Functions &amp; Calculus • Book pp. 302–332</span>
+            <span class="text-[11px] text-slate-400">PDF pp. 314–344</span>
+          </div>
+          <h1 class="mt-0.5 text-sm font-bold tracking-tight text-white sm:text-base">
+            Methods of Differentiation (Limits, Derivatives &amp; Implicit)
+          </h1>
+        </div>
+      </div>
+
+      <nav class="flex flex-wrap items-center gap-1.5 text-xs">
+        <a href="#concepts-sec" class="rounded-lg bg-slate-800/90 px-2.5 py-1.5 font-medium text-slate-200 hover:bg-violet-500/20 hover:text-violet-300 transition">၁။ Concepts</a>
+        <a href="#visual-3d-sec" class="rounded-lg bg-slate-800/90 px-2.5 py-1.5 font-medium text-slate-200 hover:bg-violet-500/20 hover:text-violet-300 transition">၂။ 3D Secant→Tangent</a>
+        <a href="#lab-sec" class="rounded-lg bg-slate-800/90 px-2.5 py-1.5 font-medium text-slate-200 hover:bg-violet-500/20 hover:text-violet-300 transition">၃။ Tangent Lab</a>
+        <a href="#formulas-sec" class="rounded-lg bg-violet-500/20 border border-violet-500/40 px-2.5 py-1.5 font-semibold text-violet-300 hover:bg-violet-500/30 transition">၄။ Formulas</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl space-y-8 px-4 py-6 sm:px-6">
+    <!-- Hero Overview Banner -->
+    <section class="glass-card relative overflow-hidden rounded-2xl p-5 sm:p-7">
+      <div class="grid gap-6 lg:grid-cols-3 lg:items-center">
+        <div class="lg:col-span-2 space-y-3">
+          <p class="text-xs font-semibold uppercase tracking-wider text-violet-400">Grade 11 Mathematics — Conceptual Article</p>
+          <h2 class="text-xl font-extrabold text-white sm:text-2xl">
+            ကန့်သတ်တန်ဖိုးများ နှင့် ဒီဖရန်ရှယ်ပြုခြင်း (Limits &amp; Differentiation)
+          </h2>
+          <p class="text-sm leading-relaxed text-slate-300">
+            Calculus ၏ အခြေခံအုတ်မြစ်ဖြစ်သော <strong class="text-violet-300">Limits နှင့် Continuity</strong> မှစတင်၍ First Principles (<em>h</em> → 0) ဖြင့် Derivative ရှာနည်း၊ <strong class="text-sky-300">Power, Product, Quotient &amp; Chain Rules</strong>၊ မျဉ်းကွေးပေါ်ရှိ <strong class="text-emerald-300">Tangent &amp; Normal</strong> ညီမျှခြင်းများနှင့် <strong class="text-amber-300">Implicit Differentiation</strong> တို့ကို ဤနောက်ဆုံးအခန်းတွင် လေ့လာရမည်။
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1 text-xs">
+            <span class="rounded-full border border-slate-700 bg-slate-900/90 px-3 py-1 text-slate-300">11.1 Limits &amp; Continuity</span>
+            <span class="rounded-full border border-slate-700 bg-slate-900/90 px-3 py-1 text-slate-300">11.2 First Principles</span>
+            <span class="rounded-full border border-slate-700 bg-slate-900/90 px-3 py-1 text-slate-300">11.3 Rules, Tangents &amp; Higher-Order</span>
+            <span class="rounded-full border border-slate-700 bg-slate-900/90 px-3 py-1 text-slate-300">11.4 Implicit Differentiation</span>
+          </div>
+        </div>
+
+        <!-- SVG Concept Map -->
+        <div class="rounded-xl border border-slate-800 bg-slate-950/90 p-4">
+          <p class="mb-2 text-center text-[11px] font-semibold uppercase tracking-wider text-slate-400">Calculus Progression Map</p>
+          <svg viewBox="0 0 300 220" class="w-full h-auto" aria-label="Chapter 11 Calculus Map">
+            <defs>
+              <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa" />
+              </marker>
+            </defs>
+            <rect x="25" y="10" width="250" height="36" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
+            <text x="150" y="32" text-anchor="middle" fill="#e2e8f0" font-size="11.5" font-weight="600">11.1 Limits &amp; Continuity (LHL = RHL = f(a))</text>
+
+            <line x1="150" y1="46" x2="150" y2="68" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arrow-violet)" />
+
+            <rect x="25" y="70" width="250" height="40" rx="8" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5" />
+            <text x="150" y="88" text-anchor="middle" fill="#ddd6fe" font-size="11" font-weight="600">11.2 Derivative: lim(h→0) [f(x+h)-f(x)]/h</text>
+            <text x="150" y="103" text-anchor="middle" fill="#94a3b8" font-size="9.5">Secant Slope → Instantaneous Tangent Slope</text>
+
+            <line x1="150" y1="110" x2="150" y2="132" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arrow-violet)" />
+
+            <rect x="15" y="134" width="270" height="72" rx="8" fill="#06281e" stroke="#34d399" stroke-width="1.5" />
+            <text x="150" y="154" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="700">11.3–11.4 Rules &amp; Applications</text>
+            <text x="150" y="172" text-anchor="middle" fill="#e2e8f0" font-size="10">Power • Product • Quotient • Chain • Implicit</text>
+            <text x="150" y="190" text-anchor="middle" fill="#fcd34d" font-size="10">Tangent: m_T = f'(x₀)  |  Normal: m_N = -1/m_T</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Conceptual Notes -->
+    <section id="concepts-sec" class="space-y-4">
+      <h2 class="text-lg font-bold text-white sm:text-xl flex items-center gap-2">
+        <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-violet-500/20 text-xs font-bold text-violet-300">၁</span>
+        အဓိကသဘောတရား ရှင်းလင်းချက်များ (Conceptual Notes)
+      </h2>
+
+      <div class="grid gap-4 md:grid-cols-2">
+        <!-- Concept 11.1 -->
+        <article class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md bg-sky-500/15 px-2.5 py-1 text-xs font-semibold text-sky-300">11.1 Limits &amp; Continuity</span>
+            <span class="text-xs text-slate-400">Book pp. 302–312</span>
+          </div>
+          <h3 class="text-base font-bold text-white">Limit ဖြစ်တည်မှု နှင့် Continuity (ဆက်တိုက်ဖြစ်မှု)</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            <em>x</em> သည် <em>a</em> သို့ ဘယ်ဘက် (<em>a</em><sup>-</sup>) နှင့် ညာဘက် (<em>a</em><sup>+</sup>) မှ ချဉ်းကပ်ရာတွင် ရရှိသောတန်ဖိုး ၂ ခု တူညီမှသာ <strong>Limit ရှိသည်</strong>။
+          </p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs text-slate-300 space-y-1.5">
+            <p>• <strong>Continuous at <em>x</em> = <em>a</em>:</strong> (၁) <em>f</em>(<em>a</em>) ရှိရမည် (၂) Limit ရှိရမည် (၃) <strong>lim<sub><em>x</em>→<em>a</em></sub> <em>f</em>(<em>x</em>) = <em>f</em>(<em>a</em>)</strong> ဖြစ်ရမည်။</p>
+            <p>• 0/0 ပုံစံထွက်လျှင် ဆခွဲကိန်းခွဲ၍ (Factoring) သို့မဟုတ် Conjugate မြှောက်၍ ချေဖျက်ပါ။</p>
+          </div>
+        </article>
+
+        <!-- Concept 11.2 -->
+        <article class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md bg-violet-500/15 px-2.5 py-1 text-xs font-semibold text-violet-300">11.2 First Principles</span>
+            <span class="text-xs text-slate-400">Book pp. 312–316</span>
+          </div>
+          <h3 class="text-base font-bold text-white">Definition ဖြင့် Derivative ရှာခြင်း (<em>h</em> → 0)</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            အမှတ် <em>P</em>(<em>x</em>, <em>f</em>(<em>x</em>)) နှင့် <em>Q</em>(<em>x</em>+<em>h</em>, <em>f</em>(<em>x</em>+<em>h</em>)) ကို ဆက်သော <strong>Secant Line</strong> ၏ Slope တွင် <em>h</em> → 0 ချဉ်းကပ်လိုက်ပါက <strong>Tangent Line ၏ Slope</strong> ဖြစ်လာသည်။
+          </p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs text-slate-300 space-y-1.5">
+            <p class="font-mono-math text-violet-300 font-semibold">f'(x) = lim(h→0) [ f(x + h) - f(x) ] / h</p>
+          </div>
+        </article>
+
+        <!-- Concept 11.3 -->
+        <article class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md bg-emerald-500/15 px-2.5 py-1 text-xs font-semibold text-emerald-300">11.3 Rules, Tangents &amp; Normals</span>
+            <span class="text-xs text-slate-400">Book pp. 316–326</span>
+          </div>
+          <h3 class="text-base font-bold text-white">Differentiation Rules နှင့် Tangent / Normal</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            Power, Product, Quotient နှင့် Chain Rules များဖြင့် <em>f</em>'(<em>x</em>) ကို လျင်မြန်စွာ ရှာနိုင်သည်။ <em>f</em>'(<em>x</em><sub>0</sub>) သည် (<em>x</em><sub>0</sub>, <em>y</em><sub>0</sub>) ရှိ <strong>Tangent Slope (<em>m</em><sub>T</sub>)</strong> ဖြစ်သည်။
+          </p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs text-slate-300 space-y-1.5">
+            <p>• <strong>Normal Line:</strong> Tangent နှင့် 90° ထောင့်မတ်ကျ၍ <strong><em>m</em><sub>N</sub> = -1 / <em>m</em><sub>T</sub></strong> ဖြစ်သည်။</p>
+            <p>• <strong>Higher-Order:</strong> <em>f</em>'(<em>x</em>) ကို ထပ်မံ Differentiate လုပ်လျှင် <em>f</em>''(<em>x</em>) = <em>d</em><sup>2</sup><em>y</em>/<em>dx</em><sup>2</sup> ရသည်။</p>
+          </div>
+        </article>
+
+        <!-- Concept 11.4 -->
+        <article class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md bg-amber-500/15 px-2.5 py-1 text-xs font-semibold text-amber-300">11.4 Implicit Differentiation</span>
+            <span class="text-xs text-slate-400">Book pp. 326–332</span>
+          </div>
+          <h3 class="text-base font-bold text-white">Implicit Differentiation (<em>y</em> ကို ခွဲမထုတ်နိုင်သောအခါ)</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            <em>x</em><sup>2</sup> + <em>y</em><sup>2</sup> = 25 သို့မဟုတ် <em>x</em><sup>3</sup> + <em>y</em><sup>3</sup> = 3<em>xy</em> ကဲ့သို့ <em>y</em> = <em>f</em>(<em>x</em>) ပုံစံ ခွဲမထုတ်ဘဲ နှစ်ဖက်စလုံးကို <em>x</em> နှင့် တိုက်ရိုက် Differentiate လုပ်နည်းဖြစ်သည်။
+          </p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs text-slate-300 space-y-1.5">
+            <p>• <strong>အဓိကစည်းကမ်း:</strong> <em>y</em> ပါသောကိန်းတိုင်းကို <em>y</em> နှင့်အရင် Differentiate လုပ်ပြီး နောက်မှ <strong><em>dy</em>/<em>dx</em></strong> ကို မြှောက်ပေးပါ (ဥပမာ <em>d</em>/<em>dx</em>(<em>y</em><sup>3</sup>) = 3<em>y</em><sup>2</sup> · <em>dy</em>/<em>dx</em>)။</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 2: Focused 3D Visual Explorer -->
+    <section id="visual-3d-sec" class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-white sm:text-xl flex items-center gap-2">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-violet-500/20 text-xs font-bold text-violet-300">၂</span>
+            3D Secant-to-Tangent Limit &amp; Normal Visualizer
+          </h2>
+          <p class="mt-1 text-xs sm:text-sm text-slate-400">
+            <em>h</em> Slider ကို 0 ဘက်သို့ ရွှေ့ကြည့်ပါ။ <strong class="text-amber-300">Secant Line (PQ)</strong> သည် <strong class="text-sky-300">Tangent Line</strong> အဖြစ်သို့ တဖြည်းဖြည်း ပြောင်းလဲကပ်သွားပုံကို 3D ဖြင့် မြင်နိုင်ပါသည်။
+          </p>
+        </div>
+      </div>
+
+      <div class="grid gap-4 lg:grid-cols-4">
+        <div class="relative lg:col-span-3 h-72 sm:h-80 overflow-hidden rounded-xl border border-slate-800 bg-slate-950">
+          <canvas id="calc-3d-canvas" class="h-full w-full block"></canvas>
+          <div class="pointer-events-none absolute left-3 top-3 flex flex-wrap gap-2 text-[11px]">
+            <span class="rounded border border-sky-500/40 bg-slate-900/90 px-2 py-0.5 text-sky-300">― Tangent</span>
+            <span class="rounded border border-amber-500/40 bg-slate-900/90 px-2 py-0.5 text-amber-300">― Secant (PQ)</span>
+            <span class="rounded border border-rose-500/40 bg-slate-900/90 px-2 py-0.5 text-rose-300">― Normal (90°)</span>
+          </div>
+          <button id="reset-3d-view" type="button" class="absolute bottom-3 right-3 rounded-lg border border-slate-700 bg-slate-900/90 px-2.5 py-1 text-[11px] font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">
+            View ပြန်ချိန်ရန်
+          </button>
+        </div>
+
+        <!-- Sliders & Readouts -->
+        <div class="flex flex-col justify-between rounded-xl border border-slate-800 bg-slate-950/90 p-4 space-y-3">
+          <div class="space-y-3">
+            <div>
+              <div class="flex justify-between text-xs"><span class="text-slate-300">Point x₀</span><span id="c11-x0" class="font-mono-math text-emerald-300 font-bold">1.0</span></div>
+              <input id="sl-x0" type="range" min="-2" max="2" step="0.5" value="1" class="w-full accent-emerald-400 cursor-pointer" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs"><span class="text-slate-300">Step h (Δx → 0)</span><span id="c11-h" class="font-mono-math text-amber-300 font-bold">1.50</span></div>
+              <input id="sl-h" type="range" min="0.05" max="2.0" step="0.05" value="1.5" class="w-full accent-amber-400 cursor-pointer" />
+            </div>
+
+            <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-3 space-y-1.5 text-xs">
+              <div class="text-[11px] text-slate-400">Curve: f(x) = 0.4 x²</div>
+              <div class="flex justify-between">
+                <span class="text-amber-300">Secant Slope:</span>
+                <span id="out-msec" class="font-mono-math font-bold text-amber-300">1.40</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-sky-300">Tangent f'(x₀):</span>
+                <span id="out-mtan" class="font-mono-math font-bold text-sky-300">0.80</span>
+              </div>
+              <div class="flex justify-between border-t border-slate-800 pt-1">
+                <span class="text-rose-300">Normal m_N:</span>
+                <span id="out-mnorm" class="font-mono-math font-bold text-rose-300">-1.25</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Derivative, Tangent & Normal Lab -->
+    <section id="lab-sec" class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+      <div>
+        <h2 class="text-lg font-bold text-white sm:text-xl flex items-center gap-2">
+          <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500/20 text-xs font-bold text-emerald-300">၃</span>
+          Interactive Derivative, Tangent &amp; Normal Equation Lab
+        </h2>
+        <p class="mt-1 text-xs sm:text-sm text-slate-400">
+          <em>f</em>(<em>x</em>) = <em>ax</em><sup>3</sup> + <em>bx</em><sup>2</sup> + <em>cx</em> + <em>d</em> နှင့် အမှတ် <em>x</em><sub>0</sub> ကို ထည့်၍ <em>f</em>'(<em>x</em>), <em>f</em>''(<em>x</em>), Tangent နှင့် Normal ညီမျှခြင်းများကို စစ်ဆေးပါ။
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 sm:grid-cols-5">
+        <label class="rounded-xl border border-slate-800 bg-slate-950/80 p-2.5 text-xs">
+          <span class="block text-slate-400 mb-1">a (x³)</span>
+          <input id="d-a" type="number" value="1" class="w-full rounded bg-slate-900 border border-slate-700 px-2 py-1 font-mono-math text-white" />
+        </label>
+        <label class="rounded-xl border border-slate-800 bg-slate-950/80 p-2.5 text-xs">
+          <span class="block text-slate-400 mb-1">b (x²)</span>
+          <input id="d-b" type="number" value="-2" class="w-full rounded bg-slate-900 border border-slate-700 px-2 py-1 font-mono-math text-white" />
+        </label>
+        <label class="rounded-xl border border-slate-800 bg-slate-950/80 p-2.5 text-xs">
+          <span class="block text-slate-400 mb-1">c (x)</span>
+          <input id="d-c" type="number" value="3" class="w-full rounded bg-slate-900 border border-slate-700 px-2 py-1 font-mono-math text-white" />
+        </label>
+        <label class="rounded-xl border border-slate-800 bg-slate-950/80 p-2.5 text-xs">
+          <span class="block text-slate-400 mb-1">d (const)</span>
+          <input id="d-d" type="number" value="1" class="w-full rounded bg-slate-900 border border-slate-700 px-2 py-1 font-mono-math text-white" />
+        </label>
+        <label class="col-span-2 sm:col-span-1 rounded-xl border border-violet-500/40 bg-violet-500/10 p-2.5 text-xs">
+          <span class="block font-semibold text-violet-300 mb-1">Point x₀</span>
+          <input id="d-x0" type="number" value="2" class="w-full rounded bg-slate-900 border border-violet-500/40 px-2 py-1 font-mono-math font-bold text-violet-300" />
+        </label>
+      </div>
+
+      <div id="deriv-out" class="rounded-xl border border-slate-800 bg-slate-950/90 p-4 grid gap-3 sm:grid-cols-2 font-mono-math text-xs sm:text-sm"></div>
+    </section>
+
+    <!-- Section 4: Complete Formula Collection -->
+    <section id="formulas-sec" class="space-y-4">
+      <div>
+        <h2 class="text-lg font-bold text-white sm:text-xl flex items-center gap-2">
+          <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-violet-500/20 text-xs font-bold text-violet-300">၄</span>
+          အခန်း (၁၁) Formula အစုအဝေး (Formula Collection)
+        </h2>
+        <p class="mt-1 text-xs sm:text-sm text-slate-400">
+          Ex 11.1 မှ Ex 11.5 အထိ Differentiation ပုစ္ဆာများတွင် အသုံးပြုရမည့် Calculus Formula များကို စုစည်းပေးထားပါသည်။
+        </p>
+      </div>
+
+      <div id="formula-grid" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-xl border border-emerald-500/40 bg-slate-900/95 px-4 py-2 text-xs font-medium text-emerald-300 opacity-0 shadow-xl transition-all duration-300"></div>
+
+  <script>
+    // ==========================================
+    // 1. FORMULA COLLECTION
+    // ==========================================
+    const FORMULAS = [
+      {
+        tag: "11.1 Continuity",
+        title: "Continuity စစ်ဆေးချက်",
+        formula: "lim(x→a⁻) f(x) = lim(x→a⁺) f(x) = f(a)",
+        note: "LHL, RHL နှင့် f(a) တန်ဖိုး ၃ ခုလုံး ရှိပြီး တူညီမှသာ Continuous ဖြစ်သည်။",
+        copyText: "Continuous at x = a iff lim_{x->a-} f(x) = lim_{x->a+} f(x) = f(a)"
+      },
+      {
+        tag: "11.2 First Principles",
+        title: "Definition ဖြင့် Derivative ရှာနည်း",
+        formula: "f'(x) = lim(h→0) [ f(x + h) - f(x) ] / h",
+        note: "Ex 11.3 တွင် 'differentiate from first principles / by definition' ဟုမေးလျှင် ဤပုံသေနည်းကို သုံးပါ။",
+        copyText: "f'(x) = lim_{h->0} [f(x + h) - f(x)] / h"
+      },
+      {
+        tag: "11.3 Power Rule",
+        title: "Constant & Power Rule",
+        formula: "d/dx(c) = 0   |   d/dx(xⁿ) = n·xⁿ⁻¹",
+        note: "ပါဝါကို ရှေ့ချမြှောက်ပြီး ပါဝါထဲမှ 1 နှုတ်ပါ။",
+        copyText: "d/dx(c) = 0; d/dx(x^n) = n * x^(n-1)"
+      },
+      {
+        tag: "11.3 Product Rule",
+        title: "မြှောက်လဒ် Derivative (Product Rule)",
+        formula: "d/dx(u·v) = u·(dv/dx) + v·(du/dx)",
+        note: "ပထမတစ်ခုထား ဒုတိယကို Diff + ဒုတိယထား ပထမကို Diff။",
+        copyText: "Product Rule: d/dx(u*v) = u*(dv/dx) + v*(du/dx)"
+      },
+      {
+        tag: "11.3 Quotient Rule",
+        title: "စားလဒ် Derivative (Quotient Rule)",
+        formula: "d/dx(u / v) = [ v·(du/dx) - u·(dv/dx) ] / v²",
+        note: "အောက်ခြေ v ကို အရင်ထားပြီး v·u' - u·v' ဖြစ်သည် (အနှုတ်ဖြစ်၍ အစဉ်မမှားစေနှင့်)။",
+        copyText: "Quotient Rule: d/dx(u/v) = [v*(du/dx) - u*(dv/dx)] / v^2"
+      },
+      {
+        tag: "11.3 Chain Rule",
+        title: "Chain Rule & Generalized Power",
+        formula: "dy/dx = (dy/du)·(du/dx)  |  d/dx(uⁿ) = n·uⁿ⁻¹·u'",
+        note: "အပြင် Function ကို အရင် Diff လုပ်ပြီး အတွင်း Function ၏ Derivative (u') နှင့် ပြန်မြှောက်ပါ။",
+        copyText: "Chain Rule: dy/dx = (dy/du) * (du/dx); d/dx(u^n) = n * u^(n-1) * u'"
+      },
+      {
+        tag: "11.3 Tangent & Normal",
+        title: "Tangent နှင့် Normal ညီမျှခြင်းများ",
+        formula: "y - y₀ = m_T(x - x₀)   |   m_N = -1 / m_T",
+        note: "m_T = f'(x₀) ဖြစ်ပြီး m_T = 0 ဖြစ်လျှင် Tangent သည် Horizontal, Normal သည် Vertical (x = x₀) ဖြစ်သည်။",
+        copyText: "Tangent: y - y0 = m_T(x - x0), m_T = f'(x0); Normal slope m_N = -1 / m_T"
+      },
+      {
+        tag: "11.3 Higher-Order",
+        title: "Second & nth Derivatives",
+        formula: "f''(x) = d²y/dx² = d/dx[ f'(x) ]",
+        note: "dy/dx ကို ထပ်မံ Differentiate လုပ်ခြင်းဖြင့် Second Derivative ကို ရသည်။",
+        copyText: "Second Derivative: f''(x) = d^2y/dx^2 = d/dx[f'(x)]"
+      },
+      {
+        tag: "11.4 Implicit",
+        title: "Implicit Differentiation",
+        formula: "d/dx(yⁿ) = n·yⁿ⁻¹ · (dy/dx)",
+        note: "y ပါသော Term တိုင်းကို Diff လုပ်ပြီးတိုင်း dy/dx မြှောက်ထည့်၍ နောက်ဆုံးတွင် dy/dx ကို ဘုံထုတ်ရှင်းပါ။",
+        copyText: "Implicit Differentiation: d/dx(y^n) = n * y^(n-1) * (dy/dx)"
+      }
+    ];
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0", "translate-y-4");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-4");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 2200);
+    }
+
+    function copyTextSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast("Formula ကို Copy ကူးပြီးပါပြီ!");
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Formula ကို Copy ကူးပြီးပါပြီ!");
+      } catch (err) {
+        showToast("Copy ကူး၍ မရပါ");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function renderFormulas() {
+      const grid = document.getElementById("formula-grid");
+      if (!grid) return;
+      grid.innerHTML = FORMULAS.map((f, idx) => `
+        <div class="formula-card flex flex-col justify-between rounded-2xl p-4 space-y-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-md bg-violet-500/15 px-2 py-0.5 text-[11px] font-semibold text-violet-300">${f.tag}</span>
+              <button type="button" data-copy-idx="${idx}" class="copy-formula-btn rounded-md border border-slate-700 bg-slate-900/80 px-2 py-0.5 text-[11px] text-slate-300 hover:border-violet-500/50 hover:text-white transition">
+                Copy
+              </button>
+            </div>
+            <h3 class="text-sm font-bold text-white">${f.title}</h3>
+            <div class="rounded-lg border border-slate-800 bg-slate-950/90 px-3 py-2 font-mono-math text-xs sm:text-sm font-semibold text-violet-300 overflow-x-auto">
+              ${f.formula}
+            </div>
+          </div>
+          <p class="text-xs leading-relaxed text-slate-400">${f.note}</p>
+        </div>
+      `).join("");
+
+      grid.querySelectorAll(".copy-formula-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.getAttribute("data-copy-idx"));
+          if (FORMULAS[i]) copyTextSafe(FORMULAS[i].copyText);
+        });
+      });
+    }
+
+    // ==========================================
+    // 2. INTERACTIVE DERIVATIVE & TANGENT LAB
+    // ==========================================
+    function fmt(n) {
+      return Number.isInteger(n) ? String(n) : n.toFixed(2).replace(/\.?0+$/, "");
+    }
+
+    function updateDerivLab() {
+      const a = parseFloat(document.getElementById("d-a").value) || 0;
+      const b = parseFloat(document.getElementById("d-b").value) || 0;
+      const c = parseFloat(document.getElementById("d-c").value) || 0;
+      const d = parseFloat(document.getElementById("d-d").value) || 0;
+      const x0 = parseFloat(document.getElementById("d-x0").value) || 0;
+
+      const y0 = a * x0 * x0 * x0 + b * x0 * x0 + c * x0 + d;
+      const mT = 3 * a * x0 * x0 + 2 * b * x0 + c;
+      const cTan = y0 - mT * x0;
+
+      const f1Str = `${3 * a}x² ${2 * b >= 0 ? "+" : "-"} ${Math.abs(2 * b)}x ${c >= 0 ? "+" : "-"} ${Math.abs(c)}`;
+      const f2Str = `${6 * a}x ${2 * b >= 0 ? "+" : "-"} ${Math.abs(2 * b)}`;
+      const tanEq = `y = ${fmt(mT)}x ${cTan >= 0 ? "+" : "-"} ${fmt(Math.abs(cTan))}`;
+
+      let normEq = "";
+      if (Math.abs(mT) < 1e-9) {
+        normEq = `x = ${fmt(x0)} (Vertical)`;
+      } else {
+        const mN = -1 / mT;
+        const cNorm = y0 - mN * x0;
+        normEq = `y = ${fmt(mN)}x ${cNorm >= 0 ? "+" : "-"} ${fmt(Math.abs(cNorm))}`;
+      }
+
+      document.getElementById("deriv-out").innerHTML = `
+        <div class="space-y-1">
+          <div class="text-slate-400 text-xs">1st &amp; 2nd Derivatives</div>
+          <div class="text-violet-300 font-bold">f'(x) = ${f1Str}</div>
+          <div class="text-indigo-300">f''(x) = ${f2Str}</div>
+        </div>
+        <div class="space-y-1">
+          <div class="text-slate-400 text-xs">At Point (${fmt(x0)}, ${fmt(y0)})</div>
+          <div class="text-sky-300 font-bold">Tangent: ${tanEq}</div>
+          <div class="text-rose-300">Normal: ${normEq}</div>
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // 3. 3D SECANT-TO-TANGENT VISUALIZER (THREE.JS)
+    // ==========================================
+    let x0Val = 1.0;
+    let hVal = 1.5;
+
+    function init3DCalc() {
+      const canvas = document.getElementById("calc-3d-canvas");
+      if (!canvas || typeof THREE === "undefined") return;
+
+      const parent = canvas.parentElement;
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+
+      let camTheta = 0.35;
+      let camPhi = 1.1;
+      let camRadius = 9.5;
+
+      function updateCamera() {
+        camera.position.x = camRadius * Math.sin(camPhi) * Math.sin(camTheta);
+        camera.position.y = camRadius * Math.cos(camPhi);
+        camera.position.z = camRadius * Math.sin(camPhi) * Math.cos(camTheta);
+        camera.lookAt(0.5, 1.0, 0);
+      }
+      updateCamera();
+
+      function resize() {
+        const w = parent.clientWidth || 600;
+        const h = parent.clientHeight || 320;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+      const dirLight = new THREE.DirectionalLight(0xa78bfa, 0.9);
+      dirLight.position.set(5, 10, 6);
+      scene.add(dirLight);
+
+      const grid = new THREE.GridHelper(10, 10, 0x334155, 0x1e293b);
+      scene.add(grid);
+
+      const fn = (x) => 0.4 * x * x;
+      const dfn = (x) => 0.8 * x;
+
+      // Static parabola curve
+      const curvePts = [];
+      for (let x = -3.2; x <= 3.8; x += 0.1) {
+        curvePts.push(new THREE.Vector3(x, fn(x), 0));
+      }
+      const curveMesh = new THREE.Mesh(
+        new THREE.TubeGeometry(new THREE.CatmullRomCurve3(curvePts), 80, 0.055, 10, false),
+        new THREE.MeshStandardMaterial({ color: 0xa78bfa, emissive: 0x7c3aed, emissiveIntensity: 0.35 })
+      );
+      scene.add(curveMesh);
+
+      const dynGroup = new THREE.Group();
+      scene.add(dynGroup);
+
+      function makeLineTube(p1, p2, colorHex, rad = 0.035) {
+        return new THREE.Mesh(
+          new THREE.TubeGeometry(new THREE.LineCurve3(p1, p2), 8, rad, 8, false),
+          new THREE.MeshStandardMaterial({ color: colorHex, emissive: colorHex, emissiveIntensity: 0.35 })
+        );
+      }
+
+      function rebuildCalc3D() {
+        while (dynGroup.children.length > 0) {
+          const obj = dynGroup.children[0];
+          dynGroup.remove(obj);
+          if (obj.geometry) obj.geometry.dispose();
+        }
+
+        const y0 = fn(x0Val);
+        const x1 = x0Val + hVal;
+        const y1 = fn(x1);
+        const mTan = dfn(x0Val);
+        const mSec = (y1 - y0) / hVal;
+
+        // Points P and Q
+        const P = new THREE.Vector3(x0Val, y0, 0);
+        const Q = new THREE.Vector3(x1, y1, 0);
+        const pDot = new THREE.Mesh(new THREE.SphereGeometry(0.13, 16, 16), new THREE.MeshBasicMaterial({ color: 0x34d399 }));
+        pDot.position.copy(P);
+        const qDot = new THREE.Mesh(new THREE.SphereGeometry(0.12, 16, 16), new THREE.MeshBasicMaterial({ color: 0xfbbf24 }));
+        qDot.position.copy(Q);
+        dynGroup.add(pDot, qDot);
+
+        // Tangent line through P
+        const dx = 1.8;
+        dynGroup.add(makeLineTube(
+          new THREE.Vector3(x0Val - dx, y0 - mTan * dx, 0),
+          new THREE.Vector3(x0Val + dx, y0 + mTan * dx, 0),
+          0x38bdf8, 0.04
+        ));
+
+        // Secant line through P and Q
+        dynGroup.add(makeLineTube(
+          new THREE.Vector3(x0Val - dx, y0 - mSec * dx, 0.02),
+          new THREE.Vector3(x0Val + dx, y0 + mSec * dx, 0.02),
+          0xfbbf24, 0.035
+        ));
+
+        // Normal line through P
+        if (Math.abs(mTan) < 1e-6) {
+          dynGroup.add(makeLineTube(
+            new THREE.Vector3(x0Val, y0 - 1.5, 0),
+            new THREE.Vector3(x0Val, y0 + 1.5, 0),
+            0xfb7185, 0.025
+          ));
+        } else {
+          const mNorm = -1 / mTan;
+          const ndx = 1.2 / Math.sqrt(1 + mNorm * mNorm);
+          dynGroup.add(makeLineTube(
+            new THREE.Vector3(x0Val - ndx, y0 - mNorm * ndx, 0),
+            new THREE.Vector3(x0Val + ndx, y0 + mNorm * ndx, 0),
+            0xfb7185, 0.025
+          ));
+        }
+
+        // Update UI
+        document.getElementById("c11-x0").textContent = x0Val.toFixed(1);
+        document.getElementById("c11-h").textContent = hVal.toFixed(2);
+        document.getElementById("out-msec").textContent = mSec.toFixed(2);
+        document.getElementById("out-mtan").textContent = mTan.toFixed(2);
+        document.getElementById("out-mnorm").textContent = Math.abs(mTan) < 1e-6 ? "Undefined" : (-1 / mTan).toFixed(2);
+      }
+
+      // Orbit drag
+      let dragging = false, prevX = 0, prevY = 0;
+      canvas.addEventListener("pointerdown", (e) => {
+        dragging = true; prevX = e.clientX; prevY = e.clientY;
+        canvas.setPointerCapture(e.pointerId);
+      });
+      canvas.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        camTheta -= (e.clientX - prevX) * 0.008;
+        camPhi = Math.max(0.25, Math.min(2.3, camPhi - (e.clientY - prevY) * 0.008));
+        prevX = e.clientX; prevY = e.clientY;
+        updateCamera();
+      });
+      canvas.addEventListener("pointerup", () => { dragging = false; });
+      canvas.addEventListener("pointercancel", () => { dragging = false; });
+
+      const slX0 = document.getElementById("sl-x0");
+      const slH = document.getElementById("sl-h");
+      if (slX0 && slH) {
+        slX0.addEventListener("input", () => { x0Val = parseFloat(slX0.value) || 0; rebuildCalc3D(); });
+        slH.addEventListener("input", () => { hVal = Math.max(0.05, parseFloat(slH.value) || 0.05); rebuildCalc3D(); });
+      }
+
+      const resetViewBtn = document.getElementById("reset-3d-view");
+      if (resetViewBtn) {
+        resetViewBtn.addEventListener("click", () => {
+          camTheta = 0.35; camPhi = 1.1;
+          updateCamera();
+        });
+      }
+
+      rebuildCalc3D();
+
+      function animate() {
+        requestAnimationFrame(animate);
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    // ==========================================
+    // 4. BOOTSTRAP
+    // ==========================================
+    window.addEventListener("DOMContentLoaded", () => {
+      renderFormulas();
+      updateDerivLab();
+      init3DCalc();
+
+      ["d-a", "d-b", "d-c", "d-d", "d-x0"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("input", updateDerivLab);
+      });
+    });
+  </script>
+</body>
+</html>
