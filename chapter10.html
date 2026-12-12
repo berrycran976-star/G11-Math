@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 10: Trigonometry — Grade 11 Maths</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans Myanmar', system-ui, -apple-system, sans-serif;
+      background-color: #0b1120;
+      color: #e2e8f0;
+    }
+    .font-mono-math {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .formula-card {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.65));
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .formula-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(251, 191, 36, 0.55);
+      box-shadow: 0 10px 24px -8px rgba(245, 158, 11, 0.22);
+    }
+    #trig-3d-canvas {
+      cursor: grab;
+      touch-action: none;
+    }
+    #trig-3d-canvas:active {
+      cursor: grabbing;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-amber-500/30 selection:text-amber-200">
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-sm font-extrabold text-white shadow-lg shadow-amber-500/20">
+          Ch 10
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="rounded-md border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[11px] font-semibold text-amber-300">Trigonometry • Book pp. 253–301</span>
+            <span class="text-[11px] text-slate-400">PDF pp. 265–313</span>
+          </div>
+          <h1 class="mt-0.5 text-sm font-bold tracking-tight text-white sm:text-base">
+            Trigonometry (Identities, Sine/Cosine Laws, Bearings &amp; Heron)
+          </h1>
+        </div>
+      </div>
+
+      <nav class="flex flex-wrap items-center gap-1.5 text-xs">
+        <a href="#concepts-sec" class="rounded-lg bg-slate-800/90 px-2.5 py-1.5 font-medium text-slate-200 hover:bg-amber-500/20 hover:text-amber-300 transition">၁။ Concepts</a>
+        <a href="#visual-3d-sec" class="rounded-lg bg-slate-800/90 px-2.5 py-1.5 font-medium text-slate-200 hover:bg-amber-500/20 hover:text-amber-300 transition">၂။ 3D Unit Circle</a>
+        <a href="#lab-sec" class="rounded-lg bg-slate-800/90 px-2.5 py-1.5 font-medium text-slate-200 hover:bg-amber-500/20 hover:text-amber-300 transition">၃။ SSA Triangle Lab</a>
+        <a href="#formulas-sec" class="rounded-lg bg-amber-500/20 border border-amber-500/40 px-2.5 py-1.5 font-semibold text-amber-300 hover:bg-amber-500/30 transition">၄။ Formulas</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl space-y-8 px-4 py-6 sm:px-6">
+    <!-- Hero Overview Banner -->
+    <section class="glass-card relative overflow-hidden rounded-2xl p-5 sm:p-7">
+      <div class="grid gap-6 lg:grid-cols-3 lg:items-center">
+        <div class="lg:col-span-2 space-y-3">
+          <p class="text-xs font-semibold uppercase tracking-wider text-amber-400">Grade 11 Mathematics — Conceptual Article</p>
+          <h2 class="text-xl font-extrabold text-white sm:text-2xl">
+            တြီဂိုနိုမေတြီ (ASTC, Identities, Sine/Cosine Laws &amp; Heron's Theorem)
+          </h2>
+          <p class="text-sm leading-relaxed text-slate-300">
+            မည်သည့်ထောင့်မဆို (0°–360° နှင့် အနှုတ်ထောင့်များ) ၏ တြီဂိုတန်ဖိုးများကို <strong class="text-amber-300">ASTC &amp; Basic Acute Angle</strong> ဖြင့် ရှာနည်း၊ <strong class="text-sky-300">Compound / Double / Half-Angle &amp; Factor Identities</strong> များ၊ ထောင့်မှန်မဟုတ်သော တြိဂံများကို ဖြေရှင်းသည့် <strong class="text-emerald-300">Law of Sines/Cosines, Bearings, Ambiguous Case (SSA)</strong> နှင့် Heron's Area Formula တို့ကို ဤအခန်းတွင် စုံလင်စွာ လေ့လာရမည်။
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1 text-xs">
+            <span class="rounded-full border border-slate-700 bg-slate-900/90 px-3 py-1 text-slate-300">10.1–10.4 ASTC &amp; Special Angles</span>
+            <span class="rounded-full border border-slate-700 bg-slate-900/90 px-3 py-1 text-slate-300">10.5 Trig Identities</span>
+            <span class="rounded-full border border-slate-700 bg-slate-900/90 px-3 py-1 text-slate-300">10.6–10.7 Laws &amp; Bearings</span>
+            <span class="rounded-full border border-slate-700 bg-slate-900/90 px-3 py-1 text-slate-300">10.8 Area &amp; Heron</span>
+          </div>
+        </div>
+
+        <!-- SVG Concept Map -->
+        <div class="rounded-xl border border-slate-800 bg-slate-950/90 p-4">
+          <p class="mb-2 text-center text-[11px] font-semibold uppercase tracking-wider text-slate-400">ASTC &amp; Triangle Solving Map</p>
+          <svg viewBox="0 0 300 220" class="w-full h-auto" aria-label="Chapter 10 Trig Map">
+            <rect x="45" y="8" width="210" height="32" rx="8" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5" />
+            <text x="150" y="28" text-anchor="middle" fill="#fef3c7" font-size="11.5" font-weight="600">Chapter 10: Trigonometry</text>
+
+            <line x1="100" y1="40" x2="75" y2="66" stroke="#fbbf24" stroke-width="1.5" />
+            <line x1="200" y1="40" x2="225" y2="66" stroke="#38bdf8" stroke-width="1.5" />
+
+            <!-- Left: Identities -->
+            <rect x="8" y="68" width="134" height="138" rx="8" fill="#231c0d" stroke="#fbbf24" stroke-width="1.5" />
+            <text x="75" y="87" text-anchor="middle" fill="#fcd34d" font-size="10.5" font-weight="700">10.1–10.5 Identities</text>
+            <text x="75" y="108" text-anchor="middle" fill="#e2e8f0" font-size="10">• ASTC (Q1..Q4 Signs)</text>
+            <text x="75" y="126" text-anchor="middle" fill="#e2e8f0" font-size="10">• Compound (A ± B)</text>
+            <text x="75" y="144" text-anchor="middle" fill="#e2e8f0" font-size="10">• Double (2A) &amp; Half (A/2)</text>
+            <text x="75" y="162" text-anchor="middle" fill="#94a3b8" font-size="9.5">• Product ↔ Sum</text>
+            <text x="75" y="180" text-anchor="middle" fill="#fcd34d" font-size="9.5">sin²θ + cos²θ = 1</text>
+
+            <!-- Right: Triangle Solving -->
+            <rect x="158" y="68" width="134" height="138" rx="8" fill="#0c1d33" stroke="#38bdf8" stroke-width="1.5" />
+            <text x="225" y="87" text-anchor="middle" fill="#7dd3fc" font-size="10.5" font-weight="700">10.6–10.8 Triangles</text>
+            <text x="225" y="108" text-anchor="middle" fill="#e2e8f0" font-size="10">• Law of Sines (a/sinA)</text>
+            <text x="225" y="126" text-anchor="middle" fill="#e2e8f0" font-size="10">• Law of Cosines (SAS/SSS)</text>
+            <text x="225" y="144" text-anchor="middle" fill="#e2e8f0" font-size="10">• Ambiguous Case (SSA)</text>
+            <text x="225" y="162" text-anchor="middle" fill="#94a3b8" font-size="9.5">• Bearings (000°–360°)</text>
+            <text x="225" y="180" text-anchor="middle" fill="#34d399" font-size="9.5">• Heron: √s(s-a)(s-b)(s-c)</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Conceptual Notes -->
+    <section id="concepts-sec" class="space-y-4">
+      <h2 class="text-lg font-bold text-white sm:text-xl flex items-center gap-2">
+        <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500/20 text-xs font-bold text-amber-300">၁</span>
+        အဓိကသဘောတရား ရှင်းလင်းချက်များ (Conceptual Notes)
+      </h2>
+
+      <div class="grid gap-4 md:grid-cols-2">
+        <!-- Concept 10.1-10.4 -->
+        <article class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md bg-amber-500/15 px-2.5 py-1 text-xs font-semibold text-amber-300">10.1–10.4 Any Angles &amp; ASTC</span>
+            <span class="text-xs text-slate-400">Book pp. 253–264</span>
+          </div>
+          <h3 class="text-base font-bold text-white">ASTC စည်းမျဉ်း နှင့် Basic Acute Angle (α)</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            Unit Circle ပေါ်တွင် <strong>cos θ = x</strong> နှင့် <strong>sin θ = y</strong> ဖြစ်သောကြောင့် Quadrant (Q1–Q4) အလိုက် လက္ခဏာ (+ / -) များ ပြောင်းလဲသည်။
+          </p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs text-slate-300 space-y-1.5">
+            <p>• <strong>ASTC:</strong> Q1 (All +), Q2 (Sin +), Q3 (Tan +), Q4 (Cos +)။</p>
+            <p>• <strong>Negative Angles:</strong> cos(-θ) = cos θ (Even), sin(-θ) = -sin θ, tan(-θ) = -tan θ (Odd)။</p>
+          </div>
+        </article>
+
+        <!-- Concept 10.5 -->
+        <article class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md bg-sky-500/15 px-2.5 py-1 text-xs font-semibold text-sky-300">10.5 Trig Identities</span>
+            <span class="text-xs text-slate-400">Book pp. 265–279</span>
+          </div>
+          <h3 class="text-base font-bold text-white">Compound, Double, Half-Angle &amp; Factor Formulae</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            sin(<em>A</em> ± <em>B</em>) နှင့် cos(<em>A</em> ± <em>B</em>) တို့သည် အခြေခံအကျဆုံးဖြစ်ပြီး <em>B</em> = <em>A</em> ထည့်လျှင် <strong>Double Angle (2<em>A</em>)</strong> ကို ရရှိကာ ပေါင်း/နှုတ်လိုက်လျှင် <strong>Product ↔ Sum</strong> ပုံသေနည်းများ ထွက်ပေါ်လာသည်။
+          </p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs text-slate-300 space-y-1.5">
+            <p>• <strong>cos 2<em>A</em> ၏ ပုံစံ ၃ မျိုး:</strong> cos²<em>A</em> - sin²<em>A</em> = 2cos²<em>A</em> - 1 = 1 - 2sin²<em>A</em> (ပုစ္ဆာအလိုက် ရွေးသုံးပါ)။</p>
+          </div>
+        </article>
+
+        <!-- Concept 10.6-10.7 -->
+        <article class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md bg-rose-500/15 px-2.5 py-1 text-xs font-semibold text-rose-300">10.6–10.7 Laws &amp; Ambiguous Case</span>
+            <span class="text-xs text-slate-400">Book pp. 280–295</span>
+          </div>
+          <h3 class="text-base font-bold text-white">Sine/Cosine Laws, Bearings &amp; SSA (တြိဂံ ၂ ခု ဖြစ်နိုင်ခြေ)</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            <strong>SAS / SSS</strong> ပေးထားလျှင် <strong>Law of Cosines</strong> ကိုသုံးပြီး <strong>AAS / ASA / SSA</strong> ပေးထားလျှင် <strong>Law of Sines</strong> ကို သုံးပါ။
+          </p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs text-slate-300 space-y-1.5">
+            <p>• <strong>Ambiguous Case (SSA):</strong> Acute angle <em>A</em>, <em>a</em>, <em>b</em> ပေးထားရာတွင် <em>h</em> = <em>b</em> sin <em>A</em> ထက် <em>a</em> က ကြီးပြီး <em>b</em> ထက် ငယ်နေလျှင် (<strong><em>h</em> &lt; <em>a</em> &lt; <em>b</em></strong>) တြိဂံ <strong>၂ ခု</strong> (<em>B</em> နှင့် 180° - <em>B</em>) ဖြစ်နိုင်သည်။</p>
+            <p>• <strong>Bearings:</strong> မြောက်အရပ် (North 000°) မှ နာရီလက်တံအတိုင်း ဂဏန်း ၃ လုံးဖြင့် တိုင်းသည်။</p>
+          </div>
+        </article>
+
+        <!-- Concept 10.8 -->
+        <article class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md bg-emerald-500/15 px-2.5 py-1 text-xs font-semibold text-emerald-300">10.8 Area &amp; Heron's Theorem</span>
+            <span class="text-xs text-slate-400">Book pp. 296–301</span>
+          </div>
+          <h3 class="text-base font-bold text-white">တြိဂံဧရိယာ နှင့် Heron's Theorem (Thm 10.1)</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            အနား ၂ ဖက် (<em>a, b</em>) နှင့် ကြားထောင့် (<em>C</em>) သိလျှင် <strong>½ <em>ab</em> sin <em>C</em></strong> ဖြင့် ဧရိယာရှာနိုင်ပြီး၊ အနား ၃ ဖက်စလုံး (<em>a, b, c</em>) သိလျှင် <strong>Heron's Formula</strong> ကို သုံးနိုင်သည်။
+          </p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs text-slate-300 space-y-1.5">
+            <p class="font-mono-math text-emerald-300 font-semibold">s = (a + b + c)/2   ⇒   Area = √[ s(s - a)(s - b)(s - c) ]</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 2: Focused 3D Visual Explorer -->
+    <section id="visual-3d-sec" class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-white sm:text-xl flex items-center gap-2">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500/20 text-xs font-bold text-amber-300">၂</span>
+            3D Unit Circle &amp; Unwrapped Sine/Cosine Wave
+          </h2>
+          <p class="mt-1 text-xs sm:text-sm text-slate-400">
+            Unit Circle ပေါ်ရှိ ထောင့် θ (0°–360°) ကို ရွှေ့ကြည့်ပါ။ စက်ဝိုင်းပတ်လည်မှုမှ <strong class="text-emerald-300">sin θ (y-height)</strong> နှင့် <strong class="text-sky-300">cos θ (x-width)</strong> လှိုင်းများ 3D Space ထဲသို့ ဖြန့်ထွက်လာပုံကို မြင်နိုင်ပါသည်။
+          </p>
+        </div>
+      </div>
+
+      <div class="grid gap-4 lg:grid-cols-4">
+        <div class="relative lg:col-span-3 h-72 sm:h-80 overflow-hidden rounded-xl border border-slate-800 bg-slate-950">
+          <canvas id="trig-3d-canvas" class="h-full w-full block"></canvas>
+          <div class="pointer-events-none absolute left-3 top-3 flex flex-wrap gap-2 text-[11px]">
+            <span class="rounded border border-emerald-500/40 bg-slate-900/90 px-2 py-0.5 text-emerald-300">● sin θ</span>
+            <span class="rounded border border-sky-500/40 bg-slate-900/90 px-2 py-0.5 text-sky-300">● cos θ</span>
+          </div>
+          <button id="reset-3d-view" type="button" class="absolute bottom-3 right-3 rounded-lg border border-slate-700 bg-slate-900/90 px-2.5 py-1 text-[11px] font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">
+            View ပြန်ချိန်ရန်
+          </button>
+        </div>
+
+        <!-- Controls & ASTC Readout -->
+        <div class="flex flex-col justify-between rounded-xl border border-slate-800 bg-slate-950/90 p-4 space-y-3">
+          <div class="space-y-3">
+            <div>
+              <div class="flex justify-between text-xs">
+                <span class="text-slate-300">Angle θ</span>
+                <span id="th-badge" class="font-mono-math text-amber-300 font-bold">45°</span>
+              </div>
+              <input id="sl-th" type="range" min="0" max="360" step="5" value="45" class="mt-2 w-full accent-amber-400 cursor-pointer" />
+            </div>
+
+            <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-3 space-y-1.5 text-xs">
+              <div id="quad-badge" class="font-bold text-amber-300">Quadrant I (All +)</div>
+              <div class="flex justify-between">
+                <span class="text-slate-400">sin θ:</span>
+                <span id="out-sin" class="font-mono-math font-bold text-emerald-300">0.707</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-400">cos θ:</span>
+                <span id="out-cos" class="font-mono-math font-bold text-sky-300">0.707</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-400">tan θ:</span>
+                <span id="out-tan" class="font-mono-math font-bold text-white">1.000</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-ang="30" class="sp-ang rounded bg-slate-800 px-2 py-1 text-[11px] font-mono-math text-slate-200 hover:bg-amber-500/20">30°</button>
+            <button type="button" data-ang="120" class="sp-ang rounded bg-slate-800 px-2 py-1 text-[11px] font-mono-math text-slate-200 hover:bg-amber-500/20">120°</button>
+            <button type="button" data-ang="225" class="sp-ang rounded bg-slate-800 px-2 py-1 text-[11px] font-mono-math text-slate-200 hover:bg-amber-500/20">225°</button>
+            <button type="button" data-ang="315" class="sp-ang rounded bg-slate-800 px-2 py-1 text-[11px] font-mono-math text-slate-200 hover:bg-amber-500/20">315°</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Ambiguous Case (SSA) Lab -->
+    <section id="lab-sec" class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+      <div>
+        <h2 class="text-lg font-bold text-white sm:text-xl flex items-center gap-2">
+          <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-rose-500/20 text-xs font-bold text-rose-300">၃</span>
+          Interactive Ambiguous Case (SSA) Triangle Lab
+        </h2>
+        <p class="mt-1 text-xs sm:text-sm text-slate-400">
+          ထောင့် <em>A</em>, အနား <em>b</em> နှင့် <em>a</em> တို့ကို ပြောင်းလဲကြည့်၍ တြိဂံ 0 ခု၊ 1 ခု သို့မဟုတ် 2 ခု မည်သည့်အခါ ဖြစ်ပေါ်သလဲ စစ်ဆေးပါ။
+        </p>
+      </div>
+
+      <div class="grid gap-4 md:grid-cols-2 items-center">
+        <div class="rounded-xl border border-slate-800 bg-slate-950/90 p-3">
+          <svg id="ssa-svg" viewBox="0 0 280 200" class="w-full h-52" aria-label="Ambiguous Case SSA Diagram"></svg>
+        </div>
+
+        <div class="space-y-3">
+          <div class="space-y-2 text-xs">
+            <div>
+              <div class="flex justify-between"><span>Angle A: <strong id="ssa-A-lbl" class="text-amber-300">30°</strong></span></div>
+              <input id="ssa-A" type="range" min="20" max="75" step="5" value="30" class="w-full accent-amber-400" />
+            </div>
+            <div>
+              <div class="flex justify-between"><span>Side b (adjacent): <strong id="ssa-b-lbl" class="text-sky-300">10</strong></span></div>
+              <input id="ssa-b" type="range" min="6" max="12" step="1" value="10" class="w-full accent-sky-400" />
+            </div>
+            <div>
+              <div class="flex justify-between"><span>Side a (opposite A): <strong id="ssa-a-lbl" class="text-emerald-300">7</strong></span></div>
+              <input id="ssa-a" type="range" min="2" max="14" step="0.5" value="7" class="w-full accent-emerald-400" />
+            </div>
+          </div>
+
+          <div id="ssa-out" class="rounded-xl border border-slate-800 bg-slate-950/90 p-3.5 text-xs sm:text-sm space-y-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Complete Formula Collection -->
+    <section id="formulas-sec" class="space-y-4">
+      <div>
+        <h2 class="text-lg font-bold text-white sm:text-xl flex items-center gap-2">
+          <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500/20 text-xs font-bold text-amber-300">၄</span>
+          အခန်း (၁၀) Formula အစုအဝေး (Formula Collection)
+        </h2>
+        <p class="mt-1 text-xs sm:text-sm text-slate-400">
+          Ex 10.1 မှ Ex 10.5 အထိ အသုံးပြုရမည့် Trigonometry Identities နှင့် Triangle Laws အားလုံးကို စုစည်းပေးထားပါသည်။
+        </p>
+      </div>
+
+      <div id="formula-grid" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-xl border border-emerald-500/40 bg-slate-900/95 px-4 py-2 text-xs font-medium text-emerald-300 opacity-0 shadow-xl transition-all duration-300"></div>
+
+  <script>
+    // ==========================================
+    // 1. FORMULA COLLECTION (12 CARDS)
+    // ==========================================
+    const FORMULAS = [
+      {
+        tag: "10.1 Pythagorean",
+        title: "အခြေခံ Pythagorean Identities",
+        formula: "sin²θ + cos²θ = 1  |  1 + tan²θ = sec²θ  |  1 + cot²θ = csc²θ",
+        note: "Trigonometric Identities သက်သေပြရာတွင် အသုံးအများဆုံး ၃ ခုဖြစ်သည်။",
+        copyText: "sin^2(theta) + cos^2(theta) = 1; 1 + tan^2(theta) = sec^2(theta); 1 + cot^2(theta) = csc^2(theta)"
+      },
+      {
+        tag: "10.5 Compound (Sin)",
+        title: "Sine Compound Angle Formulae",
+        formula: "sin(A ± B) = sin A cos B ± cos A sin B",
+        note: "အပေါင်း (+) ဆိုလျှင် အပေါင်း၊ အနှုတ် (-) ဆိုလျှင် အနှုတ် လက္ခဏာတူညီသည်။",
+        copyText: "sin(A +- B) = sin A cos B +- cos A sin B"
+      },
+      {
+        tag: "10.5 Compound (Cos)",
+        title: "Cosine Compound Angle Formulae",
+        formula: "cos(A ± B) = cos A cos B ∓ sin A sin B",
+        note: "Cosine တွင် လက္ခဏာပြောင်းပြန် (+) ဆို (-) နှင့် (-) ဆို (+) ဖြစ်သည်။",
+        copyText: "cos(A +- B) = cos A cos B -+ sin A sin B"
+      },
+      {
+        tag: "10.5 Compound (Tan)",
+        title: "Tangent Compound Angle Formulae",
+        formula: "tan(A ± B) = (tan A ± tan B) / (1 ∓ tan A tan B)",
+        note: "အပေါ်လက္ခဏာတူပြီး အောက်ခြေလက္ခဏာ ပြောင်းပြန်ဖြစ်သည်။",
+        copyText: "tan(A +- B) = (tan A +- tan B) / (1 -+ tan A tan B)"
+      },
+      {
+        tag: "10.5 Double Angle",
+        title: "Double Angle (2A) Formulae",
+        formula: "sin 2A = 2sin A cos A  |  cos 2A = 2cos²A - 1 = 1 - 2sin²A",
+        note: "tan 2A = 2 tan A / (1 - tan²A) ဖြစ်သည်။",
+        copyText: "sin 2A = 2 sin A cos A; cos 2A = cos^2 A - sin^2 A = 2 cos^2 A - 1 = 1 - 2 sin^2 A"
+      },
+      {
+        tag: "10.5 Half Angle",
+        title: "Half Angle (A/2) Formulae",
+        formula: "sin²(A/2) = (1 - cos A)/2  |  cos²(A/2) = (1 + cos A)/2",
+        note: "tan(A/2) = (1 - cos A)/sin A = sin A / (1 + cos A) ဖြစ်သည်။",
+        copyText: "sin^2(A/2) = (1 - cos A)/2; cos^2(A/2) = (1 + cos A)/2"
+      },
+      {
+        tag: "10.5 Product to Sum",
+        title: "Product-to-Sum Formulae",
+        formula: "2sin A cos B = sin(A+B) + sin(A-B)  |  2cos A cos B = cos(A+B) + cos(A-B)",
+        note: "2sin A sin B = cos(A - B) - cos(A + B) (အစဉ်ကို သတိပြုပါ)။",
+        copyText: "2sinA cosB = sin(A+B)+sin(A-B); 2cosA cosB = cos(A+B)+cos(A-B); 2sinA sinB = cos(A-B)-cos(A+B)"
+      },
+      {
+        tag: "10.5 Sum to Product",
+        title: "Sum-to-Product (Factor) Formulae",
+        formula: "sin C + sin D = 2sin[(C+D)/2]cos[(C-D)/2]",
+        note: "cos C - cos D = -2sin[(C+D)/2]sin[(C-D)/2] တွင် အနှုတ် (-) ပါသည်ကို သတိပြုပါ။",
+        copyText: "sin C + sin D = 2 sin((C+D)/2) cos((C-D)/2)"
+      },
+      {
+        tag: "10.6 Law of Sines",
+        title: "Law of Sines",
+        formula: "a / sin A = b / sin B = c / sin C",
+        note: "ထောင့်နှင့် မျက်နှာချင်းဆိုင်အနား တစ်စုံသိလျှင် ကျန်အနား/ထောင့်များကို ရှာနိုင်သည်။",
+        copyText: "Law of Sines: a/sin A = b/sin B = c/sin C"
+      },
+      {
+        tag: "10.6 Law of Cosines",
+        title: "Law of Cosines (SAS & SSS)",
+        formula: "a² = b² + c² - 2bc cos A   |   cos A = (b² + c² - a²)/(2bc)",
+        note: "အနား ၃ ဖက်စလုံး (SSS) သိလျှင် ထောင့်ရှာရန် cos A ပုံစံကို သုံးပါ။",
+        copyText: "Law of Cosines: a^2 = b^2 + c^2 - 2bc cos A"
+      },
+      {
+        tag: "10.8 Area (SAS)",
+        title: "တြိဂံဧရိယာ (½ ab sin C)",
+        formula: "Area = ½ a b sin C = ½ b c sin A = ½ c a sin B",
+        note: "အနား ၂ ဖက်နှင့် ကြားထောင့် (Included angle) သိလျှင် ရှာနိုင်သည်။",
+        copyText: "Area of triangle = 0.5 * a * b * sin C"
+      },
+      {
+        tag: "10.8 Heron's Theorem",
+        title: "Heron's Formula (SSS)",
+        formula: "Area = √[ s(s - a)(s - b)(s - c) ]   where s = (a+b+c)/2",
+        note: "s သည် Semi-perimeter (ပတ်လည်အနားတစ်ဝက်) ဖြစ်သည်။",
+        copyText: "Heron's Formula: s = (a+b+c)/2; Area = sqrt(s*(s-a)*(s-b)*(s-c))"
+      }
+    ];
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0", "translate-y-4");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-4");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 2200);
+    }
+
+    function copyTextSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast("Formula ကို Copy ကူးပြီးပါပြီ!");
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Formula ကို Copy ကူးပြီးပါပြီ!");
+      } catch (err) {
+        showToast("Copy ကူး၍ မရပါ");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function renderFormulas() {
+      const grid = document.getElementById("formula-grid");
+      if (!grid) return;
+      grid.innerHTML = FORMULAS.map((f, idx) => `
+        <div class="formula-card flex flex-col justify-between rounded-2xl p-4 space-y-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-md bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold text-amber-300">${f.tag}</span>
+              <button type="button" data-copy-idx="${idx}" class="copy-formula-btn rounded-md border border-slate-700 bg-slate-900/80 px-2 py-0.5 text-[11px] text-slate-300 hover:border-amber-500/50 hover:text-white transition">
+                Copy
+              </button>
+            </div>
+            <h3 class="text-sm font-bold text-white">${f.title}</h3>
+            <div class="rounded-lg border border-slate-800 bg-slate-950/90 px-3 py-2 font-mono-math text-xs font-semibold text-amber-300 overflow-x-auto">
+              ${f.formula}
+            </div>
+          </div>
+          <p class="text-xs leading-relaxed text-slate-400">${f.note}</p>
+        </div>
+      `).join("");
+
+      grid.querySelectorAll(".copy-formula-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.getAttribute("data-copy-idx"));
+          if (FORMULAS[i]) copyTextSafe(FORMULAS[i].copyText);
+        });
+      });
+    }
+
+    // ==========================================
+    // 2. AMBIGUOUS CASE (SSA) LAB
+    // ==========================================
+    function updateSSALab() {
+      const A = parseFloat(document.getElementById("ssa-A").value) || 30;
+      const b = parseFloat(document.getElementById("ssa-b").value) || 10;
+      const a = parseFloat(document.getElementById("ssa-a").value) || 7;
+
+      document.getElementById("ssa-A-lbl").textContent = `${A}°`;
+      document.getElementById("ssa-b-lbl").textContent = String(b);
+      document.getElementById("ssa-a-lbl").textContent = String(a);
+
+      const radA = (A * Math.PI) / 180;
+      const h = b * Math.sin(radA);
+
+      // SVG coordinates: A at (40, 160), C at A + b*scale*(cosA, -sinA)
+      const scale = 12;
+      const Ax = 40, Ay = 165;
+      const Cx = Ax + b * scale * Math.cos(radA);
+      const Cy = Ay - b * scale * Math.sin(radA);
+      const rPx = a * scale;
+
+      let statusHtml = "";
+      let count = 0;
+      let triLines = "";
+
+      if (a < h - 0.05) {
+        count = 0;
+        statusHtml = `<div class="font-bold text-rose-300">0 Triangles (a &lt; h)</div><div class="text-slate-300">h = b sin A = ${h.toFixed(2)} ထက် a = ${a} တိုနေ၍ အောက်ခြေမျဉ်းကို မထိနိုင်ပါ။</div>`;
+      } else if (Math.abs(a - h) <= 0.05) {
+        count = 1;
+        triLines = `<line x1="${Cx.toFixed(1)}" y1="${Cy.toFixed(1)}" x2="${Cx.toFixed(1)}" y2="${Ay}" stroke="#34d399" stroke-width="2.5" />`;
+        statusHtml = `<div class="font-bold text-emerald-300">1 Right Triangle (a = h)</div><div class="text-slate-300">a ≈ h = ${h.toFixed(2)} ဖြစ်၍ ထောင့်မှန်တြိဂံ ၁ ခုသာ ဖြစ်သည်။</div>`;
+      } else if (a >= b) {
+        count = 1;
+        const dx = Math.sqrt(Math.max(0, a * a - h * h));
+        const Bx = Cx + dx * scale;
+        triLines = `<line x1="${Cx.toFixed(1)}" y1="${Cy.toFixed(1)}" x2="${Bx.toFixed(1)}" y2="${Ay}" stroke="#34d399" stroke-width="2.5" />`;
+        statusHtml = `<div class="font-bold text-emerald-300">1 Triangle (a ≥ b)</div><div class="text-slate-300">a = ${a} ≥ b = ${b} ဖြစ်၍ ညာဘက်တွင် တြိဂံ ၁ ခုသာ ဖြစ်သည်။</div>`;
+      } else {
+        count = 2;
+        const dx = Math.sqrt(Math.max(0, a * a - h * h));
+        const B1x = Cx + dx * scale;
+        const B2x = Cx - dx * scale;
+        triLines = `
+          <line x1="${Cx.toFixed(1)}" y1="${Cy.toFixed(1)}" x2="${B1x.toFixed(1)}" y2="${Ay}" stroke="#34d399" stroke-width="2.5" />
+          <line x1="${Cx.toFixed(1)}" y1="${Cy.toFixed(1)}" x2="${B2x.toFixed(1)}" y2="${Ay}" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="4 3" />
+          <circle cx="${B1x.toFixed(1)}" cy="${Ay}" r="3.5" fill="#34d399" />
+          <circle cx="${B2x.toFixed(1)}" cy="${Ay}" r="3.5" fill="#fbbf24" />
+        `;
+        statusHtml = `<div class="font-bold text-amber-300">2 Triangles — Ambiguous Case! (h &lt; a &lt; b)</div><div class="text-slate-300">h = ${h.toFixed(2)} &lt; a = ${a} &lt; b = ${b} ဖြစ်၍ B₁ (Acute) နှင့် B₂ (Obtuse) တြိဂံ ၂ ခု ဖြစ်ပေါ်သည်။</div>`;
+      }
+
+      document.getElementById("ssa-out").innerHTML = statusHtml;
+      document.getElementById("ssa-svg").innerHTML = `
+        <line x1="${Ax}" y1="${Ay}" x2="265" y2="${Ay}" stroke="#475569" stroke-width="2" />
+        <line x1="${Ax}" y1="${Ay}" x2="${Cx.toFixed(1)}" y2="${Cy.toFixed(1)}" stroke="#38bdf8" stroke-width="2.5" />
+        <line x1="${Cx.toFixed(1)}" y1="${Cy.toFixed(1)}" x2="${Cx.toFixed(1)}" y2="${Ay}" stroke="#64748b" stroke-width="1" stroke-dasharray="3 3" />
+        <circle cx="${Cx.toFixed(1)}" cy="${Cy.toFixed(1)}" r="${rPx.toFixed(1)}" fill="none" stroke="rgba(251,191,36,0.28)" stroke-width="1.5" stroke-dasharray="4 3" />
+        ${triLines}
+        <circle cx="${Ax}" cy="${Ay}" r="4" fill="#fbbf24" />
+        <circle cx="${Cx.toFixed(1)}" cy="${Cy.toFixed(1)}" r="4" fill="#38bdf8" />
+        <text x="${Ax - 12}" y="${Ay + 14}" fill="#fcd34d" font-size="11" font-weight="700">A</text>
+        <text x="${Cx.toFixed(1)}" y="${(Cy - 8).toFixed(1)}" fill="#7dd3fc" font-size="11" font-weight="700">C</text>
+        <text x="${(Cx + 4).toFixed(1)}" y="${((Cy + Ay) / 2).toFixed(1)}" fill="#94a3b8" font-size="10">h=${h.toFixed(1)}</text>
+      `;
+    }
+
+    // ==========================================
+    // 3. 3D UNIT CIRCLE & WAVE (THREE.JS)
+    // ==========================================
+    let thetaDeg = 45;
+
+    function init3DTrig() {
+      const canvas = document.getElementById("trig-3d-canvas");
+      if (!canvas || typeof THREE === "undefined") return;
+
+      const parent = canvas.parentElement;
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+
+      let camTheta = 0.65;
+      let camPhi = 1.1;
+      let camRadius = 9.5;
+
+      function updateCamera() {
+        camera.position.x = camRadius * Math.sin(camPhi) * Math.sin(camTheta);
+        camera.position.y = camRadius * Math.cos(camPhi);
+        camera.position.z = camRadius * Math.sin(camPhi) * Math.cos(camTheta);
+        camera.lookAt(0, 0, 1.5);
+      }
+      updateCamera();
+
+      function resize() {
+        const w = parent.clientWidth || 600;
+        const h = parent.clientHeight || 320;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+      const dirLight = new THREE.DirectionalLight(0xfbbf24, 0.9);
+      dirLight.position.set(5, 8, 6);
+      scene.add(dirLight);
+
+      const grid = new THREE.GridHelper(10, 10, 0x334155, 0x1e293b);
+      grid.position.y = -2.2;
+      scene.add(grid);
+
+      // Unit Circle at z=0 (radius = 1.8 for clear visibility)
+      const R = 1.8;
+      const ringGeo = new THREE.TorusGeometry(R, 0.04, 12, 64);
+      const ringMesh = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: 0x64748b }));
+      scene.add(ringMesh);
+
+      const dynGroup = new THREE.Group();
+      scene.add(dynGroup);
+
+      function rebuildTrig3D() {
+        while (dynGroup.children.length > 0) {
+          const obj = dynGroup.children[0];
+          dynGroup.remove(obj);
+          if (obj.geometry) obj.geometry.dispose();
+        }
+
+        const rad = (thetaDeg * Math.PI) / 180;
+        const cosT = Math.cos(rad);
+        const sinT = Math.sin(rad);
+        const px = R * cosT;
+        const py = R * sinT;
+
+        // Radius line
+        dynGroup.add(new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), new THREE.Vector3(px, py, 0)]),
+          new THREE.LineBasicMaterial({ color: 0xfbbf24 })
+        ));
+        // Point on circle
+        const pt = new THREE.Mesh(new THREE.SphereGeometry(0.12, 16, 16), new THREE.MeshBasicMaterial({ color: 0xfbbf24 }));
+        pt.position.set(px, py, 0);
+        dynGroup.add(pt);
+
+        // Sin vertical bar (green) & Cos horizontal bar (blue)
+        dynGroup.add(new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(px, 0, 0), new THREE.Vector3(px, py, 0)]),
+          new THREE.LineBasicMaterial({ color: 0x34d399 })
+        ));
+        dynGroup.add(new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), new THREE.Vector3(px, 0, 0)]),
+          new THREE.LineBasicMaterial({ color: 0x38bdf8 })
+        ));
+
+        // Unwrapped Sine Wave along z (0 to 5)
+        const sinPts = [];
+        const cosPts = [];
+        for (let i = 0; i <= 60; i++) {
+          const z = (i / 60) * 5.0;
+          const a = rad - z * 1.25;
+          sinPts.push(new THREE.Vector3(0, R * Math.sin(a), z));
+          cosPts.push(new THREE.Vector3(R * Math.cos(a), 0, z));
+        }
+        dynGroup.add(new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints(sinPts),
+          new THREE.LineBasicMaterial({ color: 0x34d399 })
+        ));
+        dynGroup.add(new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints(cosPts),
+          new THREE.LineBasicMaterial({ color: 0x38bdf8 })
+        ));
+
+        // Update UI
+        document.getElementById("th-badge").textContent = `${thetaDeg}°`;
+        document.getElementById("out-sin").textContent = sinT.toFixed(3);
+        document.getElementById("out-cos").textContent = cosT.toFixed(3);
+        document.getElementById("out-tan").textContent = Math.abs(cosT) < 1e-6 ? "Undefined" : (sinT / cosT).toFixed(3);
+
+        const qBadge = document.getElementById("quad-badge");
+        if (thetaDeg <= 90) qBadge.textContent = "Quadrant I (All +)";
+        else if (thetaDeg <= 180) qBadge.textContent = "Quadrant II (Sin +)";
+        else if (thetaDeg <= 270) qBadge.textContent = "Quadrant III (Tan +)";
+        else qBadge.textContent = "Quadrant IV (Cos +)";
+      }
+
+      // Orbit drag
+      let dragging = false, prevX = 0, prevY = 0;
+      canvas.addEventListener("pointerdown", (e) => {
+        dragging = true; prevX = e.clientX; prevY = e.clientY;
+        canvas.setPointerCapture(e.pointerId);
+      });
+      canvas.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        camTheta -= (e.clientX - prevX) * 0.008;
+        camPhi = Math.max(0.25, Math.min(2.3, camPhi - (e.clientY - prevY) * 0.008));
+        prevX = e.clientX; prevY = e.clientY;
+        updateCamera();
+      });
+      canvas.addEventListener("pointerup", () => { dragging = false; });
+      canvas.addEventListener("pointercancel", () => { dragging = false; });
+
+      const slTh = document.getElementById("sl-th");
+      if (slTh) {
+        slTh.addEventListener("input", () => {
+          thetaDeg = parseInt(slTh.value, 10) || 0;
+          rebuildTrig3D();
+        });
+      }
+
+      document.querySelectorAll(".sp-ang").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          thetaDeg = parseInt(btn.getAttribute("data-ang"), 10) || 0;
+          if (slTh) slTh.value = String(thetaDeg);
+          rebuildTrig3D();
+        });
+      });
+
+      const resetViewBtn = document.getElementById("reset-3d-view");
+      if (resetViewBtn) {
+        resetViewBtn.addEventListener("click", () => {
+          camTheta = 0.65; camPhi = 1.1;
+          updateCamera();
+        });
+      }
+
+      rebuildTrig3D();
+
+      function animate() {
+        requestAnimationFrame(animate);
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    // ==========================================
+    // 4. BOOTSTRAP
+    // ==========================================
+    window.addEventListener("DOMContentLoaded", () => {
+      renderFormulas();
+      updateSSALab();
+      init3DTrig();
+
+      ["ssa-A", "ssa-b", "ssa-a"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("input", updateSSALab);
+      });
+    });
+  </script>
+</body>
+</html>
