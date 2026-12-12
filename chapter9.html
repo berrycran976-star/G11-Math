@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 8: Areas of Similar Triangles — Grade 11 Maths</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans Myanmar', system-ui, -apple-system, sans-serif;
+      background-color: #0b1120;
+      color: #e2e8f0;
+    }
+    .font-mono-math {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .formula-card {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.65));
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .formula-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(52, 211, 153, 0.55);
+      box-shadow: 0 10px 24px -8px rgba(16, 185, 129, 0.22);
+    }
+    #sim-3d-canvas {
+      cursor: grab;
+      touch-action: none;
+    }
+    #sim-3d-canvas:active {
+      cursor: grabbing;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-sm font-extrabold text-white shadow-lg shadow-emerald-500/20">
+          Ch 8
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-300">Geometry &amp; Vectors • Book pp. 207–221</span>
+            <span class="text-[11px] text-slate-400">PDF pp. 219–233</span>
+          </div>
+          <h1 class="mt-0.5 text-sm font-bold tracking-tight text-white sm:text-base">
+            Areas of Similar Triangles (တူညီတြိဂံများ၏ ဧရိယာအချိုး)
+          </h1>
+        </div>
+      </div>
+
+      <nav class="flex flex-wrap items-center gap-1.5 text-xs">
+        <a href="#concepts-sec" class="rounded-lg bg-slate-800/90 px-2.5 py-1.5 font-medium text-slate-200 hover:bg-emerald-500/20 hover:text-emerald-300 transition">၁။ Concepts</a>
+        <a href="#visual-3d-sec" class="rounded-lg bg-slate-800/90 px-2.5 py-1.5 font-medium text-slate-200 hover:bg-emerald-500/20 hover:text-emerald-300 transition">၂။ 3D Scale (k²)</a>
+        <a href="#lab-sec" class="rounded-lg bg-slate-800/90 px-2.5 py-1.5 font-medium text-slate-200 hover:bg-emerald-500/20 hover:text-emerald-300 transition">၃။ Parallel Cut Lab</a>
+        <a href="#formulas-sec" class="rounded-lg bg-emerald-500/20 border border-emerald-500/40 px-2.5 py-1.5 font-semibold text-emerald-300 hover:bg-emerald-500/30 transition">၄။ Formulas</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl space-y-8 px-4 py-6 sm:px-6">
+    <!-- Hero Overview Banner -->
+    <section class="glass-card relative overflow-hidden rounded-2xl p-5 sm:p-7">
+      <div class="grid gap-6 lg:grid-cols-3 lg:items-center">
+        <div class="lg:col-span-2 space-y-3">
+          <p class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Grade 11 Mathematics — Conceptual Article</p>
+          <h2 class="text-xl font-extrabold text-white sm:text-2xl">
+            တူညီတြိဂံများ၏ ဧရိယာအချိုး နှင့် အမြင့်တူတြိဂံများ (Thm 8.1, Cor 8.2–8.3)
+          </h2>
+          <p class="text-sm leading-relaxed text-slate-300">
+            ပုံသဏ္ဌာန်တူညီသော တြိဂံ ၂ ခု (Similar Triangles) ၏ အနားများကို <em>k</em> ဆ ချဲ့လိုက်လျှင် ဧရိယာသည် <strong class="text-emerald-300"><em>k</em><sup>2</sup> ဆ</strong> (နှစ်ထပ်ကိန်းအချိုး) ကြီးထွားသွားသည်။ သို့သော် တူညီခြင်းမရှိဘဲ <strong class="text-amber-300">အမြင့်တူ (Same Height) သို့မဟုတ် အခြေတူ (Same Base)</strong> ဖြစ်နေပါက ဧရိယာအချိုးသည် နှစ်ထပ်မတင်ရဘဲ ရိုးရိုးအချိုး (<em>b</em><sub>1</sub> / <em>b</em><sub>2</sub>) သာဖြစ်သည်ကို ခွဲခြားနားလည်ရမည်။
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1 text-xs">
+            <span class="rounded-full border border-slate-700 bg-slate-900/90 px-3 py-1 text-slate-300">Theorem 8.1: Area ∝ Side²</span>
+            <span class="rounded-full border border-slate-700 bg-slate-900/90 px-3 py-1 text-slate-300">Corollary 8.2: Altitude² / Median²</span>
+            <span class="rounded-full border border-slate-700 bg-slate-900/90 px-3 py-1 text-slate-300">Corollary 8.3: Same Height (b₁/b₂)</span>
+          </div>
+        </div>
+
+        <!-- SVG Decision Diagram -->
+        <div class="rounded-xl border border-slate-800 bg-slate-950/90 p-4">
+          <p class="mb-2 text-center text-[11px] font-semibold uppercase tracking-wider text-slate-400">Area Ratio Decision Map</p>
+          <svg viewBox="0 0 300 220" class="w-full h-auto" aria-label="Chapter 8 Area Ratio Decision Map">
+            <rect x="45" y="8" width="210" height="32" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="1.5" />
+            <text x="150" y="28" text-anchor="middle" fill="#d1fae5" font-size="11.5" font-weight="600">Area Ratio: A(Δ₁) / A(Δ₂)</text>
+
+            <line x1="100" y1="40" x2="75" y2="68" stroke="#34d399" stroke-width="1.5" />
+            <line x1="200" y1="40" x2="225" y2="68" stroke="#fbbf24" stroke-width="1.5" />
+
+            <!-- Left: Similar -->
+            <rect x="8" y="70" width="136" height="132" rx="8" fill="#06281e" stroke="#34d399" stroke-width="1.5" />
+            <text x="76" y="90" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="700">Similar (Δ₁ ~ Δ₂)</text>
+            <text x="76" y="112" text-anchor="middle" fill="#e2e8f0" font-size="10.5" font-weight="600">Squared Ratio (k²)</text>
+            <text x="76" y="132" text-anchor="middle" fill="#cbd5e1" font-size="10">• (s₁ / s₂)²</text>
+            <text x="76" y="150" text-anchor="middle" fill="#cbd5e1" font-size="10">• (h₁ / h₂)² (Altitudes)</text>
+            <text x="76" y="168" text-anchor="middle" fill="#cbd5e1" font-size="10">• (m₁ / m₂)² (Medians)</text>
+            <text x="76" y="186" text-anchor="middle" fill="#34d399" font-size="10">• (P₁ / P₂)² (Perimeters)</text>
+
+            <!-- Right: Same Height / Base -->
+            <rect x="156" y="70" width="136" height="132" rx="8" fill="#231c0d" stroke="#fbbf24" stroke-width="1.5" />
+            <text x="224" y="90" text-anchor="middle" fill="#fcd34d" font-size="11" font-weight="700">Not Similar (Cor 8.3)</text>
+            <text x="224" y="112" text-anchor="middle" fill="#e2e8f0" font-size="10.5" font-weight="600">Linear Ratio (No ²)</text>
+            <text x="224" y="134" text-anchor="middle" fill="#cbd5e1" font-size="10">Same Height (h):</text>
+            <text x="224" y="150" text-anchor="middle" fill="#fde68a" font-size="10.5" font-weight="600">A₁ / A₂ = b₁ / b₂</text>
+            <text x="224" y="172" text-anchor="middle" fill="#cbd5e1" font-size="10">Same Base (b):</text>
+            <text x="224" y="188" text-anchor="middle" fill="#fde68a" font-size="10.5" font-weight="600">A₁ / A₂ = h₁ / h₂</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Conceptual Notes -->
+    <section id="concepts-sec" class="space-y-4">
+      <h2 class="text-lg font-bold text-white sm:text-xl flex items-center gap-2">
+        <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500/20 text-xs font-bold text-emerald-300">၁</span>
+        အဓိကသဘောတရား ရှင်းလင်းချက်များ (Conceptual Notes)
+      </h2>
+
+      <div class="grid gap-4 md:grid-cols-2">
+        <!-- Concept 8.1a -->
+        <article class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md bg-emerald-500/15 px-2.5 py-1 text-xs font-semibold text-emerald-300">Theorem 8.1</span>
+            <span class="text-xs text-slate-400">Book pp. 207–211</span>
+          </div>
+          <h3 class="text-base font-bold text-white">အဘယ်ကြောင့် ဧရိယာအချိုးသည် နှစ်ထပ် (<em>k</em><sup>2</sup>) ဖြစ်ရသနည်း?</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            တြိဂံတစ်ခု၏ အနားများကို <em>k</em> ဆ ချဲ့လိုက်ပါက <strong>အခြေ (<em>b</em>) သည် <em>k</em> ဆ</strong> တိုးသကဲ့သို့ <strong>အမြင့် (<em>h</em>) သည်လည်း <em>k</em> ဆ</strong> တိုးသွားသည်။
+          </p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs text-slate-300 space-y-1.5">
+            <p class="font-mono-math text-emerald-300 font-semibold">Area_new = ½ (k·b)(k·h) = k² · [½ b·h] = k² · Area_old</p>
+            <p>• ထို့ကြောင့် အနား ၂ ဆ ကြီးလျှင် ဧရိယာ <strong>4 ဆ</strong> (2<sup>2</sup>)၊ အနား ၃ ဆ ကြီးလျှင် ဧရိယာ <strong>9 ဆ</strong> (3<sup>2</sup>) ဖြစ်သွားသည်။</p>
+          </div>
+        </article>
+
+        <!-- Concept 8.1b -->
+        <article class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md bg-sky-500/15 px-2.5 py-1 text-xs font-semibold text-sky-300">Corollary 8.2</span>
+            <span class="text-xs text-slate-400">Book pp. 211–213</span>
+          </div>
+          <h3 class="text-base font-bold text-white">Altitudes, Medians နှင့် Perimeters များ၏ အချိုး</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            တူညီတြိဂံ ၂ ခုတွင် သက်ဆိုင်ရာ <strong>Altitudes (<em>h</em>)</strong>၊ <strong>Medians (<em>m</em>)</strong> နှင့် <strong>Perimeters (<em>P</em>)</strong> အားလုံးသည်လည်း အနားများနှင့် တူညီသော အချိုး <em>k</em> အတိုင်းသာ ပြောင်းလဲသည်။
+          </p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs text-slate-300 space-y-1.5">
+            <p class="font-mono-math text-sky-300 font-semibold">A₁ / A₂ = (s₁/s₂)² = (h₁/h₂)² = (m₁/m₂)² = (P₁/P₂)²</p>
+            <p>• ဧရိယာအချိုး ပေးထားပြီး အနား/အမြင့်အချိုး ပြန်ရှာလိုလျှင် <strong>Square Root (√)</strong> ယူပေးရမည်။</p>
+          </div>
+        </article>
+
+        <!-- Concept 8.1c -->
+        <article class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md bg-amber-500/15 px-2.5 py-1 text-xs font-semibold text-amber-300">Corollary 8.3 (Exam Trap!)</span>
+            <span class="text-xs text-slate-400">Book pp. 213–215</span>
+          </div>
+          <h3 class="text-base font-bold text-white">အမြင့်တူ / အခြေတူ တြိဂံများ (နှစ်ထပ်မတင်ရ!)</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            စာမေးပွဲတွင် အများဆုံးမှားတတ်သော အချက်ဖြစ်သည်။ တြိဂံ ၂ ခုသည် ထိပ်ချွန် (Vertex) တူပြီး မျဉ်းဖြောင့်တစ်ကြောင်းတည်းပေါ်၌ အခြေရှိနေပါက <strong>အမြင့် (<em>h</em>) တူညီ</strong> သော်လည်း Similar မဟုတ်ပါ။
+          </p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs text-slate-300 space-y-1.5">
+            <p>• <strong>Same Altitude (h):</strong> Area(Δ<sub>1</sub>) / Area(Δ<sub>2</sub>) = <strong><em>b</em><sub>1</sub> / <em>b</em><sub>2</sub></strong> (နှစ်ထပ်မတင်ရပါ)</p>
+            <p>• <strong>Same Base (b):</strong> Area(Δ<sub>1</sub>) / Area(Δ<sub>2</sub>) = <strong><em>h</em><sub>1</sub> / <em>h</em><sub>2</sub></strong> (နှစ်ထပ်မတင်ရပါ)</p>
+          </div>
+        </article>
+
+        <!-- Concept 8.1d -->
+        <article class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md bg-indigo-500/15 px-2.5 py-1 text-xs font-semibold text-indigo-300">Parallel Cut &amp; Trapezium</span>
+            <span class="text-xs text-slate-400">Book pp. 216–221</span>
+          </div>
+          <h3 class="text-base font-bold text-white"><em>DE</em> ∥ <em>BC</em> မျဉ်းပြိုင်ဖြတ်ခြင်း နှင့် Trapezium ဧရိယာ</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            Δ<em>ABC</em> အတွင်း <em>DE</em> ∥ <em>BC</em> ဆွဲလျှင် Δ<em>ADE</em> ~ Δ<em>ABC</em> ဖြစ်လာသည်။ သတိပြုရန်မှာ <strong>Trapezium <em>BCED</em> သည် Δ နှင့် Similar မဟုတ်ပါ</strong>။
+          </p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs text-slate-300 space-y-1.5">
+            <p>• <strong>မှန်ကန်သောနည်း:</strong> Area(<em>BCED</em>) = Area(Δ<em>ABC</em>) - Area(Δ<em>ADE</em>) ဖြင့် နှုတ်၍ ရှာပါ။</p>
+            <p>• <strong>ဥပမာ:</strong> <em>AD</em> : <em>DB</em> = 2 : 3 ဆိုလျှင် <em>AD</em> : <em>AB</em> = 2 : 5 ဖြစ်၍ ဧရိယာမှာ 2<sup>2</sup> : 5<sup>2</sup> = 4 : 25 ဖြစ်ပြီး Trapezium မှာ 25 - 4 = <strong>21 အပိုင်း</strong> ဖြစ်သည်။</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 2: Focused 3D Visual Explorer -->
+    <section id="visual-3d-sec" class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-white sm:text-xl flex items-center gap-2">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500/20 text-xs font-bold text-emerald-300">၂</span>
+            3D Similar Triangle Scale Visualizer (k vs. k²)
+          </h2>
+          <p class="mt-1 text-xs sm:text-sm text-slate-400">
+            ဘယ်ဘက်ရှိ မူလတြိဂံ (Scale = 1) ကို <em>k</em> ဆ ချဲ့လိုက်သောအခါ ညာဘက်ရှိ တြိဂံသစ်၏ ဧရိယာသည် <strong><em>k</em><sup>2</sup> ဆ</strong> ကြီးထွားသွားပုံကို 3D တြိဂံပြားများဖြင့် နှိုင်းယှဉ်ကြည့်ပါ။
+          </p>
+        </div>
+      </div>
+
+      <div class="grid gap-4 lg:grid-cols-4">
+        <div class="relative lg:col-span-3 h-72 sm:h-80 overflow-hidden rounded-xl border border-slate-800 bg-slate-950">
+          <canvas id="sim-3d-canvas" class="h-full w-full block"></canvas>
+          <div class="pointer-events-none absolute left-3 top-3 flex flex-wrap gap-2 text-[11px]">
+            <span class="rounded border border-sky-500/40 bg-slate-900/90 px-2 py-0.5 text-sky-300">▲ Left: ΔABC (Scale = 1)</span>
+            <span class="rounded border border-emerald-500/40 bg-slate-900/90 px-2 py-0.5 text-emerald-300">▲ Right: ΔDEF (Scale = k)</span>
+          </div>
+          <button id="reset-3d-view" type="button" class="absolute bottom-3 right-3 rounded-lg border border-slate-700 bg-slate-900/90 px-2.5 py-1 text-[11px] font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">
+            View ပြန်ချိန်ရန်
+          </button>
+        </div>
+
+        <!-- Scale Controls & Readouts -->
+        <div class="flex flex-col justify-between rounded-xl border border-slate-800 bg-slate-950/90 p-4 space-y-3">
+          <div class="space-y-3">
+            <div>
+              <div class="flex justify-between text-xs">
+                <span class="text-slate-300">Scale Factor (k = DE / AB)</span>
+                <span id="k-val-badge" class="font-mono-math text-emerald-300 font-bold">k = 2.0</span>
+              </div>
+              <input id="sl-k" type="range" min="0.5" max="3" step="0.5" value="2" class="mt-2 w-full accent-emerald-400 cursor-pointer" />
+              <div class="mt-1 flex justify-between text-[10px] text-slate-500 font-mono-math">
+                <span>0.5×</span><span>1×</span><span>2×</span><span>3×</span>
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-3 space-y-2 text-xs">
+              <div class="flex justify-between">
+                <span class="text-slate-400">Side / Height Ratio:</span>
+                <span id="out-k-lin" class="font-mono-math font-bold text-sky-300">2.0 : 1</span>
+              </div>
+              <div class="flex justify-between border-t border-slate-800 pt-2">
+                <span class="text-slate-400">Area Ratio (k²):</span>
+                <span id="out-k-sq" class="font-mono-math text-base font-extrabold text-emerald-300">4.00 : 1</span>
+              </div>
+            </div>
+          </div>
+
+          <p id="k-explain" class="text-[11px] text-slate-300 leading-relaxed">
+            k = 2.0 ဖြစ်၍ ΔABC အသေး <strong>4 ခု</strong> စာ ဧရိယာနှင့် ညီမျှသည်။
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Parallel Cut & Trapezium Lab -->
+    <section id="lab-sec" class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+      <div>
+        <h2 class="text-lg font-bold text-white sm:text-xl flex items-center gap-2">
+          <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-sky-500/20 text-xs font-bold text-sky-300">၃</span>
+          Interactive Parallel Cut (DE ∥ BC) &amp; Trapezium Lab
+        </h2>
+        <p class="mt-1 text-xs sm:text-sm text-slate-400">
+          Δ<em>ABC</em> တွင် <em>DE</em> ∥ <em>BC</em> ဖြစ်ပြီး <em>AD</em> နှင့် <em>DB</em> အချိုးကို ပြောင်းလဲ၍ Δ<em>ADE</em> နှင့် Trapezium <em>BCED</em> ဧရိယာများကို တွက်ချက်ကြည့်ပါ။
+        </p>
+      </div>
+
+      <div class="grid gap-4 md:grid-cols-2 items-center">
+        <div class="rounded-xl border border-slate-800 bg-slate-950/90 p-3">
+          <svg id="trap-svg" viewBox="0 0 280 210" class="w-full h-52" aria-label="Triangle Parallel Cut Diagram"></svg>
+        </div>
+
+        <div class="space-y-3">
+          <div class="grid grid-cols-3 gap-2">
+            <label class="rounded-xl border border-slate-800 bg-slate-950/80 p-2.5 text-xs">
+              <span class="block text-slate-400 mb-1">AD parts</span>
+              <input id="in-ad" type="number" min="1" max="10" value="2" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 font-mono-math text-sm text-white focus:border-emerald-500 focus:outline-none" />
+            </label>
+            <label class="rounded-xl border border-slate-800 bg-slate-950/80 p-2.5 text-xs">
+              <span class="block text-slate-400 mb-1">DB parts</span>
+              <input id="in-db" type="number" min="1" max="10" value="3" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 font-mono-math text-sm text-white focus:border-emerald-500 focus:outline-none" />
+            </label>
+            <label class="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-2.5 text-xs">
+              <span class="block text-emerald-300 font-semibold mb-1">Area(ΔABC)</span>
+              <input id="in-area" type="number" min="1" value="100" class="w-full rounded-lg border border-emerald-500/40 bg-slate-900 px-2 py-1 font-mono-math text-sm font-bold text-emerald-300 focus:border-emerald-400 focus:outline-none" />
+            </label>
+          </div>
+
+          <div id="trap-readout" class="rounded-xl border border-slate-800 bg-slate-950/90 p-4 space-y-2 text-xs sm:text-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Complete Formula Collection -->
+    <section id="formulas-sec" class="space-y-4">
+      <div>
+        <h2 class="text-lg font-bold text-white sm:text-xl flex items-center gap-2">
+          <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500/20 text-xs font-bold text-emerald-300">၄</span>
+          အခန်း (၈) Formula အစုအဝေး (Formula Collection)
+        </h2>
+        <p class="mt-1 text-xs sm:text-sm text-slate-400">
+          Ex 8.1 ပုစ္ဆာ ၂၅ ပုဒ်လုံး တွက်ချက်ရာတွင် အသုံးပြုရမည့် ဧရိယာအချိုး Formula များကို စုစည်းပေးထားပါသည်။
+        </p>
+      </div>
+
+      <div id="formula-grid" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-xl border border-emerald-500/40 bg-slate-900/95 px-4 py-2 text-xs font-medium text-emerald-300 opacity-0 shadow-xl transition-all duration-300"></div>
+
+  <script>
+    // ==========================================
+    // 1. FORMULA COLLECTION
+    // ==========================================
+    const FORMULAS = [
+      {
+        tag: "8.1 Theorem 8.1",
+        title: "တူညီတြိဂံများ၏ ဧရိယာ နှင့် အနားအချိုး",
+        formula: "A(ΔABC) / A(ΔDEF) = (AB/DE)² = (BC/EF)² = (CA/FD)²",
+        note: "ΔABC ~ ΔDEF ဖြစ်မှသာ အနားအချိုးကို နှစ်ထပ် (Square) တင်ရမည်။",
+        copyText: "If ABC ~ DEF: Area(ABC)/Area(DEF) = (AB/DE)^2 = (BC/EF)^2 = (CA/FD)^2"
+      },
+      {
+        tag: "8.1 Corollary 8.2",
+        title: "Altitudes နှင့် Medians အချိုး",
+        formula: "A₁ / A₂ = (h₁ / h₂)² = (m₁ / m₂)²",
+        note: "သက်ဆိုင်ရာ အမြင့် (Altitudes) နှင့် အလယ်မျဉ်း (Medians) များ၏ နှစ်ထပ်အချိုးနှင့်လည်း ညီသည်။",
+        copyText: "For similar triangles: A1/A2 = (h1/h2)^2 = (m1/m2)^2"
+      },
+      {
+        tag: "Perimeter Link",
+        title: "Perimeter (ပတ်လည်အနား) အချိုး",
+        formula: "P₁ / P₂ = s₁ / s₂   ⇒   A₁ / A₂ = (P₁ / P₂)²",
+        note: "Perimeter အချိုးသည် အနားအချိုးနှင့် တူညီပြီး ဧရိယာအချိုးမှာ Perimeter နှစ်ထပ်အချိုးဖြစ်သည်။",
+        copyText: "P1/P2 = s1/s2 => A1/A2 = (P1/P2)^2"
+      },
+      {
+        tag: "8.1 Corollary 8.3a",
+        title: "အမြင့်တူ တြိဂံ ၂ ခု (Same Altitude)",
+        formula: "A₁ / A₂ = b₁ / b₂   (Same Height h)",
+        note: "Similar မဟုတ်ဘဲ အမြင့်သာတူလျှင် နှစ်ထပ်မတင်ရပါ — အခြေအချိုးသာ ဖြစ်သည်။",
+        copyText: "Triangles with same height: A1/A2 = b1/b2"
+      },
+      {
+        tag: "8.1 Corollary 8.3b",
+        title: "အခြေတူ တြိဂံ ၂ ခု (Same Base)",
+        formula: "A₁ / A₂ = h₁ / h₂   (Same Base b)",
+        note: "အခြေတူညီပါက ဧရိယာအချိုးသည် အမြင့်အချိုးသာ ဖြစ်သည်။",
+        copyText: "Triangles with same base: A1/A2 = h1/h2"
+      },
+      {
+        tag: "Parallel Cut",
+        title: "DE ∥ BC ဖြစ်သောအခါ ဧရိယာအချိုး",
+        formula: "A(ΔADE) / A(ΔABC) = (AD/AB)² = (DE/BC)²",
+        note: "AD/DB မဟုတ်ဘဲ AD/AB (တြိဂံအသေးအနား / တြိဂံအကြီးအနား) ကို သုံးရန် သတိပြုပါ။",
+        copyText: "If DE || BC in ABC: Area(ADE)/Area(ABC) = (AD/AB)^2 = (DE/BC)^2"
+      },
+      {
+        tag: "Trapezium Area",
+        title: "Trapezium BCED ဧရိယာ ရှာနည်း",
+        formula: "A(BCED) = A(ΔABC) - A(ΔADE)",
+        note: "တြိဂံအကြီးဧရိယာမှ အပေါ်တြိဂံအသေးဧရိယာကို နှုတ်၍ ရှာပါ။",
+        copyText: "Area(Trapezium BCED) = Area(ABC) - Area(ADE)"
+      },
+      {
+        tag: "Inverse Formula",
+        title: "ဧရိယာမှ အနားအချိုး ပြန်ရှာနည်း",
+        formula: "s₁ / s₂ = √( A₁ / A₂ )",
+        note: "တူညီတြိဂံများ၏ ဧရိယာပေးထားပြီး အနားအလျားရှာလိုလျှင် √ ယူပါ။",
+        copyText: "s1/s2 = sqrt(A1/A2)"
+      },
+      {
+        tag: "Basic Area",
+        title: "တြိဂံဧရိယာ အခြေခံပုံသေနည်း",
+        formula: "Area = ½ × base × height",
+        note: "Corollary 8.3 ကို သက်သေပြရာတွင် အခြေခံအဖြစ် အသုံးပြုသည်။",
+        copyText: "Area of triangle = 0.5 * base * height"
+      }
+    ];
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0", "translate-y-4");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-4");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 2200);
+    }
+
+    function copyTextSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast("Formula ကို Copy ကူးပြီးပါပြီ!");
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Formula ကို Copy ကူးပြီးပါပြီ!");
+      } catch (err) {
+        showToast("Copy ကူး၍ မရပါ");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function renderFormulas() {
+      const grid = document.getElementById("formula-grid");
+      if (!grid) return;
+      grid.innerHTML = FORMULAS.map((f, idx) => `
+        <div class="formula-card flex flex-col justify-between rounded-2xl p-4 space-y-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-md bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-300">${f.tag}</span>
+              <button type="button" data-copy-idx="${idx}" class="copy-formula-btn rounded-md border border-slate-700 bg-slate-900/80 px-2 py-0.5 text-[11px] text-slate-300 hover:border-emerald-500/50 hover:text-white transition">
+                Copy
+              </button>
+            </div>
+            <h3 class="text-sm font-bold text-white">${f.title}</h3>
+            <div class="rounded-lg border border-slate-800 bg-slate-950/90 px-3 py-2 font-mono-math text-xs sm:text-sm font-semibold text-emerald-300 overflow-x-auto">
+              ${f.formula}
+            </div>
+          </div>
+          <p class="text-xs leading-relaxed text-slate-400">${f.note}</p>
+        </div>
+      `).join("");
+
+      grid.querySelectorAll(".copy-formula-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.getAttribute("data-copy-idx"));
+          if (FORMULAS[i]) copyTextSafe(FORMULAS[i].copyText);
+        });
+      });
+    }
+
+    // ==========================================
+    // 2. INTERACTIVE PARALLEL CUT LAB
+    // ==========================================
+    function updateTrapLab() {
+      const ad = Math.max(1, parseFloat(document.getElementById("in-ad").value) || 1);
+      const db = Math.max(1, parseFloat(document.getElementById("in-db").value) || 1);
+      const totalArea = Math.max(1, parseFloat(document.getElementById("in-area").value) || 100);
+      const ab = ad + db;
+      const t = ad / ab; // ratio AD / AB
+
+      // Draw SVG
+      const svg = document.getElementById("trap-svg");
+      const Ax = 140, Ay = 20;
+      const Bx = 40, By = 190;
+      const Cx = 240, Cy = 190;
+      const Dx = Ax + t * (Bx - Ax);
+      const Dy = Ay + t * (By - Ay);
+      const Ex = Ax + t * (Cx - Ax);
+      const Ey = Ay + t * (Cy - Ay);
+
+      svg.innerHTML = `
+        <polygon points="${Dx.toFixed(1)},${Dy.toFixed(1)} ${Ex.toFixed(1)},${Ey.toFixed(1)} ${Cx},${Cy} ${Bx},${By}" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" stroke-width="1.5" />
+        <polygon points="${Ax},${Ay} ${Dx.toFixed(1)},${Dy.toFixed(1)} ${Ex.toFixed(1)},${Ey.toFixed(1)}" fill="rgba(52,211,153,0.22)" stroke="#34d399" stroke-width="2" />
+        <line x1="${Ax}" y1="${Ay}" x2="${Bx}" y2="${By}" stroke="#94a3b8" stroke-width="1.5" />
+        <line x1="${Ax}" y1="${Ay}" x2="${Cx}" y2="${Cy}" stroke="#94a3b8" stroke-width="1.5" />
+        <line x1="${Bx}" y1="${By}" x2="${Cx}" y2="${Cy}" stroke="#38bdf8" stroke-width="2" />
+        <text x="${Ax - 4}" y="${Ay - 5}" fill="#e2e8f0" font-size="11" font-weight="700">A</text>
+        <text x="${Bx - 14}" y="${By + 4}" fill="#e2e8f0" font-size="11" font-weight="700">B</text>
+        <text x="${Cx + 5}" y="${Cy + 4}" fill="#e2e8f0" font-size="11" font-weight="700">C</text>
+        <text x="${(Dx - 16).toFixed(1)}" y="${(Dy + 3).toFixed(1)}" fill="#6ee7b7" font-size="11" font-weight="700">D</text>
+        <text x="${(Ex + 6).toFixed(1)}" y="${(Ey + 3).toFixed(1)}" fill="#6ee7b7" font-size="11" font-weight="700">E</text>
+        <text x="140" y="${(Ay + Dy) / 2 + 6}" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="600">ΔADE</text>
+        <text x="140" y="${(Dy + By) / 2 + 4}" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="600">Trapezium BCED</text>
+      `;
+
+      const areaADE = totalArea * (t * t);
+      const areaTrap = totalArea - areaADE;
+      const sqAD = ad * ad;
+      const sqAB = ab * ab;
+
+      document.getElementById("trap-readout").innerHTML = `
+        <div class="font-mono-math text-slate-300">AD : AB = ${ad} : ${ab}</div>
+        <div class="font-mono-math text-emerald-300 font-bold">Area(ΔADE) : Area(ΔABC) = ${ad}² : ${ab}² = ${sqAD} : ${sqAB}</div>
+        <div class="border-t border-slate-800 pt-2 flex justify-between">
+          <span class="text-slate-400">Area(ΔADE):</span>
+          <span class="font-mono-math font-bold text-emerald-300">${areaADE.toFixed(2)}</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400">Area(Trapezium BCED):</span>
+          <span class="font-mono-math font-bold text-sky-300">${areaTrap.toFixed(2)} (${sqAB - sqAD}/${sqAB} parts)</span>
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // 3. 3D SCALE VISUALIZER (THREE.JS)
+    // ==========================================
+    let scaleK = 2.0;
+
+    function init3DScale() {
+      const canvas = document.getElementById("sim-3d-canvas");
+      if (!canvas || typeof THREE === "undefined") return;
+
+      const parent = canvas.parentElement;
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+
+      let camTheta = 0.25;
+      let camPhi = 0.88;
+      let camRadius = 11.0;
+
+      function updateCamera() {
+        camera.position.x = camRadius * Math.sin(camPhi) * Math.sin(camTheta);
+        camera.position.y = camRadius * Math.cos(camPhi);
+        camera.position.z = camRadius * Math.sin(camPhi) * Math.cos(camTheta);
+        camera.lookAt(0, 0, 0);
+      }
+      updateCamera();
+
+      function resize() {
+        const w = parent.clientWidth || 600;
+        const h = parent.clientHeight || 320;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+      const dirLight = new THREE.DirectionalLight(0x34d399, 0.9);
+      dirLight.position.set(5, 10, 6);
+      scene.add(dirLight);
+
+      const grid = new THREE.GridHelper(12, 12, 0x334155, 0x1e293b);
+      scene.add(grid);
+
+      function makeTriPrism(s, colorHex) {
+        const shape = new THREE.Shape();
+        const w = 1.4 * s;
+        const h = 1.4 * s;
+        shape.moveTo(-w / 2, -h / 2);
+        shape.lineTo(w / 2, -h / 2);
+        shape.lineTo(0, h / 2);
+        shape.closePath();
+        const geo = new THREE.ExtrudeGeometry(shape, { depth: 0.28, bevelEnabled: false });
+        geo.rotateX(-Math.PI / 2);
+        return new THREE.Mesh(
+          geo,
+          new THREE.MeshStandardMaterial({ color: colorHex, emissive: colorHex, emissiveIntensity: 0.25, roughness: 0.35 })
+        );
+      }
+
+      const leftTri = makeTriPrism(1.0, 0x38bdf8);
+      leftTri.position.set(-2.6, 0.02, 0);
+      scene.add(leftTri);
+
+      let rightTri = null;
+
+      function rebuildRightTri() {
+        if (rightTri) {
+          scene.remove(rightTri);
+          rightTri.geometry.dispose();
+        }
+        rightTri = makeTriPrism(scaleK, 0x34d399);
+        rightTri.position.set(1.8, 0.02, 0);
+        scene.add(rightTri);
+
+        const k2 = scaleK * scaleK;
+        document.getElementById("k-val-badge").textContent = `k = ${scaleK.toFixed(1)}`;
+        document.getElementById("out-k-lin").textContent = `${scaleK.toFixed(1)} : 1`;
+        document.getElementById("out-k-sq").textContent = `${k2.toFixed(2)} : 1`;
+        document.getElementById("k-explain").innerHTML = `k = ${scaleK.toFixed(1)} ဖြစ်၍ ΔABC အသေး <strong>${k2.toFixed(2)} ခု</strong> စာ ဧရိယာနှင့် ညီမျှသည်။`;
+      }
+
+      // Orbit drag
+      let dragging = false, prevX = 0, prevY = 0;
+      canvas.addEventListener("pointerdown", (e) => {
+        dragging = true; prevX = e.clientX; prevY = e.clientY;
+        canvas.setPointerCapture(e.pointerId);
+      });
+      canvas.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        camTheta -= (e.clientX - prevX) * 0.008;
+        camPhi = Math.max(0.25, Math.min(1.4, camPhi - (e.clientY - prevY) * 0.008));
+        prevX = e.clientX; prevY = e.clientY;
+        updateCamera();
+      });
+      canvas.addEventListener("pointerup", () => { dragging = false; });
+      canvas.addEventListener("pointercancel", () => { dragging = false; });
+
+      const slK = document.getElementById("sl-k");
+      if (slK) {
+        slK.addEventListener("input", () => {
+          scaleK = parseFloat(slK.value) || 1;
+          rebuildRightTri();
+        });
+      }
+
+      const resetViewBtn = document.getElementById("reset-3d-view");
+      if (resetViewBtn) {
+        resetViewBtn.addEventListener("click", () => {
+          camTheta = 0.25; camPhi = 0.88;
+          updateCamera();
+        });
+      }
+
+      rebuildRightTri();
+
+      function animate() {
+        requestAnimationFrame(animate);
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    // ==========================================
+    // 4. BOOTSTRAP
+    // ==========================================
+    window.addEventListener("DOMContentLoaded", () => {
+      renderFormulas();
+      updateTrapLab();
+      init3DScale();
+
+      ["in-ad", "in-db", "in-area"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("input", updateTrapLab);
+      });
+    });
+  </script>
+</body>
+</html>
