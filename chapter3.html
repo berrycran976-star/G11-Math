@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 3: Elementary Functions &amp; Transformations — Grade 11 Maths</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans Myanmar', system-ui, -apple-system, sans-serif;
+      background-color: #0b1120;
+      color: #e2e8f0;
+    }
+    .font-mono-math {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .formula-card {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.65));
+      border: 1px solid rgba(167, 139, 250, 0.25);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .formula-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(167, 139, 250, 0.55);
+      box-shadow: 0 10px 24px -8px rgba(139, 92, 246, 0.25);
+    }
+    #transform-3d-canvas {
+      cursor: grab;
+      touch-action: none;
+    }
+    #transform-3d-canvas:active {
+      cursor: grabbing;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-violet-500/30 selection:text-violet-200">
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 text-sm font-extrabold text-white shadow-lg shadow-violet-500/20">
+          Ch 3
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="rounded-md border border-violet-500/30 bg-violet-500/10 px-2 py-0.5 text-[11px] font-semibold text-violet-300">Functions &amp; Calculus • Book pp. 43–60</span>
+            <span class="text-[11px] text-slate-400">PDF pp. 46–63</span>
+          </div>
+          <h1 class="mt-0.5 text-sm font-bold tracking-tight text-white sm:text-base">
+            Elementary Functions and Transformations
+          </h1>
+        </div>
+      </div>
+
+      <nav class="flex flex-wrap items-center gap-1.5 text-xs">
+        <a href="#concepts-sec" class="rounded-lg bg-slate-800/90 px-2.5 py-1.5 font-medium text-slate-200 hover:bg-violet-500/20 hover:text-violet-300 transition">၁။ Concepts</a>
+        <a href="#visual-3d-sec" class="rounded-lg bg-slate-800/90 px-2.5 py-1.5 font-medium text-slate-200 hover:bg-violet-500/20 hover:text-violet-300 transition">၂။ 3D Morph</a>
+        <a href="#gallery-sec" class="rounded-lg bg-slate-800/90 px-2.5 py-1.5 font-medium text-slate-200 hover:bg-violet-500/20 hover:text-violet-300 transition">၃။ 8 Parent Graphs</a>
+        <a href="#formulas-sec" class="rounded-lg bg-violet-500/20 border border-violet-500/40 px-2.5 py-1.5 font-semibold text-violet-300 hover:bg-violet-500/30 transition">၄။ Formulas</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl space-y-8 px-4 py-6 sm:px-6">
+    <!-- Hero Overview Banner -->
+    <section class="glass-card relative overflow-hidden rounded-2xl p-5 sm:p-7">
+      <div class="grid gap-6 lg:grid-cols-3 lg:items-center">
+        <div class="lg:col-span-2 space-y-3">
+          <p class="text-xs font-semibold uppercase tracking-wider text-violet-400">Grade 11 Mathematics — Conceptual Article</p>
+          <h2 class="text-xl font-extrabold text-white sm:text-2xl">
+            အခြေခံဖန်ရှင်များ နှင့် ပုံစံပြောင်းလဲခြင်းများ (Transformations)
+          </h2>
+          <p class="text-sm leading-relaxed text-slate-300">
+            ရှုပ်ထွေးသော ဂရပ်များကို တစ်မှတ်ချင်း အစားသွင်းဆွဲနေစရာမလိုဘဲ <strong class="text-white">အခြေခံဖန်ရှင် ၈ မျိုး (Parent Functions)</strong> မှစတင်၍ ရွှေ့ခြင်း (Translation)၊ ရောင်ပြန်ဟပ်ခြင်း (Reflection) နှင့် ဆွဲဆန့်/ချုံ့ခြင်း (Scaling) တို့ဖြင့် <strong class="text-violet-300"><em>y</em> = <em>a f</em>(<em>bx</em> + <em>c</em>) + <em>d</em></strong> ပုံစံသို့ အဆင့်ဆင့် ပြောင်းလဲဆွဲသားနည်းကို ဤအခန်းတွင် လေ့လာရမည်။
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1 text-xs">
+            <span class="rounded-full border border-slate-700 bg-slate-900/90 px-3 py-1 text-slate-300">3.1 8 Elementary Functions</span>
+            <span class="rounded-full border border-slate-700 bg-slate-900/90 px-3 py-1 text-slate-300">3.2 Translations &amp; Reflections</span>
+            <span class="rounded-full border border-slate-700 bg-slate-900/90 px-3 py-1 text-slate-300">Even &amp; Odd Symmetry</span>
+            <span class="rounded-full border border-slate-700 bg-slate-900/90 px-3 py-1 text-slate-300">y = a f(bx + c) + d</span>
+          </div>
+        </div>
+
+        <!-- SVG Concept Flow Diagram -->
+        <div class="rounded-xl border border-slate-800 bg-slate-950/90 p-4">
+          <p class="mb-2 text-center text-[11px] font-semibold uppercase tracking-wider text-slate-400">Transformation Mapping Flow</p>
+          <svg viewBox="0 0 300 220" class="w-full h-auto" aria-label="Chapter 3 Transformation Flow Diagram">
+            <defs>
+              <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa" />
+              </marker>
+            </defs>
+            <rect x="35" y="10" width="230" height="36" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
+            <text x="150" y="32" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="600">Parent Point: (x, y) on y = f(x)</text>
+
+            <line x1="150" y1="46" x2="150" y2="66" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arrow-violet)" />
+
+            <rect x="20" y="68" width="260" height="44" rx="8" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5" />
+            <text x="150" y="87" text-anchor="middle" fill="#ddd6fe" font-size="11.5" font-weight="600">Inside f(bx + c): Horizontal Changes</text>
+            <text x="150" y="103" text-anchor="middle" fill="#94a3b8" font-size="10.5">x_new = (x - c) / b  (Shift &amp; Scale)</text>
+
+            <line x1="150" y1="112" x2="150" y2="132" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arrow-violet)" />
+
+            <rect x="20" y="134" width="260" height="44" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="1.5" />
+            <text x="150" y="153" text-anchor="middle" fill="#6ee7b7" font-size="11.5" font-weight="600">Outside a·f(...) + d: Vertical Changes</text>
+            <text x="150" y="169" text-anchor="middle" fill="#94a3b8" font-size="10.5">y_new = a·y + d  (Reflect, Scale &amp; Shift)</text>
+
+            <text x="150" y="203" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">Result: ( (x - c)/b ,  ay + d )</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Conceptual Notes -->
+    <section id="concepts-sec" class="space-y-4">
+      <h2 class="text-lg font-bold text-white sm:text-xl flex items-center gap-2">
+        <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-violet-500/20 text-xs font-bold text-violet-300">၁</span>
+        အဓိကသဘောတရား ရှင်းလင်းချက်များ (Conceptual Notes)
+      </h2>
+
+      <div class="grid gap-4 md:grid-cols-2">
+        <!-- Concept 3.1 -->
+        <article class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md bg-violet-500/15 px-2.5 py-1 text-xs font-semibold text-violet-300">3.1 Elementary Functions</span>
+            <span class="text-xs text-slate-400">Book pp. 43–46</span>
+          </div>
+          <h3 class="text-base font-bold text-white">အခြေခံ ဂရပ် ၈ မျိုး (Parent Functions)</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            သင်္ချာတွင် ဖန်ရှင်အများစုသည် အခြေခံဂရပ် ၈ မျိုး (<em>y</em> = 1, <em>x</em>, √<em>x</em>, <em>x</em><sup>2</sup>, |<em>x</em>|, 1/<em>x</em>, <em>x</em><sup>3</sup>, <sup>3</sup>√<em>x</em>) မှ ဆင်းသက်လာကြသည်။
+          </p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs text-slate-300 space-y-1.5">
+            <p>• <strong>Domain ကန့်သတ်ချက်များ:</strong> √<em>x</em> တွင် <em>x</em> ≥ 0 ဖြစ်ရမည်။ 1/<em>x</em> တွင် <em>x</em> ≠ 0 ဖြစ်၍ Asymptotes (<em>x</em>=0, <em>y</em>=0) များ ရှိသည်။</p>
+            <p>• <strong>Key Points:</strong> ဂရပ်တစ်ခုစီ၏ မူလအမှတ်များ (ဥပမာ (0,0), (1,1), (-1,1)) ကို မှတ်ထားပါက Transformation ဆွဲရာတွင် အလွန်လွယ်ကူသည်။</p>
+          </div>
+        </article>
+
+        <!-- Concept 3.2 -->
+        <article class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md bg-sky-500/15 px-2.5 py-1 text-xs font-semibold text-sky-300">3.2 Translations</span>
+            <span class="text-xs text-slate-400">Book pp. 47–50</span>
+          </div>
+          <h3 class="text-base font-bold text-white">ဒေါင်လိုက် နှင့် အလျားလိုက် ရွှေ့ခြင်း (Shifts)</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            ဂရပ်၏ ပုံသဏ္ဌာန်နှင့် အရွယ်အစား မပြောင်းလဲဘဲ နေရာသာ ရွှေ့သွားခြင်းဖြစ်သည်။ <strong>Vertical</strong> သည် တိုက်ရိုက်ဖြစ်သော်လည်း <strong>Horizontal</strong> သည် လက္ခဏာပြောင်းပြန် ဖြစ်တတ်သည်ကို သတိပြုပါ။
+          </p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs text-slate-300 space-y-1.5">
+            <p>• <strong>Vertical:</strong> <em>y</em> = <em>f</em>(<em>x</em>) + <em>k</em> ⇒ <em>k</em> &gt; 0 အပေါ်သို့၊ <em>k</em> &lt; 0 အောက်သို့ ရွှေ့သည်။</p>
+            <p>• <strong>Horizontal:</strong> <em>y</em> = <em>f</em>(<em>x</em> - <em>h</em>) ⇒ <em>x</em> - <em>h</em> = 0 မှ <em>x</em> = <em>h</em> ရ၍ <strong>ညာဘက်သို့ <em>h</em></strong> ရွှေ့သည် (<em>f</em>(<em>x</em> + 2) ဆိုလျှင် ဘယ်ဘက်သို့ 2 ရွှေ့သည်)။</p>
+          </div>
+        </article>
+
+        <!-- Concept 3.3 -->
+        <article class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md bg-emerald-500/15 px-2.5 py-1 text-xs font-semibold text-emerald-300">Reflections &amp; Symmetry</span>
+            <span class="text-xs text-slate-400">Book pp. 50–53</span>
+          </div>
+          <h3 class="text-base font-bold text-white">ရောင်ပြန်ဟပ်ခြင်း နှင့် Even / Odd Functions</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            အနှုတ်လက္ခဏာ (-) သည် ဂရပ်ကို ဝင်ရိုးပေါ်တွင် ရောင်ပြန်ဟပ် (Flip) စေသည်။ ထိုသဘောတရားဖြင့် ဖန်ရှင်များ၏ Symmetry ကို စစ်ဆေးနိုင်သည်။
+          </p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs text-slate-300 space-y-1.5">
+            <p>• <strong>Even Function:</strong> <em>f</em>(-<em>x</em>) = <em>f</em>(<em>x</em>) ⇒ <em>y</em>-axis ကို ဗဟိုပြု၍ ဘယ်/ညာ တူညီသည် (ဥပမာ <em>x</em><sup>2</sup>, |<em>x</em>|)။</p>
+            <p>• <strong>Odd Function:</strong> <em>f</em>(-<em>x</em>) = -<em>f</em>(<em>x</em>) ⇒ Origin (0,0) ကို ဗဟိုပြု၍ ဆန့်ကျင်ဘက်တူညီသည် (ဥပမာ <em>x</em><sup>3</sup>, 1/<em>x</em>)။</p>
+          </div>
+        </article>
+
+        <!-- Concept 3.4 -->
+        <article class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md bg-amber-500/15 px-2.5 py-1 text-xs font-semibold text-amber-300">Scaling &amp; Combined</span>
+            <span class="text-xs text-slate-400">Book pp. 53–60</span>
+          </div>
+          <h3 class="text-base font-bold text-white">ဆွဲဆန့်/ချုံ့ခြင်း နှင့် <em>y</em> = <em>a f</em>(<em>bx</em> + <em>c</em>) + <em>d</em></h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            <em>a</em> သည် ဒေါင်လိုက် (Vertical) ကို ပြောင်းလဲစေပြီး <em>b</em> သည် အလျားလိုက် (Horizontal) ကို <strong>1/<em>b</em> အချိုး</strong> ဖြင့် ပြောင်းလဲစေသည်။
+          </p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs text-slate-300 space-y-1.5">
+            <p>• <strong>Point Mapping Formula:</strong> မူလဂရပ်ပေါ်ရှိ အမှတ် (<em>x</em>, <em>y</em>) တိုင်းသည် ပုံစံသစ်တွင် <strong>((<em>x</em> - <em>c</em>)/<em>b</em>, <em>ay</em> + <em>d</em>)</strong> သို့ တိကျစွာ ရောက်ရှိသွားသည်။</p>
+            <p>• |<em>b</em>| &gt; 1 ဖြစ်လျှင် ဂရပ်က အလျားလိုက် <strong>ကျဉ်း (Compress)</strong> သွားပြီး 0 &lt; |<em>b</em>| &lt; 1 ဖြစ်လျှင် <strong>ကျယ် (Stretch)</strong> သွားသည်။</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 2: Focused 3D Visual Explorer -->
+    <section id="visual-3d-sec" class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-white sm:text-xl flex items-center gap-2">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-violet-500/20 text-xs font-bold text-violet-300">၂</span>
+            3D Transformation Morphing Visualizer
+          </h2>
+          <p class="mt-1 text-xs sm:text-sm text-slate-400">
+            အနောက်ဘက်ရှိ <strong class="text-sky-300">မူလ Parent Graph</strong> မှ အရှေ့ဘက်ရှိ <strong class="text-violet-300">Transformed Graph</strong> သို့ အမှတ်တစ်ခုချင်းစီ ရွှေ့ပြောင်း/ဆွဲဆန့်သွားပုံကို 3D ချိတ်ဆက်မျဉ်းများဖြင့် ကြည့်ရှုနိုင်ပါသည်။
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-1.5" id="parent-fn-btns">
+          <button type="button" data-fn="x2" class="fn-btn rounded-lg bg-violet-500 px-2.5 py-1.5 text-xs font-semibold text-white transition">x²</button>
+          <button type="button" data-fn="abs" class="fn-btn rounded-lg bg-slate-800 px-2.5 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">|x|</button>
+          <button type="button" data-fn="sqrt" class="fn-btn rounded-lg bg-slate-800 px-2.5 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">√x</button>
+          <button type="button" data-fn="x3" class="fn-btn rounded-lg bg-slate-800 px-2.5 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">x³</button>
+          <button type="button" data-fn="cbrt" class="fn-btn rounded-lg bg-slate-800 px-2.5 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">³√x</button>
+        </div>
+      </div>
+
+      <div class="grid gap-4 lg:grid-cols-4">
+        <div class="relative lg:col-span-3 h-72 sm:h-80 overflow-hidden rounded-xl border border-slate-800 bg-slate-950">
+          <canvas id="transform-3d-canvas" class="h-full w-full block"></canvas>
+          <div class="pointer-events-none absolute left-3 top-3 flex flex-wrap gap-2 text-[11px]">
+            <span class="rounded border border-sky-500/40 bg-slate-900/90 px-2 py-0.5 text-sky-300">● Back: Parent f(x)</span>
+            <span class="rounded border border-violet-500/40 bg-slate-900/90 px-2 py-0.5 text-violet-300">● Front: Transformed</span>
+          </div>
+          <button id="reset-3d-view" type="button" class="absolute bottom-3 right-3 rounded-lg border border-slate-700 bg-slate-900/90 px-2.5 py-1 text-[11px] font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">
+            View ပြန်ချိန်ရန်
+          </button>
+        </div>
+
+        <!-- Sliders & Live Equation -->
+        <div class="flex flex-col justify-between rounded-xl border border-slate-800 bg-slate-950/90 p-4 space-y-3">
+          <div class="space-y-2.5">
+            <div class="rounded-lg border border-violet-500/30 bg-violet-500/10 p-2.5 text-center">
+              <div class="text-[10px] text-slate-400">လက်ရှိ ညီမျှခြင်း (Current Equation)</div>
+              <div id="live-eq" class="font-mono-math mt-0.5 text-xs sm:text-sm font-bold text-violet-200">y = 1 f(1x + 0) + 0</div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs"><span class="text-slate-300">a (Vertical Scale/Flip)</span><span id="val-a" class="font-mono-math text-violet-300 font-bold">1</span></div>
+              <input id="sl-a" type="range" min="-2" max="2" step="0.5" value="1" class="w-full accent-violet-400 cursor-pointer" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs"><span class="text-slate-300">b (Horizontal Scale/Flip)</span><span id="val-b" class="font-mono-math text-sky-300 font-bold">1</span></div>
+              <input id="sl-b" type="range" min="-2" max="2" step="0.5" value="1" class="w-full accent-sky-400 cursor-pointer" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs"><span class="text-slate-300">c (Horizontal Shift)</span><span id="val-c" class="font-mono-math text-amber-300 font-bold">0</span></div>
+              <input id="sl-c" type="range" min="-3" max="3" step="0.5" value="0" class="w-full accent-amber-400 cursor-pointer" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs"><span class="text-slate-300">d (Vertical Shift)</span><span id="val-d" class="font-mono-math text-emerald-300 font-bold">0</span></div>
+              <input id="sl-d" type="range" min="-3" max="3" step="0.5" value="0" class="w-full accent-emerald-400 cursor-pointer" />
+            </div>
+          </div>
+
+          <div class="space-y-2 border-t border-slate-800 pt-2">
+            <div id="point-map-preview" class="font-mono-math text-[11px] text-slate-300">Sample: (1, 1) → (1, 1)</div>
+            <button id="reset-params-btn" type="button" class="w-full rounded-lg border border-slate-700 bg-slate-800/90 py-1.5 text-xs font-semibold text-slate-200 hover:bg-slate-700 transition">
+              မူလ Parent Graph သို့ ပြန်ထားရန်
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: 8 Elementary Parent Functions Gallery -->
+    <section id="gallery-sec" class="space-y-4">
+      <div>
+        <h2 class="text-lg font-bold text-white sm:text-xl flex items-center gap-2">
+          <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-sky-500/20 text-xs font-bold text-sky-300">၃</span>
+          အခြေခံဖန်ရှင် ၈ မျိုး (3.1 Elementary Functions Gallery)
+        </h2>
+        <p class="mt-1 text-xs sm:text-sm text-slate-400">
+          ဖန်ရှင်တစ်ခုစီ၏ ပုံသဏ္ဌာန်၊ Domain / Range နှင့် Even/Odd Symmetry တို့ကို တစ်နေရာတည်းတွင် နှိုင်းယှဉ်ကြည့်နိုင်ပါသည်။
+        </p>
+      </div>
+
+      <div id="parent-gallery" class="grid gap-3 grid-cols-2 md:grid-cols-4"></div>
+    </section>
+
+    <!-- Section 4: Complete Formula Collection -->
+    <section id="formulas-sec" class="space-y-4">
+      <div>
+        <h2 class="text-lg font-bold text-white sm:text-xl flex items-center gap-2">
+          <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500/20 text-xs font-bold text-emerald-300">၄</span>
+          အခန်း (၃) Formula အစုအဝေး (Formula Collection)
+        </h2>
+        <p class="mt-1 text-xs sm:text-sm text-slate-400">
+          Ex 3.1 ပုစ္ဆာများ တွက်ချက်ရာတွင် အသုံးပြုရမည့် Transformation စည်းမျဉ်းများနှင့် Symmetry Formula များကို စုစည်းပေးထားပါသည်။
+        </p>
+      </div>
+
+      <div id="formula-grid" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-xl border border-emerald-500/40 bg-slate-900/95 px-4 py-2 text-xs font-medium text-emerald-300 opacity-0 shadow-xl transition-all duration-300"></div>
+
+  <script>
+    // ==========================================
+    // 1. 8 ELEMENTARY FUNCTIONS GALLERY
+    // ==========================================
+    const PARENT_CARDS = [
+      { name: "Constant", eq: "y = 1", domain: "ℝ", range: "{1}", sym: "Even", path: "M 10 38 L 110 38" },
+      { name: "Identity", eq: "y = x", domain: "ℝ", range: "ℝ", sym: "Odd", path: "M 15 90 L 105 10" },
+      { name: "Square Root", eq: "y = √x", domain: "[0, ∞)", range: "[0, ∞)", sym: "Neither", path: "M 60 50 Q 75 26 108 16" },
+      { name: "Quadratic", eq: "y = x²", domain: "ℝ", range: "[0, ∞)", sym: "Even", path: "M 22 12 Q 60 88 98 12" },
+      { name: "Absolute Value", eq: "y = |x|", domain: "ℝ", range: "[0, ∞)", sym: "Even", path: "M 18 14 L 60 50 L 102 14" },
+      { name: "Reciprocal", eq: "y = 1 / x", domain: "ℝ \\ {0}", range: "ℝ \\ {0}", sym: "Odd", path: "M 66 10 Q 68 44 108 46 M 12 54 Q 52 56 54 90" },
+      { name: "Cubic", eq: "y = x³", domain: "ℝ", range: "ℝ", sym: "Odd", path: "M 30 90 C 46 52, 74 48, 90 10" },
+      { name: "Cube Root", eq: "y = ³√x", domain: "ℝ", range: "ℝ", sym: "Odd", path: "M 12 72 C 48 68, 72 32, 108 28" }
+    ];
+
+    function renderGallery() {
+      const el = document.getElementById("parent-gallery");
+      if (!el) return;
+      el.innerHTML = PARENT_CARDS.map((p) => {
+        const badgeCls = p.sym === "Even"
+          ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
+          : p.sym === "Odd"
+            ? "bg-amber-500/15 text-amber-300 border-amber-500/30"
+            : "bg-slate-800 text-slate-300 border-slate-700";
+        return `
+          <div class="glass-card rounded-2xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-mono-math text-sm font-bold text-violet-300">${p.eq}</span>
+              <span class="rounded border px-1.5 py-0.5 text-[10px] font-semibold ${badgeCls}">${p.sym}</span>
+            </div>
+            <div class="rounded-lg border border-slate-800 bg-slate-950/90 p-2">
+              <svg viewBox="0 0 120 100" class="w-full h-20" aria-label="${p.name} graph">
+                <line x1="60" y1="4" x2="60" y2="96" stroke="#334155" stroke-width="1" />
+                <line x1="6" y1="50" x2="114" y2="50" stroke="#334155" stroke-width="1" />
+                <path d="${p.path}" fill="none" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="text-[11px] text-slate-400 space-y-0.5">
+              <div class="font-semibold text-slate-200">${p.name}</div>
+              <div>D: <span class="font-mono-math text-slate-300">${p.domain}</span> | R: <span class="font-mono-math text-slate-300">${p.range}</span></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ==========================================
+    // 2. FORMULA COLLECTION
+    // ==========================================
+    const FORMULAS = [
+      {
+        tag: "General Form",
+        title: "ပေါင်းစပ် Transformation ပုံစံ",
+        formula: "y = a · f(bx + c) + d",
+        note: "a: Vertical scale/flip, b: Horizontal scale/flip, c: Horizontal shift, d: Vertical shift.",
+        copyText: "y = a * f(bx + c) + d"
+      },
+      {
+        tag: "Point Mapping",
+        title: "အမှတ်တစ်ခုချင်းစီ ပြောင်းလဲနည်း",
+        formula: "(x, y)  ↦  ( (x - c) / b ,  ay + d )",
+        note: "မူလဂရပ်ပေါ်ရှိ Key Points များကို ဤပုံသေနည်းထဲထည့်၍ ဂရပ်သစ်ကို တိကျစွာ ဆွဲနိုင်သည်။",
+        copyText: "(x, y) -> ((x - c)/b, a*y + d)"
+      },
+      {
+        tag: "Vertical Shift",
+        title: "ဒေါင်လိုက်ရွှေ့ခြင်း (Translation)",
+        formula: "y = f(x) + d   ⇒   (x, y + d)",
+        note: "d > 0 ဖြစ်လျှင် အပေါ်သို့ d ယူနစ်၊ d < 0 ဖြစ်လျှင် အောက်သို့ |d| ယူနစ် ရွှေ့သည်။",
+        copyText: "y = f(x) + d shifts up by d (if d > 0) or down by |d| (if d < 0)."
+      },
+      {
+        tag: "Horizontal Shift",
+        title: "အလျားလိုက်ရွှေ့ခြင်း (Translation)",
+        formula: "y = f(x - h)   ⇒   (x + h, y)",
+        note: "f(x - h) သည် ညာဘက်သို့ h ရွှေ့ပြီး f(x + h) သည် ဘယ်ဘက်သို့ h ရွှေ့သည်။",
+        copyText: "y = f(x - h) shifts right by h; y = f(x + h) shifts left by h."
+      },
+      {
+        tag: "Reflections",
+        title: "ဝင်ရိုးပေါ် ရောင်ပြန်ဟပ်ခြင်း",
+        formula: "-f(x) (x-axis)  |  f(-x) (y-axis)",
+        note: "y = -f(x) သည် y တန်ဖိုး လက္ခဏာပြောင်းပြီး y = f(-x) သည် x တန်ဖိုး လက္ခဏာပြောင်းသည်။",
+        copyText: "y = -f(x) reflects across x-axis; y = f(-x) reflects across y-axis."
+      },
+      {
+        tag: "Vertical Scaling",
+        title: "ဒေါင်လိုက် ဆွဲဆန့် / ချုံ့ခြင်း",
+        formula: "y = a · f(x)   ⇒   (x, ay)",
+        note: "|a| > 1 ဖြစ်လျှင် Vertical Stretch (ပိုရှည်)၊ 0 < |a| < 1 ဖြစ်လျှင် Vertical Compression ဖြစ်သည်။",
+        copyText: "y = a * f(x): vertical stretch if |a| > 1, vertical compression if 0 < |a| < 1."
+      },
+      {
+        tag: "Horizontal Scaling",
+        title: "အလျားလိုက် ဆွဲဆန့် / ချုံ့ခြင်း",
+        formula: "y = f(bx)   ⇒   (x / b, y)",
+        note: "|b| > 1 ဖြစ်လျှင် 1/|b| အချိုးဖြင့် ကျဉ်း (Compress) ပြီး 0 < |b| < 1 ဖြစ်လျှင် ကျယ် (Stretch) သည်။",
+        copyText: "y = f(bx): horizontal compression by 1/|b| if |b| > 1, stretch if 0 < |b| < 1."
+      },
+      {
+        tag: "Even Function",
+        title: "Even Function စစ်ဆေးနည်း",
+        formula: "f(-x) = f(x)   (y-axis Symmetry)",
+        note: "x နေရာတွင် -x အစားသွင်း၍ မူလ f(x) ပြန်ရလျှင် Even Function ဖြစ်သည်။",
+        copyText: "Even function: f(-x) = f(x) (symmetric about y-axis)."
+      },
+      {
+        tag: "Odd Function",
+        title: "Odd Function စစ်ဆေးနည်း",
+        formula: "f(-x) = -f(x)   (Origin Symmetry)",
+        note: "x နေရာတွင် -x အစားသွင်း၍ -f(x) ရလျှင် Odd Function ဖြစ်သည်။",
+        copyText: "Odd function: f(-x) = -f(x) (symmetric about origin)."
+      }
+    ];
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0", "translate-y-4");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-4");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 2200);
+    }
+
+    function copyTextSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast("Formula ကို Copy ကူးပြီးပါပြီ!");
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Formula ကို Copy ကူးပြီးပါပြီ!");
+      } catch (err) {
+        showToast("Copy ကူး၍ မရပါ");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function renderFormulas() {
+      const grid = document.getElementById("formula-grid");
+      if (!grid) return;
+      grid.innerHTML = FORMULAS.map((f, idx) => `
+        <div class="formula-card flex flex-col justify-between rounded-2xl p-4 space-y-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-md bg-violet-500/15 px-2 py-0.5 text-[11px] font-semibold text-violet-300">${f.tag}</span>
+              <button type="button" data-copy-idx="${idx}" class="copy-formula-btn rounded-md border border-slate-700 bg-slate-900/80 px-2 py-0.5 text-[11px] text-slate-300 hover:border-violet-500/50 hover:text-white transition">
+                Copy
+              </button>
+            </div>
+            <h3 class="text-sm font-bold text-white">${f.title}</h3>
+            <div class="rounded-lg border border-slate-800 bg-slate-950/90 px-3 py-2 font-mono-math text-xs sm:text-sm font-semibold text-violet-300 overflow-x-auto">
+              ${f.formula}
+            </div>
+          </div>
+          <p class="text-xs leading-relaxed text-slate-400">${f.note}</p>
+        </div>
+      `).join("");
+
+      grid.querySelectorAll(".copy-formula-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.getAttribute("data-copy-idx"));
+          if (FORMULAS[i]) copyTextSafe(FORMULAS[i].copyText);
+        });
+      });
+    }
+
+    // ==========================================
+    // 3. 3D TRANSFORMATION MORPHING VISUALIZER
+    // ==========================================
+    const PARENT_FNS = {
+      x2: { label: "x²", fn: (x) => x * x, xMin: -2.2, xMax: 2.2, sampleX: 1 },
+      abs: { label: "|x|", fn: (x) => Math.abs(x), xMin: -2.5, xMax: 2.5, sampleX: 1 },
+      sqrt: { label: "√x", fn: (x) => (x >= 0 ? Math.sqrt(x) : null), xMin: 0, xMax: 4.0, sampleX: 1 },
+      x3: { label: "x³", fn: (x) => x * x * x * 0.35, xMin: -2.0, xMax: 2.0, sampleX: 1 },
+      cbrt: { label: "³√x", fn: (x) => Math.cbrt(x), xMin: -3.0, xMax: 3.0, sampleX: 1 }
+    };
+
+    let currentFnKey = "x2";
+    let paramA = 1, paramB = 1, paramC = 0, paramD = 0;
+
+    function fmtN(n) {
+      return Number.isInteger(n) ? String(n) : n.toFixed(1).replace(/\.0$/, "");
+    }
+
+    function init3DMorph() {
+      const canvas = document.getElementById("transform-3d-canvas");
+      if (!canvas || typeof THREE === "undefined") return;
+
+      const parent = canvas.parentElement;
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+
+      let camTheta = 0.45;
+      let camPhi = 1.15;
+      let camRadius = 11.5;
+
+      function updateCamera() {
+        camera.position.x = camRadius * Math.sin(camPhi) * Math.sin(camTheta);
+        camera.position.y = camRadius * Math.cos(camPhi);
+        camera.position.z = camRadius * Math.sin(camPhi) * Math.cos(camTheta);
+        camera.lookAt(0, 0.5, 0);
+      }
+      updateCamera();
+
+      function resize() {
+        const w = parent.clientWidth || 600;
+        const h = parent.clientHeight || 320;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+      const dirLight = new THREE.DirectionalLight(0xa78bfa, 0.9);
+      dirLight.position.set(5, 10, 8);
+      scene.add(dirLight);
+
+      const grid = new THREE.GridHelper(12, 12, 0x334155, 0x1e293b);
+      scene.add(grid);
+
+      // Axes on front plane z=1.5
+      const xAxis = new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-4.5, 0, 1.5), new THREE.Vector3(4.5, 0, 1.5)]),
+        new THREE.LineBasicMaterial({ color: 0x64748b })
+      );
+      const yAxis = new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, -3.5, 1.5), new THREE.Vector3(0, 4.5, 1.5)]),
+        new THREE.LineBasicMaterial({ color: 0x64748b })
+      );
+      scene.add(xAxis, yAxis);
+
+      const dynamicGroup = new THREE.Group();
+      scene.add(dynamicGroup);
+
+      function rebuildScene() {
+        while (dynamicGroup.children.length > 0) {
+          const obj = dynamicGroup.children[0];
+          dynamicGroup.remove(obj);
+          if (obj.geometry) obj.geometry.dispose();
+        }
+
+        const spec = PARENT_FNS[currentFnKey];
+        const safeB = Math.abs(paramB) < 0.1 ? (paramB >= 0 ? 0.5 : -0.5) : paramB;
+
+        const parentPts = [];
+        const transPts = [];
+        const steps = 40;
+
+        for (let i = 0; i <= steps; i++) {
+          const x = spec.xMin + (i / steps) * (spec.xMax - spec.xMin);
+          const y = spec.fn(x);
+          if (y === null || !Number.isFinite(y)) continue;
+          const yClamped = Math.max(-4, Math.min(4.5, y));
+          parentPts.push(new THREE.Vector3(x, yClamped, -1.5));
+
+          const tx = Math.max(-4.5, Math.min(4.5, (x - paramC) / safeB));
+          const ty = Math.max(-4, Math.min(4.5, paramA * y + paramD));
+          transPts.push(new THREE.Vector3(tx, ty, 1.5));
+        }
+
+        if (parentPts.length >= 2) {
+          const pCurve = new THREE.CatmullRomCurve3(parentPts);
+          const pTube = new THREE.Mesh(
+            new THREE.TubeGeometry(pCurve, 64, 0.045, 10, false),
+            new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.3 })
+          );
+          dynamicGroup.add(pTube);
+        }
+
+        if (transPts.length >= 2) {
+          const tCurve = new THREE.CatmullRomCurve3(transPts);
+          const tTube = new THREE.Mesh(
+            new THREE.TubeGeometry(tCurve, 64, 0.06, 10, false),
+            new THREE.MeshStandardMaterial({ color: 0xa78bfa, emissive: 0x7c3aed, emissiveIntensity: 0.4 })
+          );
+          dynamicGroup.add(tTube);
+        }
+
+        // Mapping beams between sample points
+        for (let i = 0; i < parentPts.length; i += 8) {
+          const beam = new THREE.Line(
+            new THREE.BufferGeometry().setFromPoints([parentPts[i], transPts[i]]),
+            new THREE.LineBasicMaterial({ color: 0x34d399, transparent: true, opacity: 0.45 })
+          );
+          dynamicGroup.add(beam);
+        }
+
+        // Update UI readouts
+        const eqEl = document.getElementById("live-eq");
+        const mapEl = document.getElementById("point-map-preview");
+        document.getElementById("val-a").textContent = fmtN(paramA);
+        document.getElementById("val-b").textContent = fmtN(safeB);
+        document.getElementById("val-c").textContent = fmtN(paramC);
+        document.getElementById("val-d").textContent = fmtN(paramD);
+
+        if (eqEl) {
+          const cStr = paramC >= 0 ? `+ ${fmtN(paramC)}` : `- ${fmtN(Math.abs(paramC))}`;
+          const dStr = paramD >= 0 ? `+ ${fmtN(paramD)}` : `- ${fmtN(Math.abs(paramD))}`;
+          eqEl.textContent = `y = ${fmtN(paramA)} f(${fmtN(safeB)}x ${cStr}) ${dStr}  [${spec.label}]`;
+        }
+        if (mapEl) {
+          const sx = spec.sampleX;
+          const sy = spec.fn(sx);
+          const nx = (sx - paramC) / safeB;
+          const ny = paramA * sy + paramD;
+          mapEl.textContent = `Sample: (${fmtN(sx)}, ${fmtN(sy)}) → (${fmtN(nx)}, ${fmtN(ny)})`;
+        }
+      }
+
+      // Orbit drag
+      let dragging = false, prevX = 0, prevY = 0;
+      canvas.addEventListener("pointerdown", (e) => {
+        dragging = true; prevX = e.clientX; prevY = e.clientY;
+        canvas.setPointerCapture(e.pointerId);
+      });
+      canvas.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        camTheta -= (e.clientX - prevX) * 0.008;
+        camPhi = Math.max(0.35, Math.min(2.4, camPhi - (e.clientY - prevY) * 0.008));
+        prevX = e.clientX; prevY = e.clientY;
+        updateCamera();
+      });
+      canvas.addEventListener("pointerup", () => { dragging = false; });
+      canvas.addEventListener("pointercancel", () => { dragging = false; });
+
+      // Controls
+      const slA = document.getElementById("sl-a");
+      const slB = document.getElementById("sl-b");
+      const slC = document.getElementById("sl-c");
+      const slD = document.getElementById("sl-d");
+
+      [slA, slB, slC, slD].forEach((sl) => {
+        if (!sl) return;
+        sl.addEventListener("input", () => {
+          paramA = parseFloat(slA.value);
+          let bVal = parseFloat(slB.value);
+          if (Math.abs(bVal) < 0.1) bVal = 0.5;
+          paramB = bVal;
+          paramC = parseFloat(slC.value);
+          paramD = parseFloat(slD.value);
+          rebuildScene();
+        });
+      });
+
+      document.querySelectorAll(".fn-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentFnKey = btn.getAttribute("data-fn");
+          document.querySelectorAll(".fn-btn").forEach((b) => {
+            b.className = b === btn
+              ? "fn-btn rounded-lg bg-violet-500 px-2.5 py-1.5 text-xs font-semibold text-white transition"
+              : "fn-btn rounded-lg bg-slate-800 px-2.5 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition";
+          });
+          rebuildScene();
+        });
+      });
+
+      const resetParamsBtn = document.getElementById("reset-params-btn");
+      if (resetParamsBtn) {
+        resetParamsBtn.addEventListener("click", () => {
+          paramA = 1; paramB = 1; paramC = 0; paramD = 0;
+          if (slA) slA.value = "1";
+          if (slB) slB.value = "1";
+          if (slC) slC.value = "0";
+          if (slD) slD.value = "0";
+          rebuildScene();
+        });
+      }
+
+      const resetViewBtn = document.getElementById("reset-3d-view");
+      if (resetViewBtn) {
+        resetViewBtn.addEventListener("click", () => {
+          camTheta = 0.45; camPhi = 1.15;
+          updateCamera();
+        });
+      }
+
+      rebuildScene();
+
+      function animate() {
+        requestAnimationFrame(animate);
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    // ==========================================
+    // 4. BOOTSTRAP
+    // ==========================================
+    window.addEventListener("DOMContentLoaded", () => {
+      renderGallery();
+      renderFormulas();
+      init3DMorph();
+    });
+  </script>
+</body>
+</html>
