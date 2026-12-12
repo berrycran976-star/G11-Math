@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 6: Statistics — Grade 11 Maths</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans Myanmar', system-ui, -apple-system, sans-serif;
+      background-color: #0b1120;
+      color: #e2e8f0;
+    }
+    .font-mono-math {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .formula-card {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.65));
+      border: 1px solid rgba(251, 113, 133, 0.25);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .formula-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(251, 113, 133, 0.55);
+      box-shadow: 0 10px 24px -8px rgba(244, 63, 94, 0.22);
+    }
+    #stats-3d-canvas {
+      cursor: grab;
+      touch-action: none;
+    }
+    #stats-3d-canvas:active {
+      cursor: grabbing;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-rose-500/30 selection:text-rose-200">
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-rose-500 to-pink-600 text-sm font-extrabold text-white shadow-lg shadow-rose-500/20">
+          Ch 6
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="rounded-md border border-rose-500/30 bg-rose-500/10 px-2 py-0.5 text-[11px] font-semibold text-rose-300">Statistics • Book pp. 149–177 + A–H</span>
+            <span class="text-[11px] text-slate-400">PDF pp. 152–188</span>
+          </div>
+          <h1 class="mt-0.5 text-sm font-bold tracking-tight text-white sm:text-base">
+            Statistics (Variation, Ogive, Correlation &amp; Regression)
+          </h1>
+        </div>
+      </div>
+
+      <nav class="flex flex-wrap items-center gap-1.5 text-xs">
+        <a href="#concepts-sec" class="rounded-lg bg-slate-800/90 px-2.5 py-1.5 font-medium text-slate-200 hover:bg-rose-500/20 hover:text-rose-300 transition">၁။ Concepts</a>
+        <a href="#visual-3d-sec" class="rounded-lg bg-slate-800/90 px-2.5 py-1.5 font-medium text-slate-200 hover:bg-rose-500/20 hover:text-rose-300 transition">၂။ 3D Regression</a>
+        <a href="#lab-sec" class="rounded-lg bg-slate-800/90 px-2.5 py-1.5 font-medium text-slate-200 hover:bg-rose-500/20 hover:text-rose-300 transition">၃။ Stats Lab</a>
+        <a href="#formulas-sec" class="rounded-lg bg-rose-500/20 border border-rose-500/40 px-2.5 py-1.5 font-semibold text-rose-300 hover:bg-rose-500/30 transition">၄။ Formulas</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl space-y-8 px-4 py-6 sm:px-6">
+    <!-- Hero Overview Banner -->
+    <section class="glass-card relative overflow-hidden rounded-2xl p-5 sm:p-7">
+      <div class="grid gap-6 lg:grid-cols-3 lg:items-center">
+        <div class="lg:col-span-2 space-y-3">
+          <p class="text-xs font-semibold uppercase tracking-wider text-rose-400">Grade 11 Mathematics — Conceptual Article</p>
+          <h2 class="text-xl font-extrabold text-white sm:text-2xl">
+            စာရင်းအင်းပညာ (Variation, Cumulative Frequency &amp; Linear Regression)
+          </h2>
+          <p class="text-sm leading-relaxed text-slate-300">
+            အချက်အလက်များ၏ ပျံ့နှံ့မှုကို တိုင်းတာသော <strong class="text-white">Standard Deviation (σ)</strong> နှင့် Interquartile Range (IQR)၊ အစုပေါင်းကြိမ်နှုန်းမျဉ်းကွေး <strong class="text-rose-300">Ogive (Q₁, Q₂, Q₃)</strong> တို့အပြင် Variable ၂ ခုကြား ဆက်စပ်မှု <strong class="text-sky-300">Correlation (r)</strong> နှင့် ခန့်မှန်းမျဉ်း <strong class="text-emerald-300">Linear Regression (ŷ = a + bx)</strong> တို့ကို CASIO fx-991ES PLUS လမ်းညွှန်နှင့်တကွ ဤအခန်းတွင် လေ့လာရမည်။
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1 text-xs">
+            <span class="rounded-full border border-slate-700 bg-slate-900/90 px-3 py-1 text-slate-300">6.1 Measure of Variation</span>
+            <span class="rounded-full border border-slate-700 bg-slate-900/90 px-3 py-1 text-slate-300">6.2 Cumulative Frequency (Ogive)</span>
+            <span class="rounded-full border border-slate-700 bg-slate-900/90 px-3 py-1 text-slate-300">6.3 Correlation &amp; Regression</span>
+            <span class="rounded-full border border-slate-700 bg-slate-900/90 px-3 py-1 text-slate-300">CASIO fx-991ES PLUS</span>
+          </div>
+        </div>
+
+        <!-- SVG Concept Flow Diagram -->
+        <div class="rounded-xl border border-slate-800 bg-slate-950/90 p-4">
+          <p class="mb-2 text-center text-[11px] font-semibold uppercase tracking-wider text-slate-400">Statistics Analysis Flow</p>
+          <svg viewBox="0 0 300 220" class="w-full h-auto" aria-label="Chapter 6 Statistics Flow Diagram">
+            <rect x="45" y="8" width="210" height="32" rx="8" fill="#0f172a" stroke="#fb7185" stroke-width="1.5" />
+            <text x="150" y="28" text-anchor="middle" fill="#ffe4e6" font-size="11.5" font-weight="600">Statistical Data Analysis</text>
+
+            <line x1="100" y1="40" x2="75" y2="68" stroke="#fb7185" stroke-width="1.5" />
+            <line x1="200" y1="40" x2="225" y2="68" stroke="#38bdf8" stroke-width="1.5" />
+
+            <!-- Left: 1-Var -->
+            <rect x="10" y="70" width="132" height="64" rx="8" fill="#231018" stroke="#fb7185" stroke-width="1.5" />
+            <text x="76" y="89" text-anchor="middle" fill="#fda4af" font-size="11" font-weight="700">1-Variable (x)</text>
+            <text x="76" y="106" text-anchor="middle" fill="#e2e8f0" font-size="10">Mean x̄ , Variance σ²</text>
+            <text x="76" y="122" text-anchor="middle" fill="#94a3b8" font-size="9.5">Ogive → Q₁, Q₂, Q₃, IQR</text>
+
+            <!-- Right: 2-Var -->
+            <rect x="158" y="70" width="132" height="64" rx="8" fill="#0c1d33" stroke="#38bdf8" stroke-width="1.5" />
+            <text x="224" y="89" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="700">2-Variable (x, y)</text>
+            <text x="224" y="106" text-anchor="middle" fill="#e2e8f0" font-size="10">Correlation: -1 ≤ r ≤ 1</text>
+            <text x="224" y="122" text-anchor="middle" fill="#94a3b8" font-size="9.5">Regression: ŷ = a + bx</text>
+
+            <!-- Bottom: Casio -->
+            <rect x="25" y="156" width="250" height="52" rx="8" fill="#06281e" stroke="#34d399" stroke-width="1.5" />
+            <text x="150" y="177" text-anchor="middle" fill="#6ee7b7" font-size="10.5" font-weight="700">CASIO fx-991ES PLUS (MODE 3: STAT)</text>
+            <text x="150" y="195" text-anchor="middle" fill="#e2e8f0" font-size="10">1: 1-VAR (x̄, σx)  |  2: A+BX (a, b, r)</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Conceptual Notes -->
+    <section id="concepts-sec" class="space-y-4">
+      <h2 class="text-lg font-bold text-white sm:text-xl flex items-center gap-2">
+        <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-rose-500/20 text-xs font-bold text-rose-300">၁</span>
+        အဓိကသဘောတရား ရှင်းလင်းချက်များ (Conceptual Notes)
+      </h2>
+
+      <div class="grid gap-4 md:grid-cols-2">
+        <!-- Concept 6.1 -->
+        <article class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md bg-rose-500/15 px-2.5 py-1 text-xs font-semibold text-rose-300">6.1 Measure of Variation</span>
+            <span class="text-xs text-slate-400">Book pp. 149–158</span>
+          </div>
+          <h3 class="text-base font-bold text-white">ပျံ့နှံ့မှုတိုင်းတာခြင်း (Variance &amp; Standard Deviation)</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            ပျမ်းမျှတန်ဖိုး (Mean <em>x̄</em>) တူညီသော်လည်း အချက်အလက်များ စုစည်းမှု/ပျံ့နှံ့မှု မတူညီနိုင်ပါ။ <strong>Standard Deviation (σ)</strong> သည် အချက်အလက်များ <em>x̄</em> မှ ပျမ်းမျှမည်မျှဝေးကွာနေသလဲကို ဖော်ပြသည်။
+          </p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs text-slate-300 space-y-1.5">
+            <p>• σ ငယ်လျှင် Data များ Mean အနီးတွင် <strong>စုစည်း (Consistent)</strong> နေပြီး σ ကြီးလျှင် <strong>ပျံ့နှံ့ (Spread out)</strong> နေသည်။</p>
+            <p>• <strong>Shortcut:</strong> σ² = (Σ<em>x</em><sup>2</sup> / <em>n</em>) - <em>x̄</em><sup>2</sup> ကို သုံးပါက တွက်ရပိုမြန်သည်။</p>
+          </div>
+        </article>
+
+        <!-- Concept 6.2 -->
+        <article class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md bg-amber-500/15 px-2.5 py-1 text-xs font-semibold text-amber-300">6.2 Cumulative Frequency</span>
+            <span class="text-xs text-slate-400">Book pp. 159–166</span>
+          </div>
+          <h3 class="text-base font-bold text-white">Ogive မျဉ်းကွေး နှင့် Quartiles (Q₁, Q₂, Q₃)</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            အတန်းတစ်ခုချင်းစီ၏ ကြိမ်နှုန်း (<em>f</em>) များကို အပေါ်မှအောက်သို့ ဆက်တိုက်ပေါင်းသွားခြင်းဖြင့် <strong>Cumulative Frequency Curve (Ogive)</strong> ကို ရရှိသည်။
+          </p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs text-slate-300 space-y-1.5">
+            <p>• စုစုပေါင်းအရေအတွက် <em>N</em> ၏ <strong>25% (<em>N</em>/4)</strong> နေရာမှ ဖတ်ယူလျှင် <em>Q</em><sub>1</sub>၊ <strong>50% (<em>N</em>/2)</strong> မှာ Median (<em>Q</em><sub>2</sub>) နှင့် <strong>75% (3<em>N</em>/4)</strong> မှာ <em>Q</em><sub>3</sub> ဖြစ်သည်။</p>
+            <p>• <strong>Interquartile Range:</strong> IQR = <em>Q</em><sub>3</sub> - <em>Q</em><sub>1</sub> သည် အလယ် 50% Data ၏ ပျံ့နှံ့မှုဖြစ်သည်။</p>
+          </div>
+        </article>
+
+        <!-- Concept 6.3 -->
+        <article class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md bg-sky-500/15 px-2.5 py-1 text-xs font-semibold text-sky-300">6.3 Correlation &amp; Regression</span>
+            <span class="text-xs text-slate-400">Book pp. 167–177</span>
+          </div>
+          <h3 class="text-base font-bold text-white">ဆက်စပ်မှု (<em>r</em>) နှင့် ခန့်မှန်းမျဉ်း (<em>ŷ</em> = <em>a</em> + <em>bx</em>)</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            <strong>Correlation (<em>r</em>)</strong> သည် <em>x</em> နှင့် <em>y</em> ကြား မျဉ်းဖြောင့်ဆက်စပ်မှု အားကောင်းပုံကို (−1 မှ +1 အတွင်း) တိုင်းတာပြီး <strong>Regression</strong> သည် <em>x</em> မှ <em>y</em> ကို ခန့်မှန်းပေးသော အကောင်းဆုံးမျဉ်းဖြစ်သည်။
+          </p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs text-slate-300 space-y-1.5">
+            <p>• <em>r</em> ≈ +1 (အပေါင်းဆက်စပ်မှုအားကောင်း)၊ <em>r</em> ≈ -1 (အနှုတ်ဆက်စပ်မှုအားကောင်း)၊ <em>r</em> ≈ 0 (မျဉ်းဖြောင့်ဆက်စပ်မှုမရှိ)။</p>
+            <p>• Regression မျဉ်းသည် အမြဲတမ်း <strong>Centroid (<em>x̄</em>, <em>ȳ</em>)</strong> ကို ဖြတ်သန်းသွားသည်။</p>
+          </div>
+        </article>
+
+        <!-- Concept 6.4 -->
+        <article class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md bg-emerald-500/15 px-2.5 py-1 text-xs font-semibold text-emerald-300">CASIO fx-991ES PLUS</span>
+            <span class="text-xs text-slate-400">Book pp. A–H</span>
+          </div>
+          <h3 class="text-base font-bold text-white">Calculator STAT Mode အသုံးပြုပုံ</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            စာမေးပွဲတွင် ကိန်းဂဏန်းများစွာ တွက်ချက်ရာ၌ <strong>MODE → 3:STAT</strong> ကို အသုံးပြု၍ တန်ဖိုးများကို တိုက်ရိုက်စစ်ဆေးနိုင်သည်။
+          </p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs text-slate-300 space-y-1.5">
+            <p>• <strong>1-VAR (Mean &amp; S.D.):</strong> `MODE 3 1` → Data ထည့် → `AC` → `SHIFT 1` → `4:Var` (2: x̄, 3: σx)။</p>
+            <p>• <strong>Regression (a, b, r):</strong> `MODE 3 2` (A+BX) → (x,y) ထည့် → `AC` → `SHIFT 1` → `5:Reg` (1: A, 2: B, 3: r)။</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 2: Focused 3D Visual Explorer -->
+    <section id="visual-3d-sec" class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-white sm:text-xl flex items-center gap-2">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-rose-500/20 text-xs font-bold text-rose-300">၂</span>
+            3D Least-Squares Regression &amp; Residual Visualizer
+          </h2>
+          <p class="mt-1 text-xs sm:text-sm text-slate-400">
+            အမှတ်များ (Spheres) နှင့် <strong class="text-rose-300">Regression Line</strong> ကြားရှိ ကွာဟချက် Residual (<em>y</em> - <em>ŷ</em>) များကို 3D တိုင်များဖြင့် ပြသထားသည်။ Noise Slider ကို ရွှေ့ကြည့်ပါက Data ပျံ့နှံ့လာသည်နှင့်အမျှ <em>r</em> ကျဆင်းသွားပုံကို မြင်နိုင်ပါသည်။
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" data-reg="pos" class="reg-btn rounded-lg bg-rose-500 px-2.5 py-1.5 text-xs font-semibold text-white transition">Positive (b &gt; 0)</button>
+          <button type="button" data-reg="neg" class="reg-btn rounded-lg bg-slate-800 px-2.5 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">Negative (b &lt; 0)</button>
+          <button type="button" data-reg="flat" class="reg-btn rounded-lg bg-slate-800 px-2.5 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">Zero Trend (r ≈ 0)</button>
+        </div>
+      </div>
+
+      <div class="grid gap-4 lg:grid-cols-4">
+        <div class="relative lg:col-span-3 h-72 sm:h-80 overflow-hidden rounded-xl border border-slate-800 bg-slate-950">
+          <canvas id="stats-3d-canvas" class="h-full w-full block"></canvas>
+          <div class="pointer-events-none absolute left-3 top-3 flex flex-wrap gap-2 text-[11px]">
+            <span class="rounded border border-emerald-500/40 bg-slate-900/90 px-2 py-0.5 text-emerald-300">● Centroid (x̄, ȳ)</span>
+            <span class="rounded border border-rose-500/40 bg-slate-900/90 px-2 py-0.5 text-rose-300">― Regression Line</span>
+          </div>
+          <button id="reset-3d-view" type="button" class="absolute bottom-3 right-3 rounded-lg border border-slate-700 bg-slate-900/90 px-2.5 py-1 text-[11px] font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">
+            View ပြန်ချိန်ရန်
+          </button>
+        </div>
+
+        <!-- Noise Slider & Readouts -->
+        <div class="flex flex-col justify-between rounded-xl border border-slate-800 bg-slate-950/90 p-4 space-y-3">
+          <div class="space-y-3">
+            <div>
+              <div class="flex justify-between text-xs">
+                <span class="text-slate-300">Scatter Noise (ပျံ့နှံ့မှု)</span>
+                <span id="noise-val" class="font-mono-math text-rose-300 font-bold">0.30</span>
+              </div>
+              <input id="sl-noise" type="range" min="0" max="2.5" step="0.1" value="0.3" class="mt-2 w-full accent-rose-400 cursor-pointer" />
+            </div>
+
+            <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-3 space-y-2 text-xs">
+              <div class="flex justify-between">
+                <span class="text-slate-400">Correlation (r):</span>
+                <span id="r-3d-out" class="font-mono-math font-extrabold text-emerald-300">+0.97</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-400">Line:</span>
+                <span id="eq-3d-out" class="font-mono-math font-bold text-rose-300">ŷ = 0.00 + 0.80x</span>
+              </div>
+              <div class="flex justify-between border-t border-slate-800 pt-1.5">
+                <span class="text-slate-400">Σ(y - ŷ)² (SSE):</span>
+                <span id="sse-3d-out" class="font-mono-math font-bold text-amber-300">0.42</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-[11px] text-slate-400 leading-relaxed">
+            Regression Line သည် အဝါရောင် Residual နှစ်ထပ်ကိန်းပေါင်းလဒ် (SSE) အနည်းဆုံးဖြစ်အောင် တွက်ချက်ထားခြင်းဖြစ်သည်။
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Statistics & Regression Calculator Lab -->
+    <section id="lab-sec" class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-white sm:text-xl flex items-center gap-2">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-sky-500/20 text-xs font-bold text-sky-300">၃</span>
+            Interactive Correlation &amp; Regression Calculator Lab
+          </h2>
+          <p class="mt-1 text-xs sm:text-sm text-slate-400">
+            <em>x</em> နှင့် <em>y</em> တန်ဖိုးများကို ကော်မာ (,) ခြား၍ ထည့်သွင်းပြီး Mean, Standard Deviation (σ), Correlation (<em>r</em>) နှင့် Regression Line တို့ကို စစ်ဆေးပါ။
+          </p>
+        </div>
+        <button id="sample-data-btn" type="button" class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:bg-slate-700 transition">
+          နမူနာ Data ထည့်ရန်
+        </button>
+      </div>
+
+      <div class="grid gap-3 sm:grid-cols-2">
+        <label class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs">
+          <span class="block text-slate-400 mb-1">x values (comma-separated)</span>
+          <input id="lab-x" type="text" value="1, 2, 3, 4, 5, 6" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 font-mono-math text-sm text-white focus:border-rose-500 focus:outline-none" />
+        </label>
+        <label class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs">
+          <span class="block text-slate-400 mb-1">y values (comma-separated, same count)</span>
+          <input id="lab-y" type="text" value="2, 4, 5, 4, 7, 8" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 font-mono-math text-sm text-white focus:border-rose-500 focus:outline-none" />
+        </label>
+      </div>
+
+      <div class="grid gap-4 lg:grid-cols-3 items-center">
+        <div class="lg:col-span-2 grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div class="rounded-xl border border-slate-800 bg-slate-950/90 p-3">
+            <div class="text-[11px] text-slate-400">Mean (x̄ , ȳ)</div>
+            <div id="lab-means" class="font-mono-math text-sm font-bold text-white mt-1">(3.50 , 5.00)</div>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/90 p-3">
+            <div class="text-[11px] text-slate-400">Std Dev (σx , σy)</div>
+            <div id="lab-sds" class="font-mono-math text-sm font-bold text-sky-300 mt-1">1.71 , 2.00</div>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/90 p-3">
+            <div class="text-[11px] text-slate-400">Correlation (r)</div>
+            <div id="lab-r" class="font-mono-math text-sm font-extrabold text-emerald-300 mt-1">+0.929</div>
+          </div>
+          <div class="col-span-2 sm:col-span-3 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] text-rose-300 block">Regression Equation (y on x)</span>
+              <span id="lab-eq" class="font-mono-math text-sm sm:text-base font-bold text-white">ŷ = 1.20 + 1.09x</span>
+            </div>
+            <span id="lab-interp" class="text-xs font-semibold text-emerald-300">Strong Positive Correlation</span>
+          </div>
+        </div>
+
+        <!-- Mini SVG Scatter Plot -->
+        <div class="rounded-xl border border-slate-800 bg-slate-950/90 p-3">
+          <svg id="lab-svg" viewBox="0 0 220 150" class="w-full h-36" aria-label="Scatter and Regression SVG"></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Complete Formula Collection -->
+    <section id="formulas-sec" class="space-y-4">
+      <div>
+        <h2 class="text-lg font-bold text-white sm:text-xl flex items-center gap-2">
+          <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-rose-500/20 text-xs font-bold text-rose-300">၄</span>
+          အခန်း (၆) Formula အစုအဝေး (Formula Collection)
+        </h2>
+        <p class="mt-1 text-xs sm:text-sm text-slate-400">
+          Ex 6.1 မှ Ex 6.3 အထိ တွက်ချက်မှုများတွင် အသုံးပြုရမည့် Statistics Formula များကို စုစည်းပေးထားပါသည်။
+        </p>
+      </div>
+
+      <div id="formula-grid" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-xl border border-emerald-500/40 bg-slate-900/95 px-4 py-2 text-xs font-medium text-emerald-300 opacity-0 shadow-xl transition-all duration-300"></div>
+
+  <script>
+    // ==========================================
+    // 1. FORMULA COLLECTION
+    // ==========================================
+    const FORMULAS = [
+      {
+        tag: "6.1 Mean",
+        title: "ပျမ်းမျှတန်ဖိုး (Arithmetic Mean)",
+        formula: "x̄ = Σx / n   |   Grouped: x̄ = Σ(fx) / N",
+        note: "Grouped data တွင် x သည် Class midpoint (အလယ်တန်ဖိုး) ဖြစ်ပြီး N = Σf ဖြစ်သည်။",
+        copyText: "Mean: x_bar = sum(x)/n; Grouped: x_bar = sum(fx)/N"
+      },
+      {
+        tag: "6.1 Variance",
+        title: "Variance (σ²)",
+        formula: "σ² = Σ(x - x̄)² / n = (Σx² / n) - x̄²",
+        note: "Grouped data အတွက် σ² = (Σfx² / N) - x̄² ကို သုံးပါ။",
+        copyText: "Variance: sigma^2 = sum(x^2)/n - x_bar^2"
+      },
+      {
+        tag: "6.1 Standard Deviation",
+        title: "Standard Deviation (σ)",
+        formula: "σ = √[ (Σfx² / N) - x̄² ]",
+        note: "Variance ၏ Square root ဖြစ်ပြီး အမြဲတမ်း σ ≥ 0 ဖြစ်သည်။",
+        copyText: "Standard Deviation: sigma = sqrt(sum(f*x^2)/N - x_bar^2)"
+      },
+      {
+        tag: "6.2 Quartiles & IQR",
+        title: "Interquartile Range (IQR)",
+        formula: "IQR = Q₃ - Q₁  |  Semi-IQR = (Q₃ - Q₁) / 2",
+        note: "Ogive မှ Q₁ (N/4), Q₂ (N/2 = Median), Q₃ (3N/4) တို့ကို ဖတ်ယူပါ။",
+        copyText: "IQR = Q3 - Q1; Semi-IQR = (Q3 - Q1)/2"
+      },
+      {
+        tag: "6.3 Correlation",
+        title: "Pearson's Correlation Coefficient (r)",
+        formula: "r = [nΣxy - (Σx)(Σy)] / √([nΣx²-(Σx)²][nΣy²-(Σy)²])",
+        note: "-1 ≤ r ≤ 1 အတွင်း အမြဲရှိသည်။ r နှင့် Slope b တို့သည် လက္ခဏာတူညီသည်။",
+        copyText: "r = [n*sum(xy) - sum(x)*sum(y)] / sqrt([n*sum(x^2)-(sum(x))^2][n*sum(y^2)-(sum(y))^2])"
+      },
+      {
+        tag: "6.3 Regression Slope",
+        title: "Regression Slope (b)",
+        formula: "b = [nΣxy - (Σx)(Σy)] / [nΣx² - (Σx)²]",
+        note: "y on x မျဉ်း၏ Slope ဖြစ်ပြီး x 1 ယူနစ်တိုးတိုင်း y ပြောင်းလဲနှုန်းဖြစ်သည်။",
+        copyText: "b = [n*sum(xy) - sum(x)*sum(y)] / [n*sum(x^2) - (sum(x))^2]"
+      },
+      {
+        tag: "6.3 Regression Line",
+        title: "Linear Regression Equation (y on x)",
+        formula: "ŷ = a + bx   where   a = ȳ - b·x̄",
+        note: "မျဉ်းသည် (x̄, ȳ) ကို အမြဲဖြတ်သည်။ CASIO တွင် A = a, B = b ဖြစ်သည်။",
+        copyText: "y_hat = a + b*x, where a = y_bar - b*x_bar"
+      },
+      {
+        tag: "6.3 Point-Slope Form",
+        title: "Centroid မှတစ်ဆင့် Regression မျဉ်းရှာနည်း",
+        formula: "y - ȳ = b(x - x̄)",
+        note: "b နှင့် (x̄, ȳ) သိလျှင် ဤပုံသေနည်းထဲ တိုက်ရိုက်ထည့်၍ ရှင်းနိုင်သည်။",
+        copyText: "y - y_bar = b * (x - x_bar)"
+      },
+      {
+        tag: "CASIO Guide",
+        title: "CASIO fx-991ES PLUS STAT Keys",
+        formula: "MODE 3 → 1 (1-VAR) / 2 (A+BX) → SHIFT 1",
+        note: "Data ထည့်ပြီး AC နှိပ်ပါ၊ ထို့နောက် SHIFT 1 မှ 4:Var သို့မဟုတ် 5:Reg ကို ရွေးပါ။",
+        copyText: "CASIO fx-991ES PLUS: MODE 3 -> 1(1-VAR) or 2(A+BX) -> AC -> SHIFT 1"
+      }
+    ];
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0", "translate-y-4");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-4");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 2200);
+    }
+
+    function copyTextSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast("Formula ကို Copy ကူးပြီးပါပြီ!");
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Formula ကို Copy ကူးပြီးပါပြီ!");
+      } catch (err) {
+        showToast("Copy ကူး၍ မရပါ");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function renderFormulas() {
+      const grid = document.getElementById("formula-grid");
+      if (!grid) return;
+      grid.innerHTML = FORMULAS.map((f, idx) => `
+        <div class="formula-card flex flex-col justify-between rounded-2xl p-4 space-y-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-md bg-rose-500/15 px-2 py-0.5 text-[11px] font-semibold text-rose-300">${f.tag}</span>
+              <button type="button" data-copy-idx="${idx}" class="copy-formula-btn rounded-md border border-slate-700 bg-slate-900/80 px-2 py-0.5 text-[11px] text-slate-300 hover:border-rose-500/50 hover:text-white transition">
+                Copy
+              </button>
+            </div>
+            <h3 class="text-sm font-bold text-white">${f.title}</h3>
+            <div class="rounded-lg border border-slate-800 bg-slate-950/90 px-3 py-2 font-mono-math text-xs sm:text-sm font-semibold text-rose-300 overflow-x-auto">
+              ${f.formula}
+            </div>
+          </div>
+          <p class="text-xs leading-relaxed text-slate-400">${f.note}</p>
+        </div>
+      `).join("");
+
+      grid.querySelectorAll(".copy-formula-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.getAttribute("data-copy-idx"));
+          if (FORMULAS[i]) copyTextSafe(FORMULAS[i].copyText);
+        });
+      });
+    }
+
+    // ==========================================
+    // 2. STATS & REGRESSION CALCULATION HELPER
+    // ==========================================
+    function calcStats(xs, ys) {
+      const n = Math.min(xs.length, ys.length);
+      if (n < 2) return null;
+      let sx = 0, sy = 0, sxx = 0, syy = 0, sxy = 0;
+      for (let i = 0; i < n; i++) {
+        sx += xs[i];
+        sy += ys[i];
+        sxx += xs[i] * xs[i];
+        syy += ys[i] * ys[i];
+        sxy += xs[i] * ys[i];
+      }
+      const xBar = sx / n;
+      const yBar = sy / n;
+      const varX = Math.max(0, sxx / n - xBar * xBar);
+      const varY = Math.max(0, syy / n - yBar * yBar);
+      const sdX = Math.sqrt(varX);
+      const sdY = Math.sqrt(varY);
+
+      const denomX = n * sxx - sx * sx;
+      const denomY = n * syy - sy * sy;
+      const num = n * sxy - sx * sy;
+
+      const b = Math.abs(denomX) < 1e-9 ? 0 : num / denomX;
+      const a = yBar - b * xBar;
+      const rDenom = Math.sqrt(Math.max(0, denomX * denomY));
+      const r = rDenom < 1e-9 ? 0 : Math.max(-1, Math.min(1, num / rDenom));
+
+      let sse = 0;
+      for (let i = 0; i < n; i++) {
+        const err = ys[i] - (a + b * xs[i]);
+        sse += err * err;
+      }
+
+      return { n, xBar, yBar, sdX, sdY, a, b, r, sse };
+    }
+
+    // ==========================================
+    // 3. INTERACTIVE STATS LAB & SVG SCATTER
+    // ==========================================
+    function updateStatsLab() {
+      const xs = document.getElementById("lab-x").value.split(",").map((v) => parseFloat(v.trim())).filter(Number.isFinite);
+      const ys = document.getElementById("lab-y").value.split(",").map((v) => parseFloat(v.trim())).filter(Number.isFinite);
+
+      const res = calcStats(xs, ys);
+      const meansEl = document.getElementById("lab-means");
+      const sdsEl = document.getElementById("lab-sds");
+      const rEl = document.getElementById("lab-r");
+      const eqEl = document.getElementById("lab-eq");
+      const interpEl = document.getElementById("lab-interp");
+      const svgEl = document.getElementById("lab-svg");
+
+      if (!res) {
+        meansEl.textContent = "Need ≥ 2 pairs";
+        sdsEl.textContent = "—";
+        rEl.textContent = "—";
+        eqEl.textContent = "—";
+        interpEl.textContent = "x နှင့် y ကိန်းဂဏန်း ၂ စုံအထက် ထည့်ပါ";
+        svgEl.innerHTML = "";
+        return;
+      }
+
+      meansEl.textContent = `(${res.xBar.toFixed(2)} , ${res.yBar.toFixed(2)})`;
+      sdsEl.textContent = `${res.sdX.toFixed(2)} , ${res.sdY.toFixed(2)}`;
+      rEl.textContent = `${res.r >= 0 ? "+" : ""}${res.r.toFixed(3)}`;
+      rEl.className = `font-mono-math text-sm font-extrabold mt-1 ${Math.abs(res.r) >= 0.7 ? "text-emerald-300" : Math.abs(res.r) >= 0.3 ? "text-amber-300" : "text-slate-400"}`;
+
+      const bSign = res.b >= 0 ? `+ ${res.b.toFixed(2)}` : `- ${Math.abs(res.b).toFixed(2)}`;
+      eqEl.textContent = `ŷ = ${res.a.toFixed(2)} ${bSign}x`;
+
+      const absR = Math.abs(res.r);
+      if (absR >= 0.8) interpEl.textContent = res.r > 0 ? "Strong Positive Correlation" : "Strong Negative Correlation";
+      else if (absR >= 0.4) interpEl.textContent = res.r > 0 ? "Moderate Positive Correlation" : "Moderate Negative Correlation";
+      else interpEl.textContent = "Weak / Little Linear Correlation";
+
+      // Render SVG Scatter + Regression Line
+      const n = res.n;
+      const xVals = xs.slice(0, n);
+      const yVals = ys.slice(0, n);
+      const minX = Math.min(...xVals), maxX = Math.max(...xVals);
+      const minY = Math.min(...yVals), maxY = Math.max(...yVals);
+      const spanX = Math.max(1e-6, maxX - minX);
+      const spanY = Math.max(1e-6, maxY - minY);
+
+      const mapX = (x) => 20 + ((x - minX) / spanX) * 180;
+      const mapY = (y) => 130 - ((y - minY) / spanY) * 110;
+
+      const lx1 = mapX(minX), ly1 = mapY(res.a + res.b * minX);
+      const lx2 = mapX(maxX), ly2 = mapY(res.a + res.b * maxX);
+
+      let circles = "";
+      for (let i = 0; i < n; i++) {
+        circles += `<circle cx="${mapX(xVals[i]).toFixed(1)}" cy="${mapY(yVals[i]).toFixed(1)}" r="4" fill="#38bdf8" />`;
+      }
+      svgEl.innerHTML = `
+        <line x1="15" y1="135" x2="205" y2="135" stroke="#334155" stroke-width="1" />
+        <line x1="15" y1="15" x2="15" y2="135" stroke="#334155" stroke-width="1" />
+        <line x1="${lx1.toFixed(1)}" y1="${ly1.toFixed(1)}" x2="${lx2.toFixed(1)}" y2="${ly2.toFixed(1)}" stroke="#fb7185" stroke-width="2" />
+        ${circles}
+        <circle cx="${mapX(res.xBar).toFixed(1)}" cy="${mapY(res.yBar).toFixed(1)}" r="4.5" fill="#34d399" stroke="#0f172a" stroke-width="1.5" />
+      `;
+    }
+
+    // ==========================================
+    // 4. 3D REGRESSION & RESIDUAL VISUALIZER
+    // ==========================================
+    let regMode = "pos";
+    let noiseLevel = 0.3;
+    const BASE_X = [-3, -2, -1, 0, 1, 2, 3];
+    const NOISE_PATTERN = [0.6, -0.8, 0.5, -0.4, 0.7, -0.9, 0.3];
+
+    function init3DStats() {
+      const canvas = document.getElementById("stats-3d-canvas");
+      if (!canvas || typeof THREE === "undefined") return;
+
+      const parent = canvas.parentElement;
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+
+      let camTheta = 0.45;
+      let camPhi = 1.05;
+      let camRadius = 11.5;
+
+      function updateCamera() {
+        camera.position.x = camRadius * Math.sin(camPhi) * Math.sin(camTheta);
+        camera.position.y = camRadius * Math.cos(camPhi);
+        camera.position.z = camRadius * Math.sin(camPhi) * Math.cos(camTheta);
+        camera.lookAt(0, 0, 0);
+      }
+      updateCamera();
+
+      function resize() {
+        const w = parent.clientWidth || 600;
+        const h = parent.clientHeight || 320;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+      const dirLight = new THREE.DirectionalLight(0xfb7185, 0.9);
+      dirLight.position.set(5, 10, 8);
+      scene.add(dirLight);
+
+      const grid = new THREE.GridHelper(10, 10, 0x334155, 0x1e293b);
+      scene.add(grid);
+
+      const dynGroup = new THREE.Group();
+      scene.add(dynGroup);
+
+      function rebuildStats3D() {
+        while (dynGroup.children.length > 0) {
+          const obj = dynGroup.children[0];
+          dynGroup.remove(obj);
+          if (obj.geometry) obj.geometry.dispose();
+        }
+
+        const trueSlope = regMode === "pos" ? 0.8 : regMode === "neg" ? -0.8 : 0.0;
+        const ys = BASE_X.map((x, i) => trueSlope * x + NOISE_PATTERN[i] * noiseLevel);
+        const st = calcStats(BASE_X, ys);
+        if (!st) return;
+
+        // Regression line tube
+        const p1 = new THREE.Vector3(-3.5, st.a + st.b * -3.5, 0);
+        const p2 = new THREE.Vector3(3.5, st.a + st.b * 3.5, 0);
+        const lineCurve = new THREE.LineCurve3(p1, p2);
+        const lineMesh = new THREE.Mesh(
+          new THREE.TubeGeometry(lineCurve, 20, 0.055, 10, false),
+          new THREE.MeshStandardMaterial({ color: 0xfb7185, emissive: 0xe11d48, emissiveIntensity: 0.4 })
+        );
+        dynGroup.add(lineMesh);
+
+        // Centroid sphere
+        const centMesh = new THREE.Mesh(
+          new THREE.SphereGeometry(0.18, 20, 20),
+          new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x059669, emissiveIntensity: 0.5 })
+        );
+        centMesh.position.set(st.xBar, st.yBar, 0);
+        dynGroup.add(centMesh);
+
+        // Data points & residual pillars
+        BASE_X.forEach((x, i) => {
+          const y = ys[i];
+          const yHat = st.a + st.b * x;
+          const pt = new THREE.Mesh(
+            new THREE.SphereGeometry(0.14, 16, 16),
+            new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.35 })
+          );
+          pt.position.set(x, y, 0);
+          dynGroup.add(pt);
+
+          const diff = y - yHat;
+          if (Math.abs(diff) > 0.03) {
+            const resLine = new THREE.Line(
+              new THREE.BufferGeometry().setFromPoints([
+                new THREE.Vector3(x, y, 0),
+                new THREE.Vector3(x, yHat, 0)
+              ]),
+              new THREE.LineBasicMaterial({ color: 0xfbbf24 })
+            );
+            dynGroup.add(resLine);
+
+            // Squared error depth bar along z
+            const sqSize = Math.min(2.2, Math.abs(diff));
+            const sqBox = new THREE.Mesh(
+              new THREE.BoxGeometry(0.08, Math.abs(diff), sqSize),
+              new THREE.MeshStandardMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.25 })
+            );
+            sqBox.position.set(x, (y + yHat) / 2, sqSize / 2);
+            dynGroup.add(sqBox);
+          }
+        });
+
+        // Update readouts
+        document.getElementById("noise-val").textContent = noiseLevel.toFixed(2);
+        const rOut = document.getElementById("r-3d-out");
+        rOut.textContent = `${st.r >= 0 ? "+" : ""}${st.r.toFixed(2)}`;
+        rOut.className = `font-mono-math font-extrabold ${Math.abs(st.r) >= 0.7 ? "text-emerald-300" : Math.abs(st.r) >= 0.3 ? "text-amber-300" : "text-slate-400"}`;
+        const bSign = st.b >= 0 ? `+ ${st.b.toFixed(2)}` : `- ${Math.abs(st.b).toFixed(2)}`;
+        document.getElementById("eq-3d-out").textContent = `ŷ = ${st.a.toFixed(2)} ${bSign}x`;
+        document.getElementById("sse-3d-out").textContent = st.sse.toFixed(2);
+      }
+
+      // Orbit drag
+      let dragging = false, prevX = 0, prevY = 0;
+      canvas.addEventListener("pointerdown", (e) => {
+        dragging = true; prevX = e.clientX; prevY = e.clientY;
+        canvas.setPointerCapture(e.pointerId);
+      });
+      canvas.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        camTheta -= (e.clientX - prevX) * 0.008;
+        camPhi = Math.max(0.35, Math.min(2.3, camPhi - (e.clientY - prevY) * 0.008));
+        prevX = e.clientX; prevY = e.clientY;
+        updateCamera();
+      });
+      canvas.addEventListener("pointerup", () => { dragging = false; });
+      canvas.addEventListener("pointercancel", () => { dragging = false; });
+
+      const slNoise = document.getElementById("sl-noise");
+      if (slNoise) {
+        slNoise.addEventListener("input", () => {
+          noiseLevel = parseFloat(slNoise.value) || 0;
+          rebuildStats3D();
+        });
+      }
+
+      document.querySelectorAll(".reg-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          regMode = btn.getAttribute("data-reg");
+          document.querySelectorAll(".reg-btn").forEach((b) => {
+            b.className = b === btn
+              ? "reg-btn rounded-lg bg-rose-500 px-2.5 py-1.5 text-xs font-semibold text-white transition"
+              : "reg-btn rounded-lg bg-slate-800 px-2.5 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition";
+          });
+          rebuildStats3D();
+        });
+      });
+
+      const resetViewBtn = document.getElementById("reset-3d-view");
+      if (resetViewBtn) {
+        resetViewBtn.addEventListener("click", () => {
+          camTheta = 0.45; camPhi = 1.05;
+          updateCamera();
+        });
+      }
+
+      rebuildStats3D();
+
+      function animate() {
+        requestAnimationFrame(animate);
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    // ==========================================
+    // 5. BOOTSTRAP
+    // ==========================================
+    window.addEventListener("DOMContentLoaded", () => {
+      renderFormulas();
+      updateStatsLab();
+      init3DStats();
+
+      ["lab-x", "lab-y"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("input", updateStatsLab);
+      });
+
+      const sampleBtn = document.getElementById("sample-data-btn");
+      if (sampleBtn) {
+        sampleBtn.addEventListener("click", () => {
+          document.getElementById("lab-x").value = "10, 20, 30, 40, 50";
+          document.getElementById("lab-y").value = "25, 22, 18, 12, 9";
+          updateStatsLab();
+        });
+      }
+    });
+  </script>
+</body>
+</html>
