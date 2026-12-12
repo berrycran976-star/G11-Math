@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 7: Circles — Grade 11 Maths</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans Myanmar', system-ui, -apple-system, sans-serif;
+      background-color: #0b1120;
+      color: #e2e8f0;
+    }
+    .font-mono-math {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .formula-card {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.65));
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .formula-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(52, 211, 153, 0.55);
+      box-shadow: 0 10px 24px -8px rgba(16, 185, 129, 0.22);
+    }
+    #circle-3d-canvas {
+      cursor: grab;
+      touch-action: none;
+    }
+    #circle-3d-canvas:active {
+      cursor: grabbing;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-sm font-extrabold text-white shadow-lg shadow-emerald-500/20">
+          Ch 7
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-300">Geometry &amp; Vectors • Book pp. 178–206</span>
+            <span class="text-[11px] text-slate-400">PDF pp. 189–218</span>
+          </div>
+          <h1 class="mt-0.5 text-sm font-bold tracking-tight text-white sm:text-base">
+            Circles (Properties of Tangents &amp; Concyclic Points)
+          </h1>
+        </div>
+      </div>
+
+      <nav class="flex flex-wrap items-center gap-1.5 text-xs">
+        <a href="#concepts-sec" class="rounded-lg bg-slate-800/90 px-2.5 py-1.5 font-medium text-slate-200 hover:bg-emerald-500/20 hover:text-emerald-300 transition">၁။ Concepts</a>
+        <a href="#visual-3d-sec" class="rounded-lg bg-slate-800/90 px-2.5 py-1.5 font-medium text-slate-200 hover:bg-emerald-500/20 hover:text-emerald-300 transition">၂။ 3D Tangents</a>
+        <a href="#lab-sec" class="rounded-lg bg-slate-800/90 px-2.5 py-1.5 font-medium text-slate-200 hover:bg-emerald-500/20 hover:text-emerald-300 transition">၃။ Angle Lab</a>
+        <a href="#formulas-sec" class="rounded-lg bg-emerald-500/20 border border-emerald-500/40 px-2.5 py-1.5 font-semibold text-emerald-300 hover:bg-emerald-500/30 transition">၄။ Formulas</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl space-y-8 px-4 py-6 sm:px-6">
+    <!-- Hero Overview Banner -->
+    <section class="glass-card relative overflow-hidden rounded-2xl p-5 sm:p-7">
+      <div class="grid gap-6 lg:grid-cols-3 lg:items-center">
+        <div class="lg:col-span-2 space-y-3">
+          <p class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Grade 11 Mathematics — Conceptual Article</p>
+          <h2 class="text-xl font-extrabold text-white sm:text-2xl">
+            စက်ဝိုင်းထိမျဉ်းများ နှင့် စက်ဝိုင်းတစ်ခုတည်းပေါ်ရှိ အမှတ်များ (Circles)
+          </h2>
+          <p class="text-sm leading-relaxed text-slate-300">
+            စက်ဝိုင်းတစ်ခုကို တစ်မှတ်တည်း၌ ထိသော <strong class="text-emerald-300">ထိမျဉ်း (Tangent)</strong> ၏ ဂုဏ်သတ္တိများ (<em>OT</em> ⊥ <em>PT</em>, <em>PA</em> = <em>PB</em>, Alternate Segment Theorem, Common Tangents) နှင့် အမှတ် ၄ မှတ် စက်ဝိုင်းတစ်ခုတည်းပေါ် ကျရောက်ကြောင်း သက်သေပြသည့် <strong class="text-sky-300">Concyclic Points / Cyclic Quadrilateral</strong> သီအိုရမ် (Thm 7.1–7.13) များကို ဤအခန်းတွင် လေ့လာရမည်။
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1 text-xs">
+            <span class="rounded-full border border-slate-700 bg-slate-900/90 px-3 py-1 text-slate-300">7.1 Tangents (Thm 7.1–7.4)</span>
+            <span class="rounded-full border border-slate-700 bg-slate-900/90 px-3 py-1 text-slate-300">7.1 Common Tangents (Thm 7.5–7.8)</span>
+            <span class="rounded-full border border-slate-700 bg-slate-900/90 px-3 py-1 text-slate-300">7.2 Concyclic Points (Thm 7.9–7.13)</span>
+          </div>
+        </div>
+
+        <!-- SVG Concept Flow Diagram -->
+        <div class="rounded-xl border border-slate-800 bg-slate-950/90 p-4">
+          <p class="mb-2 text-center text-[11px] font-semibold uppercase tracking-wider text-slate-400">Circle Theorems Map</p>
+          <svg viewBox="0 0 300 220" class="w-full h-auto" aria-label="Chapter 7 Circle Theorems Map">
+            <rect x="50" y="8" width="200" height="32" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="1.5" />
+            <text x="150" y="28" text-anchor="middle" fill="#d1fae5" font-size="11.5" font-weight="600">Chapter 7: Circle Geometry</text>
+
+            <line x1="100" y1="40" x2="75" y2="68" stroke="#34d399" stroke-width="1.5" />
+            <line x1="200" y1="40" x2="225" y2="68" stroke="#38bdf8" stroke-width="1.5" />
+
+            <!-- Left: 7.1 Tangents -->
+            <rect x="8" y="70" width="136" height="136" rx="8" fill="#06281e" stroke="#34d399" stroke-width="1.5" />
+            <text x="76" y="90" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="700">7.1 Tangents</text>
+            <text x="76" y="110" text-anchor="middle" fill="#e2e8f0" font-size="10">• Radius ⊥ Tangent (90°)</text>
+            <text x="76" y="128" text-anchor="middle" fill="#e2e8f0" font-size="10">• External: PA = PB</text>
+            <text x="76" y="146" text-anchor="middle" fill="#e2e8f0" font-size="10">• Alternate Segment ∠</text>
+            <text x="76" y="164" text-anchor="middle" fill="#94a3b8" font-size="9.5">• Touch Ext: d = r₁ + r₂</text>
+            <text x="76" y="180" text-anchor="middle" fill="#94a3b8" font-size="9.5">• Touch Int: d = |r₁ - r₂|</text>
+
+            <!-- Right: 7.2 Concyclic -->
+            <rect x="156" y="70" width="136" height="136" rx="8" fill="#0c1d33" stroke="#38bdf8" stroke-width="1.5" />
+            <text x="224" y="90" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="700">7.2 Concyclic</text>
+            <text x="224" y="110" text-anchor="middle" fill="#e2e8f0" font-size="10">• Same Segment ∠ = ∠</text>
+            <text x="224" y="128" text-anchor="middle" fill="#e2e8f0" font-size="10">• Opp ∠ Sum = 180°</text>
+            <text x="224" y="146" text-anchor="middle" fill="#e2e8f0" font-size="10">• Ext ∠ = Int Opp ∠</text>
+            <text x="224" y="164" text-anchor="middle" fill="#94a3b8" font-size="9.5">• Chords / Secants:</text>
+            <text x="224" y="180" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="600">PA·PB = PC·PD = PT²</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Conceptual Notes -->
+    <section id="concepts-sec" class="space-y-4">
+      <h2 class="text-lg font-bold text-white sm:text-xl flex items-center gap-2">
+        <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500/20 text-xs font-bold text-emerald-300">၁</span>
+        အဓိကသဘောတရား ရှင်းလင်းချက်များ (Conceptual Notes)
+      </h2>
+
+      <div class="grid gap-4 md:grid-cols-2">
+        <!-- Concept 7.1a -->
+        <article class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md bg-emerald-500/15 px-2.5 py-1 text-xs font-semibold text-emerald-300">7.1 Tangents (Thm 7.1–7.3)</span>
+            <span class="text-xs text-slate-400">Book pp. 178–184</span>
+          </div>
+          <h3 class="text-base font-bold text-white">အချင်းဝက် ⊥ ထိမျဉ်း နှင့် ပြင်ပအမှတ်မှ ထိမျဉ်း ၂ ကြောင်း</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            စက်ဝိုင်းဗဟို <em>O</em> မှ ထိမှတ် <em>T</em> သို့ ဆွဲသော အချင်းဝက် <em>OT</em> သည် ထိမျဉ်း <em>PT</em> နှင့် အမြဲ <strong>90° ထောင့်မတ်ကျ</strong> သည်။ ထို့ကြောင့် Δ<em>OTP</em> သည် ထောင့်မှန်တြိဂံ ဖြစ်လာသည်။
+          </p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs text-slate-300 space-y-1.5">
+            <p>• <strong>Pythagoras Link:</strong> <em>OP</em><sup>2</sup> = <em>r</em><sup>2</sup> + <em>PT</em><sup>2</sup> ဖြင့် ထိမျဉ်းအလျားကို ရှာနိုင်သည်။</p>
+            <p>• <strong>Theorem 7.3:</strong> ပြင်ပအမှတ် <em>P</em> မှ ထိမျဉ်း ၂ ကြောင်း <em>PA, PB</em> ဆွဲလျှင် <strong><em>PA</em> = <em>PB</em></strong> ဖြစ်ပြီး <em>OP</em> သည် ∠<em>APB</em> နှင့် ∠<em>AOB</em> တို့ကို ထက်ဝက်ပိုင်းသည်။</p>
+          </div>
+        </article>
+
+        <!-- Concept 7.1b -->
+        <article class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md bg-amber-500/15 px-2.5 py-1 text-xs font-semibold text-amber-300">7.1 Alternate Segment &amp; Touching</span>
+            <span class="text-xs text-slate-400">Book pp. 185–194</span>
+          </div>
+          <h3 class="text-base font-bold text-white">Alternate Segment နှင့် ထိနေသော စက်ဝိုင်းများ (Thm 7.4–7.8)</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            ထိမှတ် <em>T</em> မှ ဆွဲသော Chord <em>TB</em> နှင့် ထိမျဉ်း <em>PT</em> ကြားရှိ ထောင့်သည် တစ်ဖက်စက်ဝိုင်းခွဲ (Alternate Segment) အတွင်းရှိ Inscribed Angle ∠<em>TAB</em> နှင့် တူညီသည်။
+          </p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs text-slate-300 space-y-1.5">
+            <p>• <strong>External Touch:</strong> ဗဟို ၂ ခုကြား အကွာအဝေး <em>d</em> = <em>r</em><sub>1</sub> + <em>r</em><sub>2</sub> ဖြစ်သည်။</p>
+            <p>• <strong>Internal Touch:</strong> ဗဟို ၂ ခုကြား အကွာအဝေး <em>d</em> = |<em>r</em><sub>1</sub> - <em>r</em><sub>2</sub>| ဖြစ်သည်။</p>
+          </div>
+        </article>
+
+        <!-- Concept 7.2a -->
+        <article class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md bg-sky-500/15 px-2.5 py-1 text-xs font-semibold text-sky-300">7.2 Concyclic Points (Thm 7.9–7.12)</span>
+            <span class="text-xs text-slate-400">Book pp. 195–201</span>
+          </div>
+          <h3 class="text-base font-bold text-white">အမှတ် ၄ မှတ် Concyclic ဖြစ်ကြောင်း သက်သေပြနည်း ၃ မျိုး</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            စက်ဝိုင်းတစ်ခုတည်းပေါ်တွင် ကျရောက်သော အမှတ် ၄ မှတ်ဖြင့် ဖွဲ့စည်းထားသည့် စတုဂံကို <strong>Cyclic Quadrilateral</strong> ဟု ခေါ်သည်။
+          </p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs text-slate-300 space-y-1.5">
+            <p>၁။ <strong>Same Segment:</strong> <em>AB</em> ၏ တစ်ဖက်တည်း၌ ∠<em>ACB</em> = ∠<em>ADB</em> ဖြစ်လျှင် Concyclic ဖြစ်သည်။</p>
+            <p>၂။ <strong>Opposite Angles = 180°:</strong> မျက်နှာချင်းဆိုင်ထောင့် ၂ ခုပေါင်း 180° ဖြစ်လျှင် Concyclic ဖြစ်သည်။</p>
+            <p>၃။ <strong>Exterior = Interior Opposite:</strong> ပြင်ပထောင့်သည် အတွင်းမျက်နှာချင်းဆိုင်ထောင့်နှင့် ညီလျှင် Concyclic ဖြစ်သည်။</p>
+          </div>
+        </article>
+
+        <!-- Concept 7.2b -->
+        <article class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md bg-indigo-500/15 px-2.5 py-1 text-xs font-semibold text-indigo-300">7.2 Power of a Point (Thm 7.13)</span>
+            <span class="text-xs text-slate-400">Book pp. 201–206</span>
+          </div>
+          <h3 class="text-base font-bold text-white">ဖြတ်မျဉ်းများ နှင့် ထိမျဉ်းအလျား ဆက်စပ်ချက်</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            စက်ဝိုင်းအတွင်း၌ဖြစ်စေ၊ အပြင်၌ဖြစ်စေ ဖြတ်မျဉ်း (Chords / Secants) ၂ ကြောင်းသည် အမှတ် <em>P</em> တွင် ဖြတ်လျှင် <strong>Similar Triangles</strong> သဘောအရ မြှောက်လဒ်များ တူညီသည်။
+          </p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs text-slate-300 space-y-1.5">
+            <p class="font-mono-math text-indigo-300 font-semibold">PA · PB = PC · PD = PT²</p>
+            <p>• <strong>သတိပြုရန်:</strong> အကွာအဝေးတိုင်းတာရာတွင် ဖြတ်မှတ် <strong><em>P</em></strong> မှ စတင်တိုင်းတာရမည် (ဥပမာ <em>PA</em> နှင့် <em>PB</em> ဖြစ်ပြီး <em>AB</em> မဟုတ်ပါ)။</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 2: Focused 3D Visual Explorer -->
+    <section id="visual-3d-sec" class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-white sm:text-xl flex items-center gap-2">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500/20 text-xs font-bold text-emerald-300">၂</span>
+            3D Circle Tangent &amp; Touching Circles Visualizer
+          </h2>
+          <p class="mt-1 text-xs sm:text-sm text-slate-400">
+            ပြင်ပအမှတ် <em>P</em> မှ ထိမျဉ်း ၂ ကြောင်း (<em>PA = PB</em>) နှင့် စက်ဝိုင်း ၂ ခု ထိစပ်ပုံ (External / Internal Touch) တို့ကို 3D ဖြင့် လှည့်ကြည့်စမ်းသပ်နိုင်ပါသည်။
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" data-c3d="tangent" class="c3d-mode-btn rounded-lg bg-emerald-500 px-3 py-1.5 text-xs font-semibold text-white transition">External Point (PA = PB)</button>
+          <button type="button" data-c3d="touch" class="c3d-mode-btn rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">Touching Circles (d vs r₁, r₂)</button>
+        </div>
+      </div>
+
+      <div class="grid gap-4 lg:grid-cols-4">
+        <div class="relative lg:col-span-3 h-72 sm:h-80 overflow-hidden rounded-xl border border-slate-800 bg-slate-950">
+          <canvas id="circle-3d-canvas" class="h-full w-full block"></canvas>
+          <div class="pointer-events-none absolute left-3 top-3 rounded-lg border border-slate-800 bg-slate-900/90 px-3 py-1.5 text-xs text-slate-300">
+            Mouse ဖြင့် လှည့်ကြည့်နိုင်သည်
+          </div>
+          <button id="reset-3d-view" type="button" class="absolute bottom-3 right-3 rounded-lg border border-slate-700 bg-slate-900/90 px-2.5 py-1 text-[11px] font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">
+            View ပြန်ချိန်ရန်
+          </button>
+        </div>
+
+        <!-- Controls & Live Readout -->
+        <div class="flex flex-col justify-between rounded-xl border border-slate-800 bg-slate-950/90 p-4 space-y-3">
+          <div class="space-y-3">
+            <div>
+              <div class="flex justify-between text-xs"><span class="text-slate-300">Radius r₁</span><span id="c3d-r1" class="font-mono-math text-emerald-300 font-bold">2.0</span></div>
+              <input id="sl-r1" type="range" min="1" max="3" step="0.25" value="2" class="w-full accent-emerald-400 cursor-pointer" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs"><span id="d-label" class="text-slate-300">Distance OP (d)</span><span id="c3d-d" class="font-mono-math text-sky-300 font-bold">4.0</span></div>
+              <input id="sl-d" type="range" min="0.5" max="5.5" step="0.25" value="4" class="w-full accent-sky-400 cursor-pointer" />
+            </div>
+            <div id="r2-wrap" class="hidden">
+              <div class="flex justify-between text-xs"><span class="text-slate-300">Radius r₂</span><span id="c3d-r2" class="font-mono-math text-amber-300 font-bold">1.5</span></div>
+              <input id="sl-r2" type="range" min="0.75" max="2.5" step="0.25" value="1.5" class="w-full accent-amber-400 cursor-pointer" />
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-3 space-y-1.5 text-xs">
+            <div id="c3d-readout-1" class="font-mono-math font-bold text-emerald-300">PA = PB = 3.46</div>
+            <div id="c3d-readout-2" class="font-mono-math text-slate-300">∠OPA = ∠OPB = 30.0°</div>
+            <div id="c3d-status" class="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2 py-1 text-[11px] font-semibold text-emerald-300">
+              OA ⊥ PA (90°)
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive SVG Angle & Concyclic Lab -->
+    <section id="lab-sec" class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-white sm:text-xl flex items-center gap-2">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-sky-500/20 text-xs font-bold text-sky-300">၃</span>
+            Interactive Cyclic Quadrilateral &amp; Alternate Segment Lab
+          </h2>
+          <p class="mt-1 text-xs sm:text-sm text-slate-400">
+            စက်ဝိုင်းပေါ်ရှိ ထောင့်တန်ဖိုးများကို Slider ဖြင့် ရွှေ့ကြည့်၍ Opposite Angles = 180° နှင့် Alternate Segment Theorem တို့ကို စစ်ဆေးပါ။
+          </p>
+        </div>
+        <div class="flex gap-1.5">
+          <button type="button" id="svg-tab-cyc" class="rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-semibold text-white transition">Cyclic Quadrilateral</button>
+          <button type="button" id="svg-tab-alt" class="rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">Alternate Segment</button>
+        </div>
+      </div>
+
+      <div class="grid gap-4 md:grid-cols-2 items-center">
+        <div class="rounded-xl border border-slate-800 bg-slate-950/90 p-3">
+          <svg id="circle-svg-lab" viewBox="0 0 280 220" class="w-full h-56" aria-label="Circle Theorem Diagram"></svg>
+        </div>
+        <div class="space-y-4">
+          <div>
+            <div class="flex justify-between text-xs">
+              <span id="ang-slider-lbl" class="font-semibold text-slate-300">Vertex A Position / Angle</span>
+              <span id="ang-slider-val" class="font-mono-math text-sky-300 font-bold">75°</span>
+            </div>
+            <input id="sl-ang" type="range" min="35" max="140" step="1" value="75" class="mt-2 w-full accent-sky-400 cursor-pointer" />
+          </div>
+          <div id="ang-lab-info" class="rounded-xl border border-slate-800 bg-slate-950/90 p-4 space-y-2 text-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Complete Formula Collection -->
+    <section id="formulas-sec" class="space-y-4">
+      <div>
+        <h2 class="text-lg font-bold text-white sm:text-xl flex items-center gap-2">
+          <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500/20 text-xs font-bold text-emerald-300">၄</span>
+          အခန်း (၇) Formula &amp; Theorem အစုအဝေး (Formula Collection)
+        </h2>
+        <p class="mt-1 text-xs sm:text-sm text-slate-400">
+          Ex 7.1 နှင့် Ex 7.2 ပုစ္ဆာများ သက်သေပြရာတွင် အသုံးပြုရမည့် Theorem များနှင့် အလျား Formula များကို စုစည်းပေးထားပါသည်။
+        </p>
+      </div>
+
+      <div id="formula-grid" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-xl border border-emerald-500/40 bg-slate-900/95 px-4 py-2 text-xs font-medium text-emerald-300 opacity-0 shadow-xl transition-all duration-300"></div>
+
+  <script>
+    // ==========================================
+    // 1. FORMULA COLLECTION
+    // ==========================================
+    const FORMULAS = [
+      {
+        tag: "7.1 Theorem 7.1",
+        title: "အချင်းဝက် နှင့် ထိမျဉ်း ထောင့်မတ်ကျခြင်း",
+        formula: "OT ⊥ PT   ⇒   OP² = OT² + PT²",
+        note: "ထိမှတ် T ၌ အချင်းဝက် OT သည် ထိမျဉ်း PT နှင့် 90° ဖြစ်သည်။",
+        copyText: "OT perp PT => OP^2 = OT^2 + PT^2"
+      },
+      {
+        tag: "7.1 Theorem 7.3",
+        title: "ပြင်ပအမှတ် P မှ ထိမျဉ်း ၂ ကြောင်း",
+        formula: "PA = PB   |   ∠OPA = ∠OPB",
+        note: "ပြင်ပအမှတ်တစ်ခုတည်းမှ ဆွဲသော ထိမျဉ်း ၂ ကြောင်းသည် အလျားတူညီသည်။",
+        copyText: "PA = PB and angle OPA = angle OPB"
+      },
+      {
+        tag: "7.1 Theorem 7.4",
+        title: "Alternate Segment Theorem",
+        formula: "∠BPT = ∠BAP  (Tangent-Chord = Inscribed)",
+        note: "ထိမျဉ်းနှင့် Chord ကြားရှိ ထောင့်သည် တစ်ဖက်စက်ဝိုင်းခွဲရှိ ထောင့်နှင့် ညီသည်။",
+        copyText: "Alternate Segment Theorem: angle between tangent and chord = angle in alternate segment"
+      },
+      {
+        tag: "7.1 Touching Circles",
+        title: "ထိနေသော စက်ဝိုင်းများ၏ ဗဟိုအကွာအဝေး",
+        formula: "External: d = r₁ + r₂   |   Internal: d = |r₁ - r₂|",
+        note: "ထိမှတ်သည် ဗဟို ၂ ခုကို ဆက်သော မျဉ်းဖြောင့်ပေါ်တွင် အမြဲရှိသည်။",
+        copyText: "External touch: d = r1 + r2; Internal touch: d = |r1 - r2|"
+      },
+      {
+        tag: "7.1 Direct Tangent",
+        title: "Direct Common Tangent အလျား",
+        formula: "L_direct = √[ d² - (r₁ - r₂)² ]",
+        note: "ဗဟိုအကွာအဝေး d နှင့် အချင်းဝက် r₁, r₂ သိလျှင် တိုက်ရိုက်တွက်နိုင်သည်။",
+        copyText: "Direct common tangent length = sqrt(d^2 - (r1 - r2)^2)"
+      },
+      {
+        tag: "7.1 Transverse Tangent",
+        title: "Transverse Common Tangent အလျား",
+        formula: "L_trans = √[ d² - (r₁ + r₂)² ]",
+        note: "စက်ဝိုင်း ၂ ခု မထိဘဲ ခွာနေမှ (d > r₁ + r₂) Transverse Common Tangent ဆွဲ၍ရမည်။",
+        copyText: "Transverse common tangent length = sqrt(d^2 - (r1 + r2)^2)"
+      },
+      {
+        tag: "7.2 Theorem 7.9",
+        title: "Angles in the Same Segment",
+        formula: "∠ACB = ∠ADB   (Same side of AB)",
+        note: "တူညီသော Arc ပေါ်ရှိ စက်ဝိုင်းဝန်းထောင့်များ အချင်းချင်း ညီသည်။",
+        copyText: "Angles in the same segment: angle ACB = angle ADB"
+      },
+      {
+        tag: "7.2 Theorem 7.11–7.12",
+        title: "Cyclic Quadrilateral ဂုဏ်သတ္တိများ",
+        formula: "∠A + ∠C = 180°   |   Ext ∠ = Int Opp ∠",
+        note: "မျက်နှာချင်းဆိုင်ထောင့်ပေါင်း 180° ဖြစ်ပြီး ပြင်ပထောင့်သည် အတွင်းမျက်နှာချင်းဆိုင်ထောင့်နှင့် ညီသည်။",
+        copyText: "Cyclic quad: angle A + angle C = 180 deg; Exterior angle = Interior opposite angle"
+      },
+      {
+        tag: "7.2 Theorem 7.13",
+        title: "Intersecting Chords / Secant-Tangent",
+        formula: "PA · PB = PC · PD = PT²",
+        note: "ဖြတ်မှတ် P မှ စတင်တိုင်းတာသော အပိုင်းများ၏ မြှောက်လဒ် တူညီသည်။",
+        copyText: "PA * PB = PC * PD = PT^2"
+      }
+    ];
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0", "translate-y-4");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-4");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 2200);
+    }
+
+    function copyTextSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast("Formula ကို Copy ကူးပြီးပါပြီ!");
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Formula ကို Copy ကူးပြီးပါပြီ!");
+      } catch (err) {
+        showToast("Copy ကူး၍ မရပါ");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function renderFormulas() {
+      const grid = document.getElementById("formula-grid");
+      if (!grid) return;
+      grid.innerHTML = FORMULAS.map((f, idx) => `
+        <div class="formula-card flex flex-col justify-between rounded-2xl p-4 space-y-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-md bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-300">${f.tag}</span>
+              <button type="button" data-copy-idx="${idx}" class="copy-formula-btn rounded-md border border-slate-700 bg-slate-900/80 px-2 py-0.5 text-[11px] text-slate-300 hover:border-emerald-500/50 hover:text-white transition">
+                Copy
+              </button>
+            </div>
+            <h3 class="text-sm font-bold text-white">${f.title}</h3>
+            <div class="rounded-lg border border-slate-800 bg-slate-950/90 px-3 py-2 font-mono-math text-xs sm:text-sm font-semibold text-emerald-300 overflow-x-auto">
+              ${f.formula}
+            </div>
+          </div>
+          <p class="text-xs leading-relaxed text-slate-400">${f.note}</p>
+        </div>
+      `).join("");
+
+      grid.querySelectorAll(".copy-formula-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.getAttribute("data-copy-idx"));
+          if (FORMULAS[i]) copyTextSafe(FORMULAS[i].copyText);
+        });
+      });
+    }
+
+    // ==========================================
+    // 2. INTERACTIVE SVG ANGLE LAB
+    // ==========================================
+    let svgTab = "cyc";
+
+    function updateSvgLab() {
+      const val = parseInt(document.getElementById("sl-ang").value, 10) || 75;
+      document.getElementById("ang-slider-val").textContent = `${val}°`;
+      const svg = document.getElementById("circle-svg-lab");
+      const info = document.getElementById("ang-lab-info");
+
+      if (svgTab === "cyc") {
+        const opp = 180 - val;
+        // Draw circle centered (130, 110) radius 75
+        const cx = 130, cy = 110, R = 75;
+        const A = { x: cx - 52, y: cy - 54 };
+        const B = { x: cx + 56, y: cy - 50 };
+        const C = { x: cx + 48, y: cy + 57 };
+        const D = { x: cx - 60, y: cy + 45 };
+        // Extend CD past D for exterior angle
+        const E = { x: D.x - 40, y: D.y - 4 };
+
+        svg.innerHTML = `
+          <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#334155" stroke-width="2" />
+          <polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y} ${D.x},${D.y}" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="2" />
+          <line x1="${D.x}" y1="${D.y}" x2="${E.x}" y2="${E.y}" stroke="#fbbf24" stroke-width="2" stroke-dasharray="4 3" />
+          <circle cx="${A.x}" cy="${A.y}" r="4" fill="#34d399" />
+          <circle cx="${B.x}" cy="${B.y}" r="4" fill="#38bdf8" />
+          <circle cx="${C.x}" cy="${C.y}" r="4" fill="#fb7185" />
+          <circle cx="${D.x}" cy="${D.y}" r="4" fill="#fbbf24" />
+          <text x="${A.x - 14}" y="${A.y - 6}" fill="#6ee7b7" font-size="11" font-weight="700">A (${val}°)</text>
+          <text x="${B.x + 6}" y="${B.y - 6}" fill="#7dd3fc" font-size="11" font-weight="700">B</text>
+          <text x="${C.x + 6}" y="${C.y + 14}" fill="#fda4af" font-size="11" font-weight="700">C (${opp}°)</text>
+          <text x="${D.x - 4}" y="${D.y + 16}" fill="#fcd34d" font-size="11" font-weight="700">D</text>
+          <text x="${E.x - 8}" y="${E.y - 6}" fill="#fcd34d" font-size="10">Ext = ${opp}°</text>
+        `;
+        info.innerHTML = `
+          <div class="font-mono-math text-sky-300 font-bold">∠A = ${val}°  |  ∠C = ${opp}°</div>
+          <div class="text-slate-300">• မျက်နှာချင်းဆိုင်ထောင့်ပေါင်း: <strong class="text-emerald-300">${val}° + ${opp}° = 180°</strong></div>
+          <div class="text-slate-300">• Exterior ∠ADE = Interior Opposite ∠B / ∠C = <strong class="text-amber-300">${opp}°</strong></div>
+        `;
+      } else {
+        // Alternate Segment Theorem
+        const cx = 140, cy = 105, R = 70;
+        const P = { x: cx, y: cy + R }; // bottom tangent point
+        const angRad = ((val - 20) * Math.PI) / 180;
+        const B = { x: cx + R * Math.cos(-angRad), y: cy + R * Math.sin(-angRad) };
+        const A = { x: cx - 55, y: cy - 42 };
+
+        svg.innerHTML = `
+          <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#334155" stroke-width="2" />
+          <line x1="35" y1="${P.y}" x2="245" y2="${P.y}" stroke="#34d399" stroke-width="2.5" />
+          <polygon points="${P.x},${P.y} ${B.x.toFixed(1)},${B.y.toFixed(1)} ${A.x},${A.y}" fill="rgba(52,211,153,0.12)" stroke="#38bdf8" stroke-width="2" />
+          <circle cx="${P.x}" cy="${P.y}" r="4" fill="#34d399" />
+          <circle cx="${B.x.toFixed(1)}" cy="${B.y.toFixed(1)}" r="4" fill="#fbbf24" />
+          <circle cx="${A.x}" cy="${A.y}" r="4" fill="#fb7185" />
+          <text x="${P.x - 4}" y="${P.y + 16}" fill="#6ee7b7" font-size="11" font-weight="700">P</text>
+          <text x="235" y="${P.y + 15}" fill="#6ee7b7" font-size="11" font-weight="700">T</text>
+          <text x="${B.x + 6}" y="${B.y}" fill="#fcd34d" font-size="11" font-weight="700">B</text>
+          <text x="${A.x - 14}" y="${A.y - 6}" fill="#fda4af" font-size="11" font-weight="700">A (${val}°)</text>
+        `;
+        info.innerHTML = `
+          <div class="font-mono-math text-emerald-300 font-bold">∠BPT = ∠BAP = ${val}°</div>
+          <div class="text-slate-300">• ထိမျဉ်း PT နှင့် Chord PB ကြားရှိ ထောင့် ∠BPT သည် တစ်ဖက်စက်ဝိုင်းခွဲရှိ ထောင့် ∠BAP နှင့် အမြဲညီသည်။</div>
+        `;
+      }
+    }
+
+    // ==========================================
+    // 3. 3D TANGENT & TOUCHING CIRCLES (THREE.JS)
+    // ==========================================
+    let c3dMode = "tangent";
+    let r1 = 2.0, dVal = 4.0, r2 = 1.5;
+
+    function init3DCircle() {
+      const canvas = document.getElementById("circle-3d-canvas");
+      if (!canvas || typeof THREE === "undefined") return;
+
+      const parent = canvas.parentElement;
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+
+      let camTheta = 0.35;
+      let camPhi = 0.85;
+      let camRadius = 11.0;
+
+      function updateCamera() {
+        camera.position.x = camRadius * Math.sin(camPhi) * Math.sin(camTheta);
+        camera.position.y = camRadius * Math.cos(camPhi);
+        camera.position.z = camRadius * Math.sin(camPhi) * Math.cos(camTheta);
+        camera.lookAt(1.0, 0, 0);
+      }
+      updateCamera();
+
+      function resize() {
+        const w = parent.clientWidth || 600;
+        const h = parent.clientHeight || 320;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+      const dirLight = new THREE.DirectionalLight(0x34d399, 0.9);
+      dirLight.position.set(5, 10, 6);
+      scene.add(dirLight);
+
+      const grid = new THREE.GridHelper(12, 12, 0x334155, 0x1e293b);
+      scene.add(grid);
+
+      const dynGroup = new THREE.Group();
+      scene.add(dynGroup);
+
+      function makeRing(radius, xPos, colorHex) {
+        const geo = new THREE.TorusGeometry(radius, 0.07, 16, 64);
+        geo.rotateX(Math.PI / 2);
+        const mesh = new THREE.Mesh(
+          geo,
+          new THREE.MeshStandardMaterial({ color: colorHex, emissive: colorHex, emissiveIntensity: 0.3 })
+        );
+        mesh.position.set(xPos, 0.08, 0);
+        return mesh;
+      }
+
+      function makeBeam(p1, p2, colorHex) {
+        const curve = new THREE.LineCurve3(p1, p2);
+        return new THREE.Mesh(
+          new THREE.TubeGeometry(curve, 12, 0.045, 8, false),
+          new THREE.MeshStandardMaterial({ color: colorHex, emissive: colorHex, emissiveIntensity: 0.35 })
+        );
+      }
+
+      function rebuild3D() {
+        while (dynGroup.children.length > 0) {
+          const obj = dynGroup.children[0];
+          dynGroup.remove(obj);
+          if (obj.geometry) obj.geometry.dispose();
+        }
+
+        document.getElementById("c3d-r1").textContent = r1.toFixed(2);
+        document.getElementById("c3d-d").textContent = dVal.toFixed(2);
+        document.getElementById("c3d-r2").textContent = r2.toFixed(2);
+
+        const out1 = document.getElementById("c3d-readout-1");
+        const out2 = document.getElementById("c3d-readout-2");
+        const stEl = document.getElementById("c3d-status");
+
+        if (c3dMode === "tangent") {
+          const safeD = Math.max(r1 + 0.25, dVal);
+          dynGroup.add(makeRing(r1, 0, 0x34d399));
+
+          // Center O and External P
+          const O = new THREE.Vector3(0, 0.08, 0);
+          const P = new THREE.Vector3(safeD, 0.08, 0);
+          const oDot = new THREE.Mesh(new THREE.SphereGeometry(0.12, 16, 16), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+          oDot.position.copy(O);
+          const pDot = new THREE.Mesh(new THREE.SphereGeometry(0.14, 16, 16), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
+          pDot.position.copy(P);
+          dynGroup.add(oDot, pDot);
+
+          // Tangent points A, B: cos(theta) = r1 / safeD
+          const cosT = r1 / safeD;
+          const sinT = Math.sqrt(Math.max(0, 1 - cosT * cosT));
+          const A = new THREE.Vector3(r1 * cosT, 0.08, r1 * sinT);
+          const B = new THREE.Vector3(r1 * cosT, 0.08, -r1 * sinT);
+
+          dynGroup.add(makeBeam(O, A, 0x94a3b8), makeBeam(O, B, 0x94a3b8));
+          dynGroup.add(makeBeam(P, A, 0x38bdf8), makeBeam(P, B, 0x38bdf8));
+          dynGroup.add(makeBeam(O, P, 0xfbbf24));
+
+          const tanLen = Math.sqrt(Math.max(0, safeD * safeD - r1 * r1));
+          const angDeg = (Math.asin(cosT) * 180) / Math.PI;
+          out1.textContent = `PA = PB = ${tanLen.toFixed(2)}`;
+          out2.textContent = `∠OPA = ∠OPB = ${angDeg.toFixed(1)}°`;
+          stEl.className = "rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2 py-1 text-[11px] font-semibold text-emerald-300";
+          stEl.textContent = "✓ OA ⊥ PA (90°) & PA = PB";
+        } else {
+          // Touching circles
+          dynGroup.add(makeRing(r1, 0, 0x34d399));
+          dynGroup.add(makeRing(r2, dVal, 0xfbbf24));
+
+          const sumR = r1 + r2;
+          const diffR = Math.abs(r1 - r2);
+
+          if (Math.abs(dVal - sumR) < 0.15) {
+            out1.textContent = `d ≈ r₁ + r₂ (${sumR.toFixed(2)})`;
+            out2.textContent = "External Touch!";
+            stEl.className = "rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2 py-1 text-[11px] font-semibold text-emerald-300";
+            stEl.textContent = "★ External Touch (d = r₁ + r₂)";
+          } else if (Math.abs(dVal - diffR) < 0.15) {
+            out1.textContent = `d ≈ |r₁ - r₂| (${diffR.toFixed(2)})`;
+            out2.textContent = "Internal Touch!";
+            stEl.className = "rounded-lg border border-sky-500/30 bg-sky-500/10 px-2 py-1 text-[11px] font-semibold text-sky-300";
+            stEl.textContent = "★ Internal Touch (d = |r₁ - r₂|)";
+          } else if (dVal > sumR) {
+            const lDir = Math.sqrt(Math.max(0, dVal * dVal - (r1 - r2) * (r1 - r2)));
+            const lTrans = Math.sqrt(Math.max(0, dVal * dVal - sumR * sumR));
+            out1.textContent = `Direct L = ${lDir.toFixed(2)}`;
+            out2.textContent = `Transverse L = ${lTrans.toFixed(2)}`;
+            stEl.className = "rounded-lg border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] font-semibold text-slate-300";
+            stEl.textContent = "• Separate Circles (d > r₁ + r₂)";
+          } else {
+            out1.textContent = `d = ${dVal.toFixed(2)}`;
+            out2.textContent = `r₁ + r₂ = ${sumR.toFixed(2)}`;
+            stEl.className = "rounded-lg border border-amber-500/30 bg-amber-500/10 px-2 py-1 text-[11px] font-semibold text-amber-300";
+            stEl.textContent = "• Intersecting / Nested";
+          }
+        }
+      }
+
+      // Orbit drag
+      let dragging = false, prevX = 0, prevY = 0;
+      canvas.addEventListener("pointerdown", (e) => {
+        dragging = true; prevX = e.clientX; prevY = e.clientY;
+        canvas.setPointerCapture(e.pointerId);
+      });
+      canvas.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        camTheta -= (e.clientX - prevX) * 0.008;
+        camPhi = Math.max(0.25, Math.min(1.4, camPhi - (e.clientY - prevY) * 0.008));
+        prevX = e.clientX; prevY = e.clientY;
+        updateCamera();
+      });
+      canvas.addEventListener("pointerup", () => { dragging = false; });
+      canvas.addEventListener("pointercancel", () => { dragging = false; });
+
+      const slR1 = document.getElementById("sl-r1");
+      const slD = document.getElementById("sl-d");
+      const slR2 = document.getElementById("sl-r2");
+
+      [slR1, slD, slR2].forEach((sl) => {
+        if (!sl) return;
+        sl.addEventListener("input", () => {
+          r1 = parseFloat(slR1.value);
+          dVal = parseFloat(slD.value);
+          r2 = parseFloat(slR2.value);
+          rebuild3D();
+        });
+      });
+
+      document.querySelectorAll(".c3d-mode-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          c3dMode = btn.getAttribute("data-c3d");
+          document.querySelectorAll(".c3d-mode-btn").forEach((b) => {
+            b.className = b === btn
+              ? "c3d-mode-btn rounded-lg bg-emerald-500 px-3 py-1.5 text-xs font-semibold text-white transition"
+              : "c3d-mode-btn rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition";
+          });
+          const r2Wrap = document.getElementById("r2-wrap");
+          const dLbl = document.getElementById("d-label");
+          if (c3dMode === "touch") {
+            r2Wrap.classList.remove("hidden");
+            dLbl.textContent = "Centers Distance (d)";
+            dVal = r1 + r2;
+            slD.value = String(dVal);
+          } else {
+            r2Wrap.classList.add("hidden");
+            dLbl.textContent = "Distance OP (d)";
+            dVal = 4.0;
+            slD.value = "4";
+          }
+          rebuild3D();
+        });
+      });
+
+      const resetViewBtn = document.getElementById("reset-3d-view");
+      if (resetViewBtn) {
+        resetViewBtn.addEventListener("click", () => {
+          camTheta = 0.35; camPhi = 0.85;
+          updateCamera();
+        });
+      }
+
+      rebuild3D();
+
+      function animate() {
+        requestAnimationFrame(animate);
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    // ==========================================
+    // 4. BOOTSTRAP
+    // ==========================================
+    window.addEventListener("DOMContentLoaded", () => {
+      renderFormulas();
+      updateSvgLab();
+      init3DCircle();
+
+      const slAng = document.getElementById("sl-ang");
+      if (slAng) slAng.addEventListener("input", updateSvgLab);
+
+      const tabCyc = document.getElementById("svg-tab-cyc");
+      const tabAlt = document.getElementById("svg-tab-alt");
+      if (tabCyc && tabAlt) {
+        tabCyc.addEventListener("click", () => {
+          svgTab = "cyc";
+          tabCyc.className = "rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-semibold text-white transition";
+          tabAlt.className = "rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition";
+          updateSvgLab();
+        });
+        tabAlt.addEventListener("click", () => {
+          svgTab = "alt";
+          tabAlt.className = "rounded-lg bg-emerald-500 px-3 py-1.5 text-xs font-semibold text-white transition";
+          tabCyc.className = "rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition";
+          updateSvgLab();
+        });
+      }
+    });
+  </script>
+</body>
+</html>
