@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 5: Matrices — Grade 11 Maths</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans Myanmar', system-ui, -apple-system, sans-serif;
+      background-color: #0b1120;
+      color: #e2e8f0;
+    }
+    .font-mono-math {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .formula-card {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.65));
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .formula-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 10px 24px -8px rgba(14, 165, 233, 0.22);
+    }
+    #matrix-3d-canvas {
+      cursor: grab;
+      touch-action: none;
+    }
+    #matrix-3d-canvas:active {
+      cursor: grabbing;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-sky-500/30 selection:text-sky-200">
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 text-sm font-extrabold text-white shadow-lg shadow-sky-500/20">
+          Ch 5
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="rounded-md border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 text-[11px] font-semibold text-sky-300">Algebra • Book pp. 113–148</span>
+            <span class="text-[11px] text-slate-400">PDF pp. 116–151</span>
+          </div>
+          <h1 class="mt-0.5 text-sm font-bold tracking-tight text-white sm:text-base">
+            Matrices (မက်ထရစ်များ နှင့် ပြောင်းပြန်မက်ထရစ်)
+          </h1>
+        </div>
+      </div>
+
+      <nav class="flex flex-wrap items-center gap-1.5 text-xs">
+        <a href="#concepts-sec" class="rounded-lg bg-slate-800/90 px-2.5 py-1.5 font-medium text-slate-200 hover:bg-sky-500/20 hover:text-sky-300 transition">၁။ Concepts</a>
+        <a href="#visual-3d-sec" class="rounded-lg bg-slate-800/90 px-2.5 py-1.5 font-medium text-slate-200 hover:bg-sky-500/20 hover:text-sky-300 transition">၂။ 3D Determinant</a>
+        <a href="#lab-sec" class="rounded-lg bg-slate-800/90 px-2.5 py-1.5 font-medium text-slate-200 hover:bg-sky-500/20 hover:text-sky-300 transition">၃။ 2×2 Matrix Lab</a>
+        <a href="#formulas-sec" class="rounded-lg bg-sky-500/20 border border-sky-500/40 px-2.5 py-1.5 font-semibold text-sky-300 hover:bg-sky-500/30 transition">၄။ Formulas</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl space-y-8 px-4 py-6 sm:px-6">
+    <!-- Hero Overview Banner -->
+    <section class="glass-card relative overflow-hidden rounded-2xl p-5 sm:p-7">
+      <div class="grid gap-6 lg:grid-cols-3 lg:items-center">
+        <div class="lg:col-span-2 space-y-3">
+          <p class="text-xs font-semibold uppercase tracking-wider text-sky-400">Grade 11 Mathematics — Conceptual Article</p>
+          <h2 class="text-xl font-extrabold text-white sm:text-2xl">
+            မက်ထရစ်များ တွက်ချက်ခြင်း နှင့် Determinant / Inverse (<em>A</em><sup>-1</sup>)
+          </h2>
+          <p class="text-sm leading-relaxed text-slate-300">
+            ကိန်းဂဏန်းများကို အတန်း (Row) နှင့် ကော်လံ (Column) ဇယားကွက်အဖြစ် စီထားသော <strong class="text-white">Matrix</strong> များကို ပေါင်းခြင်း၊ နှုတ်ခြင်း၊ Row-by-Column မြှောက်ခြင်း (<em>AB</em> ≠ <em>BA</em>) တို့အပြင် 2×2 Matrix ၏ <strong class="text-sky-300">Determinant (|<em>A</em>| = <em>ad</em> - <em>bc</em>)</strong> နှင့် <strong class="text-emerald-300">Inverse Matrix (<em>A</em><sup>-1</sup>)</strong> ကို အသုံးပြု၍ Simultaneous Equations များ ဖြေရှင်းနည်းကို ဤအခန်းတွင် လေ့လာရမည်။
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1 text-xs">
+            <span class="rounded-full border border-slate-700 bg-slate-900/90 px-3 py-1 text-slate-300">5.1 Order &amp; Transpose</span>
+            <span class="rounded-full border border-slate-700 bg-slate-900/90 px-3 py-1 text-slate-300">5.2 Matrix Operations</span>
+            <span class="rounded-full border border-slate-700 bg-slate-900/90 px-3 py-1 text-slate-300">5.3 Multiplication &amp; Unit I</span>
+            <span class="rounded-full border border-slate-700 bg-slate-900/90 px-3 py-1 text-slate-300">5.4 Inverse &amp; Determinant</span>
+          </div>
+        </div>
+
+        <!-- SVG Concept Flow Diagram -->
+        <div class="rounded-xl border border-slate-800 bg-slate-950/90 p-4">
+          <p class="mb-2 text-center text-[11px] font-semibold uppercase tracking-wider text-slate-400">2×2 Inverse &amp; System Flow</p>
+          <svg viewBox="0 0 300 220" class="w-full h-auto" aria-label="Chapter 5 Inverse Flow Diagram">
+            <defs>
+              <marker id="arrow-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+              </marker>
+            </defs>
+            <rect x="40" y="10" width="220" height="34" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
+            <text x="150" y="31" text-anchor="middle" fill="#e2e8f0" font-size="11.5" font-weight="600">2×2 Matrix A = [a b ; c d]</text>
+
+            <line x1="150" y1="44" x2="150" y2="66" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arrow-sky)" />
+
+            <rect x="40" y="68" width="220" height="34" rx="8" fill="#0f172a" stroke="#818cf8" stroke-width="1.5" />
+            <text x="150" y="89" text-anchor="middle" fill="#c7d2fe" font-size="11.5" font-weight="600">Determinant: det(A) = ad - bc</text>
+
+            <line x1="95" y1="102" x2="72" y2="134" stroke="#f43f5e" stroke-width="1.5" />
+            <line x1="205" y1="102" x2="225" y2="134" stroke="#34d399" stroke-width="1.5" />
+
+            <rect x="10" y="136" width="124" height="68" rx="8" fill="#241016" stroke="#f43f5e" stroke-width="1.5" />
+            <text x="72" y="156" text-anchor="middle" fill="#fda4af" font-size="11" font-weight="700">If det(A) = 0</text>
+            <text x="72" y="174" text-anchor="middle" fill="#e2e8f0" font-size="10">Singular Matrix</text>
+            <text x="72" y="190" text-anchor="middle" fill="#fb7185" font-size="10">A⁻¹ မရှိပါ</text>
+
+            <rect x="148" y="136" width="142" height="68" rx="8" fill="#06281e" stroke="#34d399" stroke-width="1.5" />
+            <text x="219" y="156" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="700">If det(A) ≠ 0</text>
+            <text x="219" y="174" text-anchor="middle" fill="#e2e8f0" font-size="10">A⁻¹ = 1/|A| · [d -b ; -c a]</text>
+            <text x="219" y="190" text-anchor="middle" fill="#34d399" font-size="10">AX = B ⇒ X = A⁻¹B</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Conceptual Notes -->
+    <section id="concepts-sec" class="space-y-4">
+      <h2 class="text-lg font-bold text-white sm:text-xl flex items-center gap-2">
+        <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-sky-500/20 text-xs font-bold text-sky-300">၁</span>
+        အဓိကသဘောတရား ရှင်းလင်းချက်များ (Conceptual Notes)
+      </h2>
+
+      <div class="grid gap-4 md:grid-cols-2">
+        <!-- Concept 5.1 -->
+        <article class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md bg-sky-500/15 px-2.5 py-1 text-xs font-semibold text-sky-300">5.1 Order &amp; Transpose</span>
+            <span class="text-xs text-slate-400">Book pp. 113–120</span>
+          </div>
+          <h3 class="text-base font-bold text-white">Matrix အရွယ်အစား (<em>m</em> × <em>n</em>) နှင့် Transpose (<em>A</em><sup>T</sup>)</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            Matrix တစ်ခု၏ Order ကို အမြဲတမ်း <strong>Rows × Columns</strong> (အလျားလိုက်အတန်း × ဒေါင်လိုက်ကော်လံ) ဖြင့် ရေးသည်။
+          </p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs text-slate-300 space-y-1.5">
+            <p>• <strong>Equality:</strong> <em>A</em> = <em>B</em> ဖြစ်ရန် Order တူရမည်ဖြစ်ပြီး နေရာတူကိန်းတိုင်း (<em>a</em><sub>ij</sub> = <em>b</em><sub>ij</sub>) တူညီရမည်။</p>
+            <p>• <strong>Transpose (<em>A</em><sup>T</sup>):</strong> Row နှင့် Column နေရာချင်းလဲလိုက်ခြင်းဖြစ်၍ <em>m</em> × <em>n</em> မှ <em>n</em> × <em>m</em> ဖြစ်သွားသည်။ <strong>(<em>AB</em>)<sup>T</sup> = <em>B</em><sup>T</sup><em>A</em><sup>T</sup></strong> (အစဉ်ပြောင်းပြန်) ဖြစ်သည်ကို သတိပြုပါ။</p>
+          </div>
+        </article>
+
+        <!-- Concept 5.2 -->
+        <article class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md bg-indigo-500/15 px-2.5 py-1 text-xs font-semibold text-indigo-300">5.2 Matrix Operations</span>
+            <span class="text-xs text-slate-400">Book pp. 120–125</span>
+          </div>
+          <h3 class="text-base font-bold text-white">ပေါင်းခြင်း၊ နှုတ်ခြင်း နှင့် Scalar မြှောက်ခြင်း</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            Matrix ၂ ခုကို ပေါင်း/နှုတ်နိုင်ရန် <strong>Order အတိအကျတူညီမှသာ</strong> ပြုလုပ်နိုင်ပြီး နေရာတူကိန်းများကိုသာ ပေါင်း/နှုတ်ရသည်။
+          </p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs text-slate-300 space-y-1.5">
+            <p>• <strong>Scalar Multiplication (<em>kA</em>):</strong> ကိန်းသေ <em>k</em> ဖြင့် မြှောက်ပါက Matrix အတွင်းရှိ ကိန်းလုံးတိုင်းကို <em>k</em> ဖြင့် မြှောက်ပေးရသည်။</p>
+            <p>• <strong>Zero Matrix (<em>O</em>):</strong> ကိန်းလုံးအားလုံး 0 ဖြစ်ပြီး <em>A</em> + <em>O</em> = <em>A</em> ဖြစ်သည်။</p>
+          </div>
+        </article>
+
+        <!-- Concept 5.3 -->
+        <article class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md bg-amber-500/15 px-2.5 py-1 text-xs font-semibold text-amber-300">5.3 Multiplication &amp; Unit Matrix</span>
+            <span class="text-xs text-slate-400">Book pp. 125–136</span>
+          </div>
+          <h3 class="text-base font-bold text-white">Matrix မြှောက်ခြင်း (<em>AB</em> ≠ <em>BA</em>)</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            <em>A</em>(<em>m</em> × <em>p</em>) နှင့် <em>B</em>(<em>p</em> × <em>n</em>) ကို မြှောက်နိုင်ရန် <strong><em>A</em> ၏ Column အရေအတွက် = <em>B</em> ၏ Row အရေအတွက် (<em>p</em>)</strong> တူညီရမည်။ ရလဒ်မှာ <em>m</em> × <em>n</em> ဖြစ်သည်။
+          </p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs text-slate-300 space-y-1.5">
+            <p>• <strong>Row × Column Rule:</strong> <em>A</em> ၏ <em>i</em>-Row နှင့် <em>B</em> ၏ <em>j</em>-Column ကို တွဲမြှောက်ပေါင်းခြင်းဖြင့် (<em>AB</em>)<sub>ij</sub> ကို ရသည်။</p>
+            <p>• <strong>Unit Matrix (<em>I</em>):</strong> Main diagonal တွင် 1 များရှိပြီး ကျန်နေရာ 0 ဖြစ်၍ <em>AI</em> = <em>IA</em> = <em>A</em> ဖြစ်သည်။</p>
+          </div>
+        </article>
+
+        <!-- Concept 5.4 -->
+        <article class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md bg-emerald-500/15 px-2.5 py-1 text-xs font-semibold text-emerald-300">5.4 Determinant &amp; Inverse</span>
+            <span class="text-xs text-slate-400">Book pp. 136–148</span>
+          </div>
+          <h3 class="text-base font-bold text-white">Determinant, Inverse (<em>A</em><sup>-1</sup>) နှင့် ညီမျှခြင်းရှင်းခြင်း</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            2×2 Matrix <em>A</em> ၏ Determinant |<em>A</em>| = <em>ad</em> - <em>bc</em> သည် ဂျီဩမေတြီအရ ဧရိယာချဲ့ထွင်နှုန်း (Area Scaling Factor) ဖြစ်သည်။
+          </p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs text-slate-300 space-y-1.5">
+            <p>• <strong>Singular Matrix:</strong> |<em>A</em>| = 0 ဖြစ်လျှင် ဧရိယာ 0 သို့ ပြားချပ်သွား၍ နောက်ပြန်လှည့်မရ (<em>A</em><sup>-1</sup> မရှိပါ)။</p>
+            <p>• <strong><em>A</em><sup>-1</sup> ရှာနည်း:</strong> Main diagonal (<em>a, d</em>) ကို နေရာလဲ၊ Off-diagonal (<em>b, c</em>) ကို လက္ခဏာပြောင်းပြီး 1/|<em>A</em>| ဖြင့် မြှောက်ပါ။ <em>AX</em> = <em>B</em> ⇒ <strong><em>X</em> = <em>A</em><sup>-1</sup><em>B</em></strong> ဖြစ်သည်။</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 2: Focused 3D Visual Explorer -->
+    <section id="visual-3d-sec" class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-white sm:text-xl flex items-center gap-2">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-sky-500/20 text-xs font-bold text-sky-300">၂</span>
+            3D Matrix Transformation &amp; Determinant Area Visualizer
+          </h2>
+          <p class="mt-1 text-xs sm:text-sm text-slate-400">
+            Matrix <em>A</em> = [<em>a b ; c d</em>] က Unit Square (ဧရိယာ 1) ကို မည်သို့ ဆွဲဆန့်/စောင်း/ပြားချပ်စေသလဲ 3D ဖြင့် ကြည့်ရှုပါ။ ဧရိယာပမာဏသည် <strong class="text-sky-300">|det(<em>A</em>)|</strong> ဖြစ်ပြီး det(<em>A</em>) = 0 ဖြစ်လျှင် မျဉ်းတစ်ကြောင်းတည်းသို့ ပြားချပ်သွားသည်။
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" data-mat="id" class="mat-preset-btn rounded-lg bg-sky-500 px-2.5 py-1.5 text-xs font-semibold text-white transition">Identity I</button>
+          <button type="button" data-mat="scale" class="mat-preset-btn rounded-lg bg-slate-800 px-2.5 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">Scale (det=3)</button>
+          <button type="button" data-mat="shear" class="mat-preset-btn rounded-lg bg-slate-800 px-2.5 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">Shear (det=1)</button>
+          <button type="button" data-mat="flip" class="mat-preset-btn rounded-lg bg-slate-800 px-2.5 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">Reflect (det=-1)</button>
+          <button type="button" data-mat="sing" class="mat-preset-btn rounded-lg bg-slate-800 px-2.5 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">Singular (det=0)</button>
+        </div>
+      </div>
+
+      <div class="grid gap-4 lg:grid-cols-4">
+        <div class="relative lg:col-span-3 h-72 sm:h-80 overflow-hidden rounded-xl border border-slate-800 bg-slate-950">
+          <canvas id="matrix-3d-canvas" class="h-full w-full block"></canvas>
+          <div class="pointer-events-none absolute left-3 top-3 flex flex-wrap gap-2 text-[11px]">
+            <span class="rounded border border-slate-700 bg-slate-900/90 px-2 py-0.5 text-slate-300">□ Wireframe: Unit Square (Area=1)</span>
+            <span class="rounded border border-sky-500/40 bg-slate-900/90 px-2 py-0.5 text-sky-300">■ Slab: Transformed (Area=|det|)</span>
+          </div>
+          <button id="reset-3d-view" type="button" class="absolute bottom-3 right-3 rounded-lg border border-slate-700 bg-slate-900/90 px-2.5 py-1 text-[11px] font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">
+            View ပြန်ချိန်ရန်
+          </button>
+        </div>
+
+        <!-- Sliders & Determinant Readout -->
+        <div class="flex flex-col justify-between rounded-xl border border-slate-800 bg-slate-950/90 p-4 space-y-3">
+          <div class="grid grid-cols-2 gap-2">
+            <label class="text-xs">
+              <span class="text-slate-400">a: <strong id="m3d-a" class="text-white">1</strong></span>
+              <input id="sl-ma" type="range" min="-2" max="2.5" step="0.5" value="1" class="w-full accent-sky-400 cursor-pointer" />
+            </label>
+            <label class="text-xs">
+              <span class="text-slate-400">b: <strong id="m3d-b" class="text-white">0</strong></span>
+              <input id="sl-mb" type="range" min="-2" max="2.5" step="0.5" value="0" class="w-full accent-sky-400 cursor-pointer" />
+            </label>
+            <label class="text-xs">
+              <span class="text-slate-400">c: <strong id="m3d-c" class="text-white">0</strong></span>
+              <input id="sl-mc" type="range" min="-2" max="2.5" step="0.5" value="0" class="w-full accent-emerald-400 cursor-pointer" />
+            </label>
+            <label class="text-xs">
+              <span class="text-slate-400">d: <strong id="m3d-d" class="text-white">1</strong></span>
+              <input id="sl-md" type="range" min="-2" max="2.5" step="0.5" value="1" class="w-full accent-emerald-400 cursor-pointer" />
+            </label>
+          </div>
+
+          <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-3 space-y-2">
+            <div class="text-[11px] text-slate-400">Determinant: ad - bc</div>
+            <div id="det-3d-val" class="font-mono-math text-lg font-extrabold text-sky-300">det(A) = 1.00</div>
+            <div id="det-3d-status" class="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1.5 text-xs font-semibold text-emerald-300">
+              ✓ Non-singular (A⁻¹ ရှိသည်)
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive 2x2 Matrix Operations & Inverse Lab -->
+    <section id="lab-sec" class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-white sm:text-xl flex items-center gap-2">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-500/20 text-xs font-bold text-indigo-300">၃</span>
+            Interactive 2×2 Matrix Operations &amp; Inverse Lab
+          </h2>
+          <p class="mt-1 text-xs sm:text-sm text-slate-400">
+            <em>A</em> နှင့် <em>B</em> Matrix များ၏ ကိန်းဂဏန်းများကို ပြောင်းလဲ၍ <em>AB</em> နှင့် <em>BA</em> မတူညီပုံ၊ Transpose နှင့် <em>A</em><sup>-1</sup> တို့ကို တွက်ချက်စစ်ဆေးပါ။
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5" id="op-btns">
+          <button type="button" data-op="AB" class="op-btn rounded-lg bg-sky-500 px-2.5 py-1.5 text-xs font-semibold text-white transition">A × B</button>
+          <button type="button" data-op="BA" class="op-btn rounded-lg bg-slate-800 px-2.5 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">B × A</button>
+          <button type="button" data-op="ADD" class="op-btn rounded-lg bg-slate-800 px-2.5 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">A + B</button>
+          <button type="button" data-op="AT" class="op-btn rounded-lg bg-slate-800 px-2.5 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">Aᵀ</button>
+          <button type="button" data-op="INV" class="op-btn rounded-lg bg-slate-800 px-2.5 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">A⁻¹ (Inverse)</button>
+        </div>
+      </div>
+
+      <div class="grid gap-4 md:grid-cols-3 items-center">
+        <!-- Matrix A Input -->
+        <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-4 space-y-2">
+          <div class="text-xs font-bold text-sky-300 text-center">Matrix A</div>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="a11" type="number" value="2" class="rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-center font-mono-math text-sm text-white focus:border-sky-500 focus:outline-none" />
+            <input id="a12" type="number" value="1" class="rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-center font-mono-math text-sm text-white focus:border-sky-500 focus:outline-none" />
+            <input id="a21" type="number" value="5" class="rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-center font-mono-math text-sm text-white focus:border-sky-500 focus:outline-none" />
+            <input id="a22" type="number" value="3" class="rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-center font-mono-math text-sm text-white focus:border-sky-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <!-- Matrix B Input -->
+        <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-4 space-y-2">
+          <div class="text-xs font-bold text-indigo-300 text-center">Matrix B</div>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="b11" type="number" value="1" class="rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-center font-mono-math text-sm text-white focus:border-indigo-500 focus:outline-none" />
+            <input id="b12" type="number" value="4" class="rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-center font-mono-math text-sm text-white focus:border-indigo-500 focus:outline-none" />
+            <input id="b21" type="number" value="-2" class="rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-center font-mono-math text-sm text-white focus:border-indigo-500 focus:outline-none" />
+            <input id="b22" type="number" value="2" class="rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-center font-mono-math text-sm text-white focus:border-indigo-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <!-- Result Output -->
+        <div class="rounded-xl border border-emerald-500/30 bg-slate-950/90 p-4 space-y-2">
+          <div id="res-title" class="text-xs font-bold text-emerald-300 text-center">Result: A × B</div>
+          <div id="res-grid" class="grid grid-cols-2 gap-2 font-mono-math text-sm font-bold text-white text-center"></div>
+          <div id="res-note" class="text-[11px] text-center text-slate-400"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Complete Formula Collection -->
+    <section id="formulas-sec" class="space-y-4">
+      <div>
+        <h2 class="text-lg font-bold text-white sm:text-xl flex items-center gap-2">
+          <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500/20 text-xs font-bold text-emerald-300">၄</span>
+          အခန်း (၅) Formula အစုအဝေး (Formula Collection)
+        </h2>
+        <p class="mt-1 text-xs sm:text-sm text-slate-400">
+          Ex 5.1 မှ Ex 5.5 အထိ Matrix တွက်ချက်မှုများနှင့် Linear Equations ဖြေရှင်းရာတွင် သုံးရမည့် Formula များကို စုစည်းပေးထားပါသည်။
+        </p>
+      </div>
+
+      <div id="formula-grid" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-xl border border-emerald-500/40 bg-slate-900/95 px-4 py-2 text-xs font-medium text-emerald-300 opacity-0 shadow-xl transition-all duration-300"></div>
+
+  <script>
+    // ==========================================
+    // 1. FORMULA COLLECTION
+    // ==========================================
+    const FORMULAS = [
+      {
+        tag: "5.1 Order & Transpose",
+        title: "Matrix Order နှင့် Transpose",
+        formula: "A is (m × n)  ⇒  Aᵀ is (n × m) ,  (Aᵀ)ᵢⱼ = aⱼᵢ",
+        note: "(Aᵀ)ᵀ = A ဖြစ်ပြီး (A + B)ᵀ = Aᵀ + Bᵀ ဖြစ်သည်။",
+        copyText: "If A is m x n, A^T is n x m with (A^T)_ij = a_ji."
+      },
+      {
+        tag: "5.1 Product Transpose",
+        title: "မြှောက်လဒ်၏ Transpose စည်းမျဉ်း",
+        formula: "(AB)ᵀ = Bᵀ · Aᵀ",
+        note: "Matrix ၂ ခုမြှောက်လဒ်ကို Transpose ယူလျှင် အစဉ်ပြောင်းပြန် (Bᵀ ရှေ့၊ Aᵀ နောက်) ဖြစ်သည်။",
+        copyText: "(AB)^T = B^T * A^T"
+      },
+      {
+        tag: "5.3 Multiplication",
+        title: "Matrix မြှောက်နိုင်သော Order စည်းမျဉ်း",
+        formula: "(m × p) · (p × n)  ⇒  (m × n)",
+        note: "အတွင်းကိန်း p ချင်းတူမှ မြှောက်၍ရမည်။ ယေဘုယျအားဖြင့် AB ≠ BA ဖြစ်သည်။",
+        copyText: "A(m x p) * B(p x n) = C(m x n); generally AB != BA."
+      },
+      {
+        tag: "5.3 Unit Matrix",
+        title: "2×2 Unit (Identity) Matrix",
+        formula: "I₂ = [1 0 ; 0 1]   |   AI = IA = A",
+        note: "Square Matrix တိုင်းအတွက် I သည် ဂဏန်းသင်္ချာမှ 1 ကဲ့သို့ ပြုမူသည်။",
+        copyText: "I_2 = [[1, 0], [0, 1]]; AI = IA = A"
+      },
+      {
+        tag: "5.4 Determinant",
+        title: "2×2 Matrix ၏ Determinant",
+        formula: "det(A) = |A| = ad - bc   for A = [a b ; c d]",
+        note: "Main diagonal မြှောက်လဒ် (ad) မှ Off-diagonal မြှောက်လဒ် (bc) ကို နှုတ်ပါ။",
+        copyText: "det(A) = ad - bc for A = [[a, b], [c, d]]"
+      },
+      {
+        tag: "5.4 Singular Matrix",
+        title: "Inverse မရှိသော အခြေအနေ (Singular)",
+        formula: "det(A) = 0   ⇔   A⁻¹ does not exist",
+        note: "ad - bc = 0 ဖြစ်လျှင် Singular Matrix ဟုခေါ်ပြီး ပြောင်းပြန်မက်ထရစ် ရှာ၍မရပါ။",
+        copyText: "A is singular (no inverse) iff det(A) = 0."
+      },
+      {
+        tag: "5.4 Inverse Matrix",
+        title: "2×2 Inverse Matrix Formula",
+        formula: "A⁻¹ = 1/(ad - bc) · [d -b ; -c a]",
+        note: "a နှင့် d နေရာလဲ၊ b နှင့် c လက္ခဏာပြောင်းပြီး det(A) ဖြင့် စားပါ။",
+        copyText: "A^(-1) = 1/(ad - bc) * [[d, -b], [-c, a]]"
+      },
+      {
+        tag: "5.4 Inverse Properties",
+        title: "Inverse ၏ ဂုဏ်သတ္တိများ",
+        formula: "A · A⁻¹ = A⁻¹ · A = I   |   (AB)⁻¹ = B⁻¹A⁻¹",
+        note: "(A⁻¹)⁻¹ = A ဖြစ်ပြီး (AB)⁻¹ တွင်လည်း အစဉ်ပြောင်းပြန် ဖြစ်သည်။",
+        copyText: "A * A^(-1) = A^(-1) * A = I; (AB)^(-1) = B^(-1) * A^(-1)"
+      },
+      {
+        tag: "5.4 Linear Systems",
+        title: "Simultaneous Equations ဖြေရှင်းခြင်း",
+        formula: "AX = B   ⇒   X = A⁻¹ · B",
+        note: "A⁻¹ ကို B ၏ ဘယ်ဘက်မှသာ မြှောက်ရမည် (B · A⁻¹ မဟုတ်ပါ)။",
+        copyText: "If AX = B and det(A) != 0, then X = A^(-1) * B."
+      }
+    ];
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0", "translate-y-4");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-4");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 2200);
+    }
+
+    function copyTextSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast("Formula ကို Copy ကူးပြီးပါပြီ!");
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Formula ကို Copy ကူးပြီးပါပြီ!");
+      } catch (err) {
+        showToast("Copy ကူး၍ မရပါ");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function renderFormulas() {
+      const grid = document.getElementById("formula-grid");
+      if (!grid) return;
+      grid.innerHTML = FORMULAS.map((f, idx) => `
+        <div class="formula-card flex flex-col justify-between rounded-2xl p-4 space-y-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-md bg-sky-500/15 px-2 py-0.5 text-[11px] font-semibold text-sky-300">${f.tag}</span>
+              <button type="button" data-copy-idx="${idx}" class="copy-formula-btn rounded-md border border-slate-700 bg-slate-900/80 px-2 py-0.5 text-[11px] text-slate-300 hover:border-sky-500/50 hover:text-white transition">
+                Copy
+              </button>
+            </div>
+            <h3 class="text-sm font-bold text-white">${f.title}</h3>
+            <div class="rounded-lg border border-slate-800 bg-slate-950/90 px-3 py-2 font-mono-math text-xs sm:text-sm font-semibold text-sky-300 overflow-x-auto">
+              ${f.formula}
+            </div>
+          </div>
+          <p class="text-xs leading-relaxed text-slate-400">${f.note}</p>
+        </div>
+      `).join("");
+
+      grid.querySelectorAll(".copy-formula-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.getAttribute("data-copy-idx"));
+          if (FORMULAS[i]) copyTextSafe(FORMULAS[i].copyText);
+        });
+      });
+    }
+
+    function fmtNum(n) {
+      if (!Number.isFinite(n)) return "0";
+      return Number.isInteger(n) ? String(n) : n.toFixed(2).replace(/\.?0+$/, "");
+    }
+
+    // ==========================================
+    // 2. INTERACTIVE 2x2 MATRIX LAB
+    // ==========================================
+    let activeOp = "AB";
+
+    function getMat(prefix) {
+      return [
+        [parseFloat(document.getElementById(`${prefix}11`).value) || 0, parseFloat(document.getElementById(`${prefix}12`).value) || 0],
+        [parseFloat(document.getElementById(`${prefix}21`).value) || 0, parseFloat(document.getElementById(`${prefix}22`).value) || 0]
+      ];
+    }
+
+    function mulMat(X, Y) {
+      return [
+        [X[0][0] * Y[0][0] + X[0][1] * Y[1][0], X[0][0] * Y[0][1] + X[0][1] * Y[1][1]],
+        [X[1][0] * Y[0][0] + X[1][1] * Y[1][0], X[1][0] * Y[0][1] + X[1][1] * Y[1][1]]
+      ];
+    }
+
+    function updateMatrixLab() {
+      const A = getMat("a");
+      const B = getMat("b");
+      const titleEl = document.getElementById("res-title");
+      const gridEl = document.getElementById("res-grid");
+      const noteEl = document.getElementById("res-note");
+
+      let R = [[0, 0], [0, 0]];
+      let note = "";
+
+      if (activeOp === "AB") {
+        titleEl.textContent = "Result: A × B";
+        R = mulMat(A, B);
+        note = "Row of A · Column of B";
+      } else if (activeOp === "BA") {
+        titleEl.textContent = "Result: B × A";
+        R = mulMat(B, A);
+        note = "AB နှင့် BA တူညီမှုမရှိကြောင်း နှိုင်းယှဉ်ကြည့်ပါ";
+      } else if (activeOp === "ADD") {
+        titleEl.textContent = "Result: A + B";
+        R = [[A[0][0] + B[0][0], A[0][1] + B[0][1]], [A[1][0] + B[1][0], A[1][1] + B[1][1]]];
+        note = "Entry-by-entry ပေါင်းလဒ်";
+      } else if (activeOp === "AT") {
+        titleEl.textContent = "Result: Aᵀ (Transpose)";
+        R = [[A[0][0], A[1][0]], [A[0][1], A[1][1]]];
+        note = "Row နှင့် Column နေရာလဲထားသည်";
+      } else if (activeOp === "INV") {
+        const det = A[0][0] * A[1][1] - A[0][1] * A[1][0];
+        titleEl.textContent = `Result: A⁻¹ (det(A) = ${fmtNum(det)})`;
+        if (Math.abs(det) < 1e-9) {
+          gridEl.innerHTML = `<div class="col-span-2 rounded-lg border border-rose-500/40 bg-rose-500/10 py-4 text-xs text-rose-300">Singular Matrix (det = 0) ဖြစ်၍ A⁻¹ မရှိပါ</div>`;
+          noteEl.textContent = "ad - bc = 0 ဖြစ်နေပါသည်";
+          return;
+        }
+        R = [
+          [A[1][1] / det, -A[0][1] / det],
+          [-A[1][0] / det, A[0][0] / det]
+        ];
+        note = `1/${fmtNum(det)} × [${fmtNum(A[1][1])} ${fmtNum(-A[0][1])} ; ${fmtNum(-A[1][0])} ${fmtNum(A[0][0])}]`;
+      }
+
+      gridEl.innerHTML = `
+        <div class="rounded-lg border border-slate-700 bg-slate-900 py-2">${fmtNum(R[0][0])}</div>
+        <div class="rounded-lg border border-slate-700 bg-slate-900 py-2">${fmtNum(R[0][1])}</div>
+        <div class="rounded-lg border border-slate-700 bg-slate-900 py-2">${fmtNum(R[1][0])}</div>
+        <div class="rounded-lg border border-slate-700 bg-slate-900 py-2">${fmtNum(R[1][1])}</div>
+      `;
+      noteEl.textContent = note;
+    }
+
+    // ==========================================
+    // 3. 3D DETERMINANT AREA VISUALIZER (THREE.JS)
+    // ==========================================
+    let ma = 1, mb = 0, mc = 0, md = 1;
+
+    function init3DMatrix() {
+      const canvas = document.getElementById("matrix-3d-canvas");
+      if (!canvas || typeof THREE === "undefined") return;
+
+      const parent = canvas.parentElement;
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+
+      let camTheta = 0.4;
+      let camPhi = 0.9;
+      let camRadius = 7.5;
+
+      function updateCamera() {
+        camera.position.x = camRadius * Math.sin(camPhi) * Math.sin(camTheta);
+        camera.position.y = camRadius * Math.cos(camPhi);
+        camera.position.z = camRadius * Math.sin(camPhi) * Math.cos(camTheta);
+        camera.lookAt(0.5, 0, -0.5);
+      }
+      updateCamera();
+
+      function resize() {
+        const w = parent.clientWidth || 600;
+        const h = parent.clientHeight || 320;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+      const dirLight = new THREE.DirectionalLight(0x38bdf8, 0.9);
+      dirLight.position.set(4, 8, 6);
+      scene.add(dirLight);
+
+      const grid = new THREE.GridHelper(10, 10, 0x334155, 0x1e293b);
+      scene.add(grid);
+
+      // Unit square wireframe at y=0.02 (on x-z plane where z_3d = -y_2d)
+      const unitPts = [
+        new THREE.Vector3(0, 0.02, 0),
+        new THREE.Vector3(1, 0.02, 0),
+        new THREE.Vector3(1, 0.02, -1),
+        new THREE.Vector3(0, 0.02, -1),
+        new THREE.Vector3(0, 0.02, 0)
+      ];
+      scene.add(new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints(unitPts),
+        new THREE.LineBasicMaterial({ color: 0x94a3b8 })
+      ));
+
+      const dynamicGroup = new THREE.Group();
+      scene.add(dynamicGroup);
+
+      function rebuildTransform() {
+        while (dynamicGroup.children.length > 0) {
+          const obj = dynamicGroup.children[0];
+          dynamicGroup.remove(obj);
+          if (obj.geometry) obj.geometry.dispose();
+        }
+
+        const det = ma * md - mb * mc;
+        const absDet = Math.abs(det);
+        const isSing = absDet < 0.01;
+
+        // Column vectors v1=(a,c), v2=(b,d) mapped to (x, 0, -y)
+        const p0 = new THREE.Vector3(0, 0, 0);
+        const p1 = new THREE.Vector3(ma, 0, -mc);
+        const p2 = new THREE.Vector3(ma + mb, 0, -(mc + md));
+        const p3 = new THREE.Vector3(mb, 0, -md);
+
+        // Build extruded 3D slab using ExtrudeGeometry on Shape
+        const shape = new THREE.Shape();
+        shape.moveTo(0, 0);
+        shape.lineTo(ma, mc);
+        shape.lineTo(ma + mb, mc + md);
+        shape.lineTo(mb, md);
+        shape.closePath();
+
+        if (!isSing) {
+          const extrudeH = Math.max(0.15, Math.min(1.6, absDet * 0.25));
+          const geo = new THREE.ExtrudeGeometry(shape, { depth: extrudeH, bevelEnabled: false });
+          geo.rotateX(-Math.PI / 2);
+          const colorHex = det > 0 ? 0x38bdf8 : 0xfbbf24;
+          const mesh = new THREE.Mesh(
+            geo,
+            new THREE.MeshStandardMaterial({
+              color: colorHex,
+              transparent: true,
+              opacity: 0.72,
+              roughness: 0.3
+            })
+          );
+          dynamicGroup.add(mesh);
+        }
+
+        // Outline of transformed shape
+        const outline = new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints([
+            new THREE.Vector3(p0.x, 0.04, p0.z),
+            new THREE.Vector3(p1.x, 0.04, p1.z),
+            new THREE.Vector3(p2.x, 0.04, p2.z),
+            new THREE.Vector3(p3.x, 0.04, p3.z),
+            new THREE.Vector3(p0.x, 0.04, p0.z)
+          ]),
+          new THREE.LineBasicMaterial({ color: isSing ? 0xf43f5e : 0xffffff })
+        );
+        dynamicGroup.add(outline);
+
+        // Update UI readouts
+        document.getElementById("m3d-a").textContent = fmtNum(ma);
+        document.getElementById("m3d-b").textContent = fmtNum(mb);
+        document.getElementById("m3d-c").textContent = fmtNum(mc);
+        document.getElementById("m3d-d").textContent = fmtNum(md);
+
+        const detEl = document.getElementById("det-3d-val");
+        const stEl = document.getElementById("det-3d-status");
+        detEl.textContent = `det(A) = ${det.toFixed(2)}`;
+
+        if (isSing) {
+          detEl.className = "font-mono-math text-lg font-extrabold text-rose-400";
+          stEl.className = "rounded-lg border border-rose-500/30 bg-rose-500/10 px-2.5 py-1.5 text-xs font-semibold text-rose-300";
+          stEl.textContent = "✕ Singular (det = 0) → A⁻¹ မရှိပါ";
+        } else if (det < 0) {
+          detEl.className = "font-mono-math text-lg font-extrabold text-amber-300";
+          stEl.className = "rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1.5 text-xs font-semibold text-amber-300";
+          stEl.textContent = "✓ Flipped Orientation (A⁻¹ ရှိသည်)";
+        } else {
+          detEl.className = "font-mono-math text-lg font-extrabold text-sky-300";
+          stEl.className = "rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1.5 text-xs font-semibold text-emerald-300";
+          stEl.textContent = "✓ Non-singular (A⁻¹ ရှိသည်)";
+        }
+      }
+
+      // Orbit drag
+      let dragging = false, prevX = 0, prevY = 0;
+      canvas.addEventListener("pointerdown", (e) => {
+        dragging = true; prevX = e.clientX; prevY = e.clientY;
+        canvas.setPointerCapture(e.pointerId);
+      });
+      canvas.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        camTheta -= (e.clientX - prevX) * 0.008;
+        camPhi = Math.max(0.25, Math.min(1.4, camPhi - (e.clientY - prevY) * 0.008));
+        prevX = e.clientX; prevY = e.clientY;
+        updateCamera();
+      });
+      canvas.addEventListener("pointerup", () => { dragging = false; });
+      canvas.addEventListener("pointercancel", () => { dragging = false; });
+
+      const slA = document.getElementById("sl-ma");
+      const slB = document.getElementById("sl-mb");
+      const slC = document.getElementById("sl-mc");
+      const slD = document.getElementById("sl-md");
+
+      [slA, slB, slC, slD].forEach((sl) => {
+        if (!sl) return;
+        sl.addEventListener("input", () => {
+          ma = parseFloat(slA.value);
+          mb = parseFloat(slB.value);
+          mc = parseFloat(slC.value);
+          md = parseFloat(slD.value);
+          rebuildTransform();
+        });
+      });
+
+      document.querySelectorAll(".mat-preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const m = btn.getAttribute("data-mat");
+          if (m === "id") { ma = 1; mb = 0; mc = 0; md = 1; }
+          else if (m === "scale") { ma = 2; mb = 0; mc = 0; md = 1.5; }
+          else if (m === "shear") { ma = 1; mb = 1; mc = 0; md = 1; }
+          else if (m === "flip") { ma = -1; mb = 0; mc = 0; md = 1; }
+          else { ma = 2; mb = 1; mc = 1; md = 0.5; }
+          slA.value = String(ma); slB.value = String(mb); slC.value = String(mc); slD.value = String(md);
+          document.querySelectorAll(".mat-preset-btn").forEach((b) => {
+            b.className = b === btn
+              ? "mat-preset-btn rounded-lg bg-sky-500 px-2.5 py-1.5 text-xs font-semibold text-white transition"
+              : "mat-preset-btn rounded-lg bg-slate-800 px-2.5 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition";
+          });
+          rebuildTransform();
+        });
+      });
+
+      const resetViewBtn = document.getElementById("reset-3d-view");
+      if (resetViewBtn) {
+        resetViewBtn.addEventListener("click", () => {
+          camTheta = 0.4; camPhi = 0.9;
+          updateCamera();
+        });
+      }
+
+      rebuildTransform();
+
+      function animate() {
+        requestAnimationFrame(animate);
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    // ==========================================
+    // 4. BOOTSTRAP
+    // ==========================================
+    window.addEventListener("DOMContentLoaded", () => {
+      renderFormulas();
+      updateMatrixLab();
+      init3DMatrix();
+
+      document.querySelectorAll(".op-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeOp = btn.getAttribute("data-op");
+          document.querySelectorAll(".op-btn").forEach((b) => {
+            b.className = b === btn
+              ? "op-btn rounded-lg bg-sky-500 px-2.5 py-1.5 text-xs font-semibold text-white transition"
+              : "op-btn rounded-lg bg-slate-800 px-2.5 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition";
+          });
+          updateMatrixLab();
+        });
+      });
+
+      ["a11", "a12", "a21", "a22", "b11", "b12", "b21", "b22"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("input", updateMatrixLab);
+      });
+    });
+  </script>
+</body>
+</html>
