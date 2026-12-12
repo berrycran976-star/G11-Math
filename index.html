@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 11 Maths — Conceptual Notes &amp; 3D Index</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Myanmar', system-ui, -apple-system, sans-serif;
+      background-color: #0b1120;
+      color: #e2e8f0;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .chapter-card {
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .chapter-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.5);
+      box-shadow: 0 12px 28px -8px rgba(14, 165, 233, 0.22);
+    }
+    #constellation-canvas {
+      cursor: grab;
+      touch-action: none;
+    }
+    #constellation-canvas:active {
+      cursor: grabbing;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.5);
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.5);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-sky-500/30 selection:text-sky-200">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 text-lg font-extrabold text-white shadow-lg shadow-sky-500/20">
+          G11
+        </div>
+        <div>
+          <h1 class="text-base font-bold tracking-tight text-white sm:text-lg">
+            Grade 11 Maths — Conceptual Index
+          </h1>
+          <p class="text-xs text-slate-400">
+            ရွှေလက်ဆောင် (ဦးသိန်းမြင့်) • အခန်း ၁၁ ခန်း နှင့် 3D / Diagram လမ်းညွှန်
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="hidden items-center gap-2 rounded-full border border-slate-800 bg-slate-900/90 px-3 py-1.5 text-xs text-slate-300 sm:flex">
+          <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+          <span>လေ့လာပြီး: <strong id="studied-count" class="text-white">0</strong> / 11</span>
+        </div>
+        <button id="toggle-3d-btn" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-sky-500/40 bg-sky-500/15 px-3 py-1.5 text-xs font-semibold text-sky-300 transition hover:bg-sky-500/25">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5" /></svg>
+          <span id="toggle-3d-label">3D မြေပုံ ဝှက်ရန်</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 space-y-6">
+    <!-- 3D Curriculum Constellation -->
+    <section id="constellation-section" class="glass-card relative overflow-hidden rounded-2xl p-4 sm:p-5">
+      <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-bold text-white sm:text-base flex items-center gap-2">
+            <span class="inline-block h-2.5 w-2.5 rounded-full bg-sky-400 animate-pulse"></span>
+            3D Curriculum Knowledge Graph (သင်ရိုးချိတ်ဆက်မှု 3D မြေပုံ)
+          </h2>
+          <p class="text-xs text-slate-400">
+            Mouse ဖြင့် လှည့်ကြည့်နိုင်ပြီး Node (အခန်း) တစ်ခုခုကို နှိပ်၍ Conceptual Preview ကြည့်နိုင်ပါသည်။
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-[11px]">
+          <span class="inline-flex items-center gap-1 rounded-full bg-sky-500/15 px-2.5 py-0.5 text-sky-300 border border-sky-500/30">● Algebra</span>
+          <span class="inline-flex items-center gap-1 rounded-full bg-violet-500/15 px-2.5 py-0.5 text-violet-300 border border-violet-500/30">● Functions &amp; Calculus</span>
+          <span class="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-emerald-300 border border-emerald-500/30">● Geometry &amp; Vectors</span>
+          <span class="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2.5 py-0.5 text-amber-300 border border-amber-500/30">● Trigonometry</span>
+          <span class="inline-flex items-center gap-1 rounded-full bg-rose-500/15 px-2.5 py-0.5 text-rose-300 border border-rose-500/30">● Statistics</span>
+        </div>
+      </div>
+
+      <div class="relative h-72 w-full overflow-hidden rounded-xl border border-slate-800 bg-slate-950/90 sm:h-80">
+        <canvas id="constellation-canvas" class="h-full w-full block"></canvas>
+        <div id="hover-tooltip" class="pointer-events-none absolute hidden rounded-lg border border-sky-500/40 bg-slate-900/95 px-3 py-1.5 text-xs text-white shadow-xl"></div>
+        <button id="reset-camera-btn" type="button" class="absolute bottom-3 right-3 rounded-lg border border-slate-700 bg-slate-900/90 px-2.5 py-1 text-[11px] font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">
+          View ပြန်ချိန်ရန်
+        </button>
+      </div>
+    </section>
+
+    <!-- Search & Filter Controls -->
+    <section class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div class="relative flex-1 max-w-md">
+        <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+        <input id="search-input" type="text" placeholder="အခန်း၊ ခေါင်းစဉ် သို့မဟုတ် သီအိုရီ ရှာရန်..." class="w-full rounded-xl border border-slate-800 bg-slate-900/90 py-2.5 pl-9 pr-4 text-sm text-white placeholder-slate-500 focus:border-sky-500 focus:outline-none focus:ring-1 focus:ring-sky-500" />
+      </div>
+
+      <div id="strand-filters" class="flex flex-wrap gap-1.5">
+        <button type="button" data-strand="all" class="strand-btn rounded-lg px-3 py-1.5 text-xs font-semibold bg-sky-500 text-white transition">အားလုံး (11)</button>
+        <button type="button" data-strand="Algebra" class="strand-btn rounded-lg px-3 py-1.5 text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-700 transition">Algebra</button>
+        <button type="button" data-strand="Functions &amp; Calculus" class="strand-btn rounded-lg px-3 py-1.5 text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-700 transition">Functions &amp; Calculus</button>
+        <button type="button" data-strand="Geometry &amp; Vectors" class="strand-btn rounded-lg px-3 py-1.5 text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-700 transition">Geometry &amp; Vectors</button>
+        <button type="button" data-strand="Trigonometry" class="strand-btn rounded-lg px-3 py-1.5 text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-700 transition">Trigonometry</button>
+        <button type="button" data-strand="Statistics" class="strand-btn rounded-lg px-3 py-1.5 text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-700 transition">Statistics</button>
+      </div>
+    </section>
+
+    <!-- Chapter Cards Grid -->
+    <section id="chapters-grid" class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"></section>
+  </main>
+
+  <!-- Chapter Detail Modal -->
+  <div id="chapter-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm">
+    <div class="glass-card custom-scrollbar relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl p-5 sm:p-6 shadow-2xl">
+      <button id="close-modal-btn" type="button" aria-label="Close modal" class="absolute right-4 top-4 rounded-lg border border-slate-700 bg-slate-800/80 p-1.5 text-slate-400 hover:bg-slate-700 hover:text-white transition">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-xl border border-emerald-500/40 bg-slate-900/95 px-4 py-2.5 text-xs font-medium text-emerald-300 opacity-0 shadow-xl transition-all duration-300"></div>
+
+  <script>
+    const CHAPTERS = [
+      {
+        id: 1,
+        title: "The Remainder Theorem and the Factor Theorem",
+        mmTitle: "အကြွင်းသီအိုရမ် နှင့် ဆခွဲကိန်းသီအိုရမ်",
+        strand: "Algebra",
+        color: "#38bdf8",
+        hex: 0x38bdf8,
+        bookPages: "1–25",
+        pdfPages: "4–28",
+        sections: [
+          "1.1 Dividing Polynomials",
+          "1.2 Synthetic Division",
+          "1.3 The Remainder Theorem (Thm 1.1, 1.2)",
+          "1.4 The Factor Theorem & Rational Root Theorem (Thm 1.3–1.5)"
+        ],
+        exercises: "Ex 1.1 (16), Ex 1.2 (21)",
+        summary: "Polynomial များကို Long Division နှင့် Synthetic Division ဖြင့် စားနည်း၊ မစားဘဲ အကြွင်းရှာသော Remainder Theorem နှင့် ဆခွဲကိန်း/အမြစ်ရှာသော Factor & Rational Root Theorems များကို ရှင်းပြထားသည်။",
+        plannedVisuals: [
+          "3D Polynomial Surface & Root Intersection Visualizer (f(x) မျဉ်းကွေးနှင့် x-axis ဖြတ်မှတ်)",
+          "Interactive Synthetic Division Step-by-Step Flow Diagram",
+          "Remainder vs Factor Theorem Concept Map"
+        ],
+        pos: [-7, 3.2, 1.5]
+      },
+      {
+        id: 2,
+        title: "The Binomial Theorem",
+        mmTitle: "ဒွိပဒသီအိုရမ် (Binomial Expansion)",
+        strand: "Algebra",
+        color: "#38bdf8",
+        hex: 0x38bdf8,
+        bookPages: "26–42",
+        pdfPages: "29–45",
+        sections: [
+          "2.1 Binomial Expansion & Pascal's Triangle",
+          "2.2 The Binomial Theorem (nCr, General & Middle Term)"
+        ],
+        exercises: "Ex 2.1 (5), Ex 2.2 (21)",
+        summary: "(x + y)^n အကျယ်ဖွင့်ခြင်းကို Pascal's Triangle နှင့် Combinatorial coefficients (nCr) ဖြင့် တွက်ချက်ပုံ၊ x မပါသောကိန်းလုံးနှင့် အလယ်ကိန်းလုံး (Middle Term) ရှာနည်းများ ပါဝင်သည်။",
+        plannedVisuals: [
+          "3D Pascal's Pyramid / Combinatorial Lattice Diagram",
+          "Interactive Term-by-Term Power & Coefficient Balancer",
+          "Middle Term (Odd vs Even n) Visual Split Diagram"
+        ],
+        pos: [-5.2, 1.4, -2.5]
+      },
+      {
+        id: 3,
+        title: "Elementary Functions and Transformations",
+        mmTitle: "အခြေခံဖန်ရှင်များ နှင့် ပုံစံပြောင်းလဲခြင်းများ",
+        strand: "Functions & Calculus",
+        color: "#a78bfa",
+        hex: 0xa78bfa,
+        bookPages: "43–60",
+        pdfPages: "46–63",
+        sections: [
+          "3.1 Elementary Functions (8 Parent Graphs)",
+          "3.2 Transformations (Translation, Reflection, Scaling, Even/Odd)"
+        ],
+        exercises: "Ex 3.1 (6)",
+        summary: "အခြေခံ ဂရပ် ၈ မျိုးမှတစ်ဆင့် y = a f(bx + c) + d ပုံစံသို့ ရွှေ့ခြင်း (Translation)၊ ရောင်ပြန်ဟပ်ခြင်း (Reflection) နှင့် ဆွဲဆန့်/ချုံ့ခြင်း (Scaling) အဆင့်ဆင့် ပြောင်းလဲပုံကို လေ့လာရသည်။",
+        plannedVisuals: [
+          "Interactive 3D Transformation Morphing (Parent → Translated → Scaled)",
+          "Step-by-Step Mapping Diagram: (x, y) → (1/b(x - c), ay + d)",
+          "Even vs Odd Function Symmetry Visual"
+        ],
+        pos: [-1.8, 3.6, 0.5]
+      },
+      {
+        id: 4,
+        title: "Sequences and Series",
+        mmTitle: "ကိန်းစဉ် နှင့် ကိန်းတန်းများ (A.P., G.P., Infinite)",
+        strand: "Algebra",
+        color: "#38bdf8",
+        hex: 0x38bdf8,
+        bookPages: "61–112",
+        pdfPages: "64–115",
+        sections: [
+          "4.1 Introduction to Sequences and Series",
+          "4.2 Arithmetic Progression (A.P.) & A.M.",
+          "4.3 Arithmetic Series",
+          "4.4 Geometric Progression (G.P.) & G.M.",
+          "4.5 Geometric Series",
+          "4.6 Infinite Geometric Series (Convergence)"
+        ],
+        exercises: "Ex 4.1 (7), 4.2 (12), 4.3 (22), 4.4 (19), 4.5 (10), 4.6 (11)",
+        summary: "A.P. နှင့် G.P. တို့၏ n ကြိမ်မြောက်ကိန်းလုံး၊ ပေါင်းလဒ် (Sn)၊ A.M./G.M. နှင့် |r| < 1 ဖြစ်သောအခါ အနန္တကိန်းတန်း (Infinite G.S.) စုစည်းမှု (Convergence) တို့ကို အသေးစိတ် ဖော်ပြထားသည်။",
+        plannedVisuals: [
+          "3D Spiral / Staircase Growth Comparison (Linear A.P. vs Exponential G.P.)",
+          "Infinite Series Convergence Bar/Area Zeno Diagram (S_n → a/(1-r))",
+          "A.P. & G.P. Formula Decision Flowchart"
+        ],
+        pos: [-4.5, -1.6, 2.2]
+      },
+      {
+        id: 5,
+        title: "Matrices",
+        mmTitle: "မက်ထရစ်များ နှင့် ပြောင်းပြန်မက်ထရစ်",
+        strand: "Algebra",
+        color: "#38bdf8",
+        hex: 0x38bdf8,
+        bookPages: "113–148",
+        pdfPages: "116–151",
+        sections: [
+          "5.1 Matrix Notation and Definitions",
+          "5.2 Matrix Operations (Addition, Zero, Negative)",
+          "5.3 Matrix Multiplication & Unit Matrix",
+          "5.4 The Inverse of a Square Matrix of Order 2"
+        ],
+        exercises: "Ex 5.1 (9), 5.2 (6), 5.3 (6), 5.4 (15), 5.5 (15)",
+        summary: "Matrix order၊ Transpose၊ ပေါင်းနှုတ်မြှောက်ခြင်း (Non-commutativity AB ≠ BA)၊ Determinant (ad - bc) နှင့် 2×2 Matrix ၏ Inverse (A⁻¹) ရှာ၍ ညီမျှခြင်းဖြေရှင်းနည်းများ ပါဝင်သည်။",
+        plannedVisuals: [
+          "3D Linear Transformation Grid (2×2 Matrix ကြောင့် Space ပြောင်းလဲပုံ)",
+          "Row × Column Multiplication Visual Animator",
+          "Determinant Area Scaling & Singular Matrix (det = 0) Diagram"
+        ],
+        pos: [-2.2, -3.2, -1.8]
+      },
+      {
+        id: 6,
+        title: "Statistics",
+        mmTitle: "စာရင်းအင်းပညာ (Variation, Ogive & Correlation)",
+        strand: "Statistics",
+        color: "#fb7185",
+        hex: 0xfb7185,
+        bookPages: "149–177 (+A–H)",
+        pdfPages: "152–188",
+        sections: [
+          "6.1 Measure of Variation (Variance, SD, Quartiles)",
+          "6.2 Cumulative Frequency (Ogive Curves)",
+          "6.3 Correlation (r) & Linear Regression (y = a + bx)",
+          "Insert: CASIO fx-991ES PLUS Guide (pp. A–H)"
+        ],
+        exercises: "Ex 6.1 (8), 6.2 (5), 6.3 (7)",
+        summary: "Data များ၏ ပျံ့နှံ့မှု (Variance, Standard Deviation, IQR)၊ Cumulative Frequency Curve မှ Quartiles ဖတ်နည်းနှင့် Correlation/Regression Line တွက်နည်းတို့ကို Calculator လမ်းညွှန်နှင့်တကွ ရှင်းပြထားသည်။",
+        plannedVisuals: [
+          "3D Scatter Plot & Best-Fit Regression Plane / Line Residuals (e_i)",
+          "Interactive Cumulative Frequency (Ogive) Quartile Slicer",
+          "Standard Deviation Spread & Correlation Strength (-1 to +1) Diagram"
+        ],
+        pos: [1.5, -3.5, 2.0]
+      },
+      {
+        id: 7,
+        title: "Circles",
+        mmTitle: "စက်ဝိုင်း နှင့် ဝန်းထိမျဉ်း ဂုဏ်သတ္တိများ",
+        strand: "Geometry & Vectors",
+        color: "#34d399",
+        hex: 0x34d399,
+        bookPages: "178–206",
+        pdfPages: "189–218",
+        sections: [
+          "7.1 Properties of Tangents & Common Tangents (Thm 7.1–7.8)",
+          "7.2 Concyclic Points (Thm 7.9–7.13)"
+        ],
+        exercises: "Ex 7.1 (22), Ex 7.2 (12) (PDF p. 214 ဝါးနေသည်)",
+        summary: "စက်ဝိုင်းဝန်းထိမျဉ်း (Tangent) နှင့် အချင်းဝက် ထောင့်မှန်ကျခြင်း၊ Alternate Segment Theorem၊ Tangent-Secant ဂုဏ်သတ္တိများနှင့် အမှတ် ၄ မှတ် တစ်စက်ဝိုင်းတည်းကျခြင်း (Concyclic) သီအိုရီများ ဖြစ်သည်။",
+        plannedVisuals: [
+          "3D Cone-to-Circle / Tangent Plane Geometry View",
+          "Interactive Tangent & Alternate Segment Angle Diagram",
+          "5 Cases of Common Tangents & Concyclic Proof Flowchart"
+        ],
+        pos: [3.2, -0.5, -2.5]
+      },
+      {
+        id: 8,
+        title: "Areas of Similar Triangles",
+        mmTitle: "သဏ္ဌာန်တူတြိဂံများ၏ ဧရိယာအချိုး",
+        strand: "Geometry & Vectors",
+        color: "#34d399",
+        hex: 0x34d399,
+        bookPages: "207–221",
+        pdfPages: "219–233",
+        sections: [
+          "8.1 Areas of Similar Triangles (Thm 8.1, Cor 8.2–8.3)"
+        ],
+        exercises: "Ex 8.1 (25)",
+        summary: "သဏ္ဌာန်တူတြိဂံနှစ်ခု၏ ဧရိယာအချိုးသည် လိုက်ဖက်အနား၊ အမြင့်၊ အလယ်မျဉ်းနှင့် ထောင့်ထက်ဝက်ပိုင်းမျဉ်းတို့၏ နှစ်ထပ်ကိန်းအချိုးနှင့် တူညီကြောင်း နှင့် အမြင့်/အခြေတူ တြိဂံဧရိယာအချိုးများကို ရှင်းပြထားသည်။",
+        plannedVisuals: [
+          "3D Area Scaling Pyramid (Linear Scale k vs Area Scale k²)",
+          "Interactive Similar Triangle Side/Altitude/Median Ratio Diagram",
+          "Equal-Base vs Equal-Altitude Area Ratio Comparison"
+        ],
+        pos: [5.5, -1.8, 0.8]
+      },
+      {
+        id: 9,
+        title: "Introduction to Vectors",
+        mmTitle: "ဗက်တာများ မိတ်ဆက် နှင့် 2D ဗက်တာ",
+        strand: "Geometry & Vectors",
+        color: "#34d399",
+        hex: 0x34d399,
+        bookPages: "222–252",
+        pdfPages: "234–264",
+        sections: [
+          "9.1 Geometric Vectors (Triangle, Parallelogram, Polygon Rules)",
+          "9.2 Applications to Elementary Geometry",
+          "9.3 Position Vectors (Section & Midpoint Formula)",
+          "9.4 Two-Dimensional Vectors (Column & Unit Vectors)"
+        ],
+        exercises: "Ex 9.1 (10), 9.2 (8), 9.3 (10), 9.4 (10)",
+        summary: "ဦးတည်ချက်နှင့် ပမာဏရှိသော ဗက်တာများ ပေါင်းခြင်း၊ ကိန်းသေမြှောက်ခြင်း၊ Collinear ဖြစ်မှုစစ်ဆေးခြင်း၊ Section Formula နှင့် Cartesian Coordinate စနစ်ရှိ î, ĵ ယူနစ်ဗက်တာများကို ဖော်ပြထားသည်။",
+        plannedVisuals: [
+          "3D Vector Addition & Parallelogram/Polygon Rule Explorer",
+          "Position Vector & Section Formula (m:n) Ratio Slider Diagram",
+          "Unit Vector Normalization (â = a / |a|) Visual"
+        ],
+        pos: [4.8, 1.8, 2.2]
+      },
+      {
+        id: 10,
+        title: "Trigonometry",
+        mmTitle: "ထရီဂိုနိုမေတြီ (Identities, Triangles & Bearings)",
+        strand: "Trigonometry",
+        color: "#fbbf24",
+        hex: 0xfbbf24,
+        bookPages: "253–301",
+        pdfPages: "265–313",
+        sections: [
+          "10.1–10.4 Any Angle, Negative, Basic Acute & Special Angles",
+          "10.5 Further Identities (Compound, Double, Half, Product-Sum)",
+          "10.6 The Law of Cosines and The Law of Sines",
+          "10.7 Bearings & Ambiguous Case",
+          "10.8 The Area of a Triangle & Heron's Theorem (Thm 10.1)"
+        ],
+        exercises: "Ex 10.1 (8), 10.2 (13), 10.3 (8), 10.4 (20), 10.5 (6)",
+        summary: "Unit Circle မှ ASTC လက္ခဏာများ၊ ပေါင်းထောင့်/နှစ်ဆထောင့်/တစ်ဝက်ထောင့် ပုံသေနည်းများ၊ Law of Sines/Cosines၊ Ambiguous Case နှင့် အရပ်မျက်နှာ Bearing ပုစ္ဆာများ ပါဝင်သည်။",
+        plannedVisuals: [
+          "3D Unit Circle & Sine/Cosine Wave Helix Projection",
+          "Interactive Ambiguous Case (0, 1, or 2 Triangles) Swing Diagram",
+          "Compass & 3-Figure Bearing Navigation Diagram"
+        ],
+        pos: [2.2, 3.2, -1.2]
+      },
+      {
+        id: 11,
+        title: "Methods of Differentiation",
+        mmTitle: "ဒစ်ဖရန်ရှေးရှင်း နည်းလမ်းများ (Limits & Derivatives)",
+        strand: "Functions & Calculus",
+        color: "#a78bfa",
+        hex: 0xa78bfa,
+        bookPages: "302–332",
+        pdfPages: "314–344",
+        sections: [
+          "11.1 Limit of Functions, Continuity & Limits at Infinity",
+          "11.2 Derivatives (Slope & First Principles)",
+          "11.3 Differentiation Rules, Tangents/Normals & Higher-Order",
+          "11.4 Implicit Differentiation"
+        ],
+        exercises: "Ex 11.1 (1/9), 11.2 (5), 11.3 (3), 11.4 (7), 11.5 (7)",
+        summary: "Limit ၏ အဓိပ္ပာယ်၊ Left/Right-hand limits၊ Continuity စစ်ဆေးခြင်း၊ Secant မှ Tangent ဖြစ်လာပုံ (Derivative by Definition)၊ Product/Quotient/Chain Rules နှင့် Implicit Differentiation တို့ကို သင်ကြားထားသည်။",
+        plannedVisuals: [
+          "3D Secant-to-Tangent Limit Convergence Visualizer (h → 0)",
+          "Continuity vs Jump/Hole/Infinite Discontinuity Diagram",
+          "Tangent & Normal Line Perpendicularity + Chain Rule Flow"
+        ],
+        pos: [0.2, 1.2, 3.0]
+      }
+    ];
+
+    const EDGES = [
+      [1, 2], [1, 3], [2, 4], [4, 5], [3, 11],
+      [5, 9], [7, 8], [8, 10], [9, 10], [6, 11], [10, 11]
+    ];
+
+    let studiedSet = new Set();
+    try {
+      const saved = localStorage.getItem("g11_math_studied");
+      if (saved) studiedSet = new Set(JSON.parse(saved));
+    } catch (e) {}
+
+    let activeStrand = "all";
+    let searchQuery = "";
+
+    const gridEl = document.getElementById("chapters-grid");
+    const searchInput = document.getElementById("search-input");
+    const modalEl = document.getElementById("chapter-modal");
+    const modalContentEl = document.getElementById("modal-content");
+    const studiedCountEl = document.getElementById("studied-count");
+    const toastEl = document.getElementById("toast");
+
+    function saveStudied() {
+      try {
+        localStorage.setItem("g11_math_studied", JSON.stringify([...studiedSet]));
+      } catch (e) {}
+      studiedCountEl.textContent = studiedSet.size;
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove("opacity-0", "translate-y-4");
+      toastEl.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toastEl.classList.add("opacity-0", "translate-y-4");
+        toastEl.classList.remove("opacity-100", "translate-y-0");
+      }, 2400);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast("Prompt ကို Copy ကူးပြီးပါပြီ — Chat တွင် Paste ချ၍ တောင်းဆိုနိုင်ပါသည်။");
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Prompt ကို Copy ကူးပြီးပါပြီ — Chat တွင် Paste ချ၍ တောင်းဆိုနိုင်ပါသည်။");
+      } catch (e) {
+        showToast("Copy မရပါ — ကိုယ်တိုင် ရွေးချယ်ကူးယူပါ။");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function renderGrid() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = CHAPTERS.filter(ch => {
+        const matchStrand = activeStrand === "all" || ch.strand === activeStrand;
+        if (!matchStrand) return false;
+        if (!q) return true;
+        return (
+          ch.title.toLowerCase().includes(q) ||
+          ch.mmTitle.toLowerCase().includes(q) ||
+          ch.summary.toLowerCase().includes(q) ||
+          ch.sections.some(s => s.toLowerCase().includes(q)) ||
+          (`chapter ${ch.id}`).includes(q)
+        );
+      });
+
+      if (filtered.length === 0) {
+        gridEl.innerHTML = `
+          <div class="col-span-full glass-card rounded-2xl p-8 text-center">
+            <p class="text-sm text-slate-400">ရှာဖွေမှုနှင့် ကိုက်ညီသော အခန်း မတွေ့ပါ။</p>
+          </div>`;
+        return;
+      }
+
+      gridEl.innerHTML = filtered.map(ch => {
+        const isStudied = studiedSet.has(ch.id);
+        return `
+          <article data-ch-id="${ch.id}" class="chapter-card glass-card flex cursor-pointer flex-col justify-between rounded-2xl p-5">
+            <div>
+              <div class="mb-3 flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-bold" style="background:${ch.color}20; color:${ch.color}; border:1px solid ${ch.color}40;">
+                  Chapter ${ch.id}
+                </span>
+                <div class="flex items-center gap-2">
+                  <span class="text-[11px] font-medium text-slate-400">${ch.strand}</span>
+                  ${isStudied ? '<span class="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-semibold text-emerald-300 border border-emerald-500/30">ပြီးပြီ</span>' : ''}
+                </div>
+              </div>
+
+              <h3 class="text-base font-bold text-white leading-snug">${ch.title}</h3>
+              <p class="mt-1 text-xs font-medium text-sky-300/90">${ch.mmTitle}</p>
+              <p class="mt-2.5 text-xs leading-relaxed text-slate-300 line-clamp-3">${ch.summary}</p>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
+              <span>Book p. ${ch.bookPages} • PDF p. ${ch.pdfPages}</span>
+              <span class="font-semibold text-sky-400">ကြည့်ရှုရန် →</span>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      gridEl.querySelectorAll("article[data-ch-id]").forEach(card => {
+        card.addEventListener("click", () => {
+          const id = Number(card.getAttribute("data-ch-id"));
+          openModal(id);
+        });
+      });
+    }
+
+    function openModal(id) {
+      const ch = CHAPTERS.find(c => c.id === id);
+      if (!ch) return;
+      const isStudied = studiedSet.has(ch.id);
+      const promptText = `Chapter ${ch.id} (${ch.title}) အတွက် conceptual note article ကို 3D နှင့် diagram များပါဝင်အောင် ဖိုင်ထုတ်ပေးပါ။`;
+
+      modalContentEl.innerHTML = `
+        <div class="pr-8">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="rounded-lg px-2.5 py-1 text-xs font-bold" style="background:${ch.color}25; color:${ch.color}; border:1px solid ${ch.color}45;">
+              Chapter ${ch.id} • ${ch.strand}
+            </span>
+            <span class="text-xs text-slate-400">Book pp. ${ch.bookPages} (PDF pp. ${ch.pdfPages})</span>
+          </div>
+          <h2 class="text-xl font-extrabold text-white">${ch.title}</h2>
+          <p class="mt-1 text-sm font-medium text-sky-300">${ch.mmTitle}</p>
+        </div>
+
+        <p class="mt-4 text-sm leading-relaxed text-slate-300">${ch.summary}</p>
+
+        <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+            <h4 class="mb-2 text-xs font-bold uppercase tracking-wider text-slate-400">ပါဝင်သော အခန်းခွဲများ</h4>
+            <ul class="space-y-1.5 text-xs text-slate-200">
+              ${ch.sections.map(s => `<li class="flex items-start gap-2"><span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400"></span><span>${s}</span></li>`).join("")}
+            </ul>
+            <p class="mt-3 pt-2 border-t border-slate-800 text-[11px] text-slate-400">
+              <strong class="text-slate-300">Exercises:</strong> ${ch.exercises}
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+            <h4 class="mb-2 text-xs font-bold uppercase tracking-wider text-indigo-300">ပါဝင်မည့် 3D &amp; Diagram များ</h4>
+            <ul class="space-y-2 text-xs text-slate-200">
+              ${ch.plannedVisuals.map(v => `<li class="flex items-start gap-2"><span class="text-indigo-400">◆</span><span>${v}</span></li>`).join("")}
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-5 rounded-xl border border-sky-500/30 bg-sky-500/10 p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold text-sky-300">ဤအခန်းအတွက် Conceptual Article ဖိုင်ထုတ်ရန်</span>
+            <button id="modal-copy-btn" type="button" class="rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sky-400 transition">
+              Prompt Copy ကူးရန်
+            </button>
+          </div>
+          <p class="rounded-lg bg-slate-950/70 p-2.5 text-xs text-slate-200 font-mono select-all">${promptText}</p>
+        </div>
+
+        <div class="mt-5 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-800">
+          <button id="modal-toggle-studied" type="button" class="inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-xs font-semibold transition ${isStudied ? 'border-emerald-500/40 bg-emerald-500/20 text-emerald-300' : 'border-slate-700 bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+            <span>${isStudied ? '✓ လေ့လာပြီးအဖြစ် မှတ်သားထားသည်' : '○ လေ့လာပြီးအဖြစ် မှတ်သားရန်'}</span>
+          </button>
+          <button id="modal-done-btn" type="button" class="rounded-xl bg-slate-800 px-4 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-700 transition">
+            ပိတ်ရန်
+          </button>
+        </div>
+      `;
+
+      document.getElementById("modal-copy-btn").addEventListener("click", () => copyText(promptText));
+      document.getElementById("modal-done-btn").addEventListener("click", closeModal);
+      document.getElementById("modal-toggle-studied").addEventListener("click", () => {
+        if (studiedSet.has(ch.id)) studiedSet.delete(ch.id);
+        else studiedSet.add(ch.id);
+        saveStudied();
+        renderGrid();
+        openModal(ch.id);
+      });
+
+      modalEl.classList.remove("hidden");
+      modalEl.classList.add("flex");
+    }
+
+    function closeModal() {
+      modalEl.classList.add("hidden");
+      modalEl.classList.remove("flex");
+    }
+
+    modalEl.addEventListener("click", (e) => {
+      if (e.target === modalEl) closeModal();
+    });
+    document.getElementById("close-modal-btn").addEventListener("click", closeModal);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderGrid();
+    });
+
+    document.querySelectorAll(".strand-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeStrand = btn.getAttribute("data-strand");
+        document.querySelectorAll(".strand-btn").forEach(b => {
+          b.classList.remove("bg-sky-500", "text-white");
+          b.classList.add("bg-slate-800/90", "text-slate-300");
+        });
+        btn.classList.add("bg-sky-500", "text-white");
+        btn.classList.remove("bg-slate-800/90", "text-slate-300");
+        renderGrid();
+      });
+    });
+
+    const toggle3dBtn = document.getElementById("toggle-3d-btn");
+    const toggle3dLabel = document.getElementById("toggle-3d-label");
+    const constellationSection = document.getElementById("constellation-section");
+    let show3D = true;
+    toggle3dBtn.addEventListener("click", () => {
+      show3D = !show3D;
+      constellationSection.classList.toggle("hidden", !show3D);
+      toggle3dLabel.textContent = show3D ? "3D မြေပုံ ဝှက်ရန်" : "3D မြေပုံ ပြရန်";
+    });
+
+    // Three.js 3D Curriculum Constellation
+    function init3DConstellation() {
+      const canvas = document.getElementById("constellation-canvas");
+      const container = canvas.parentElement;
+      const tooltip = document.getElementById("hover-tooltip");
+
+      if (typeof THREE === "undefined") {
+        tooltip.textContent = "3D WebGL library မဖွင့်နိုင်ပါ။";
+        tooltip.classList.remove("hidden");
+        return;
+      }
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(48, container.clientWidth / container.clientHeight, 0.1, 100);
+      camera.position.set(0, 1.5, 14.5);
+
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      } catch (e) {
+        return;
+      }
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(container.clientWidth, container.clientHeight);
+
+      const group = new THREE.Group();
+      scene.add(group);
+
+      const ambient = new THREE.AmbientLight(0xffffff, 0.75);
+      scene.add(ambient);
+      const dirLight = new THREE.DirectionalLight(0xffffff, 0.8);
+      dirLight.position.set(6, 10, 8);
+      scene.add(dirLight);
+
+      const nodeMeshes = [];
+      const sphereGeo = new THREE.SphereGeometry(0.42, 24, 24);
+      const ringGeo = new THREE.RingGeometry(0.55, 0.62, 32);
+
+      CHAPTERS.forEach(ch => {
+        const mat = new THREE.MeshStandardMaterial({
+          color: ch.hex,
+          emissive: ch.hex,
+          emissiveIntensity: 0.35,
+          roughness: 0.3,
+          metalness: 0.2
+        });
+        const mesh = new THREE.Mesh(sphereGeo, mat);
+        mesh.position.set(ch.pos[0], ch.pos[1], ch.pos[2]);
+        mesh.userData = { chapter: ch };
+        group.add(mesh);
+        nodeMeshes.push(mesh);
+
+        const ringMat = new THREE.MeshBasicMaterial({
+          color: ch.hex,
+          side: THREE.DoubleSide,
+          transparent: true,
+          opacity: 0.35
+        });
+        const ring = new THREE.Mesh(ringGeo, ringMat);
+        ring.position.copy(mesh.position);
+        ring.lookAt(camera.position);
+        mesh.userData.ring = ring;
+        group.add(ring);
+      });
+
+      const lineMat = new THREE.LineBasicMaterial({
+        color: 0x475569,
+        transparent: true,
+        opacity: 0.55
+      });
+      EDGES.forEach(([aId, bId]) => {
+        const a = CHAPTERS.find(c => c.id === aId);
+        const b = CHAPTERS.find(c => c.id === bId);
+        if (!a || !b) return;
+        const pts = [
+          new THREE.Vector3(...a.pos),
+          new THREE.Vector3(...b.pos)
+        ];
+        const geo = new THREE.BufferGeometry().setFromPoints(pts);
+        const line = new THREE.Line(geo, lineMat);
+        group.add(line);
+      });
+
+      let isDragging = false;
+      let prevX = 0, prevY = 0;
+      let rotY = 0.15, rotX = 0.08;
+      let movedDist = 0;
+
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2();
+      let hoveredMesh = null;
+
+      function updatePointer(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+      }
+
+      canvas.addEventListener("pointerdown", (e) => {
+        isDragging = true;
+        movedDist = 0;
+        prevX = e.clientX;
+        prevY = e.clientY;
+      });
+
+      window.addEventListener("pointerup", () => {
+        isDragging = false;
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        const local = updatePointer(e);
+        if (isDragging) {
+          const dx = e.clientX - prevX;
+          const dy = e.clientY - prevY;
+          movedDist += Math.abs(dx) + Math.abs(dy);
+          rotY += dx * 0.008;
+          rotX = Math.max(-1.0, Math.min(1.0, rotX + dy * 0.008));
+          prevX = e.clientX;
+          prevY = e.clientY;
+        }
+
+        raycaster.setFromCamera(pointer, camera);
+        const hits = raycaster.intersectObjects(nodeMeshes);
+        if (hits.length > 0) {
+          const hit = hits[0].object;
+          if (hoveredMesh !== hit) {
+            if (hoveredMesh) hoveredMesh.scale.set(1, 1, 1);
+            hoveredMesh = hit;
+            hoveredMesh.scale.set(1.28, 1.28, 1.28);
+          }
+          const ch = hit.userData.chapter;
+          tooltip.innerHTML = `<strong style="color:${ch.color}">Ch ${ch.id}:</strong> ${ch.title}`;
+          tooltip.style.left = Math.min(local.x + 12, container.clientWidth - 220) + "px";
+          tooltip.style.top = Math.max(local.y - 34, 8) + "px";
+          tooltip.classList.remove("hidden");
+          canvas.style.cursor = "pointer";
+        } else {
+          if (hoveredMesh) hoveredMesh.scale.set(1, 1, 1);
+          hoveredMesh = null;
+          tooltip.classList.add("hidden");
+          canvas.style.cursor = isDragging ? "grabbing" : "grab";
+        }
+      });
+
+      canvas.addEventListener("click", (e) => {
+        if (movedDist > 6) return;
+        updatePointer(e);
+        raycaster.setFromCamera(pointer, camera);
+        const hits = raycaster.intersectObjects(nodeMeshes);
+        if (hits.length > 0) {
+          openModal(hits[0].object.userData.chapter.id);
+        }
+      });
+
+      document.getElementById("reset-camera-btn").addEventListener("click", () => {
+        rotY = 0.15;
+        rotX = 0.08;
+      });
+
+      window.addEventListener("resize", () => {
+        if (!container.clientWidth || !container.clientHeight) return;
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      });
+
+      function animate() {
+        requestAnimationFrame(animate);
+        if (!isDragging) rotY += 0.0018;
+        group.rotation.y = rotY;
+        group.rotation.x = rotX;
+        nodeMeshes.forEach(m => {
+          if (m.userData.ring) m.userData.ring.lookAt(camera.position);
+        });
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    studiedCountEl.textContent = studiedSet.size;
+    renderGrid();
+    window.addEventListener("load", init3DConstellation);
+  </script>
+</body>
+</html>
