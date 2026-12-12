@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 2: The Binomial Theorem — Grade 11 Maths</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans Myanmar', system-ui, -apple-system, sans-serif;
+      background-color: #0b1120;
+      color: #e2e8f0;
+    }
+    .font-mono-math {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .formula-card {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.65));
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .formula-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.5);
+      box-shadow: 0 10px 24px -8px rgba(14, 165, 233, 0.2);
+    }
+    #pascal-3d-canvas {
+      cursor: grab;
+      touch-action: none;
+    }
+    #pascal-3d-canvas:active {
+      cursor: grabbing;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-sky-500/30 selection:text-sky-200">
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 text-sm font-extrabold text-white shadow-lg shadow-sky-500/20">
+          Ch 2
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="rounded-md border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 text-[11px] font-semibold text-sky-300">Algebra • Book pp. 26–42</span>
+            <span class="text-[11px] text-slate-400">PDF pp. 29–45</span>
+          </div>
+          <h1 class="mt-0.5 text-sm font-bold tracking-tight text-white sm:text-base">
+            The Binomial Theorem
+          </h1>
+        </div>
+      </div>
+
+      <nav class="flex flex-wrap items-center gap-1.5 text-xs">
+        <a href="#concepts-sec" class="rounded-lg bg-slate-800/90 px-2.5 py-1.5 font-medium text-slate-200 hover:bg-sky-500/20 hover:text-sky-300 transition">၁။ Concepts</a>
+        <a href="#visual-3d-sec" class="rounded-lg bg-slate-800/90 px-2.5 py-1.5 font-medium text-slate-200 hover:bg-sky-500/20 hover:text-sky-300 transition">၂။ 3D Explorer</a>
+        <a href="#expansion-sec" class="rounded-lg bg-slate-800/90 px-2.5 py-1.5 font-medium text-slate-200 hover:bg-sky-500/20 hover:text-sky-300 transition">၃။ Expansion Lab</a>
+        <a href="#formulas-sec" class="rounded-lg bg-sky-500/20 border border-sky-500/40 px-2.5 py-1.5 font-semibold text-sky-300 hover:bg-sky-500/30 transition">၄။ Formulas</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl space-y-8 px-4 py-6 sm:px-6">
+    <!-- Hero Overview Banner -->
+    <section class="glass-card relative overflow-hidden rounded-2xl p-5 sm:p-7">
+      <div class="grid gap-6 lg:grid-cols-3 lg:items-center">
+        <div class="lg:col-span-2 space-y-3">
+          <p class="text-xs font-semibold uppercase tracking-wider text-sky-400">Grade 11 Mathematics — Conceptual Article</p>
+          <h2 class="text-xl font-extrabold text-white sm:text-2xl">
+            ဒွိပဒသီအိုရမ် (The Binomial Theorem &amp; Pascal's Triangle)
+          </h2>
+          <p class="text-sm leading-relaxed text-slate-300">
+            (<em>x</em> + <em>y</em>)<sup><em>n</em></sup> ကဲ့သို့ နှစ်လုံးပေါင်း ပါဝါမြင့်များကို အကြိမ်ကြိမ်မြှောက်နေစရာမလိုဘဲ စနစ်တကျ အကျယ်ဖွင့်နိုင်ရန် <strong class="text-white">Pascal's Triangle</strong> နှင့် <strong class="text-sky-300">Combinatorial Coefficients (<sup>n</sup>C<sub>r</sub>)</strong> တို့ကို အသုံးပြုသည်။ ထို့အပြင် <em>T</em><sub><em>r</em>+1</sub> ဟူသော <strong class="text-indigo-300">General Term</strong> မှတစ်ဆင့် <em>x</em> မပါသောကိန်းလုံး (Constant Term) နှင့် <strong class="text-emerald-300">အလယ်ကိန်းလုံး (Middle Term)</strong> များကို တိုက်ရိုက်ရှာဖွေနည်းကို ဤအခန်းတွင် လေ့လာရမည်။
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1 text-xs">
+            <span class="rounded-full border border-slate-700 bg-slate-900/90 px-3 py-1 text-slate-300">2.1 Pascal's Triangle</span>
+            <span class="rounded-full border border-slate-700 bg-slate-900/90 px-3 py-1 text-slate-300">2.2 Binomial Theorem (Thm 2.1)</span>
+            <span class="rounded-full border border-slate-700 bg-slate-900/90 px-3 py-1 text-slate-300">Corollary 2.2: (1 + x)ⁿ</span>
+            <span class="rounded-full border border-slate-700 bg-slate-900/90 px-3 py-1 text-slate-300">Middle &amp; Constant Terms</span>
+          </div>
+        </div>
+
+        <!-- SVG Concept Flow Diagram -->
+        <div class="rounded-xl border border-slate-800 bg-slate-950/90 p-4">
+          <p class="mb-2 text-center text-[11px] font-semibold uppercase tracking-wider text-slate-400">Core Concept Flow Diagram</p>
+          <svg viewBox="0 0 300 220" class="w-full h-auto" aria-label="Chapter 2 Concept Flow Diagram">
+            <defs>
+              <marker id="arrow-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+              </marker>
+              <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
+              </marker>
+            </defs>
+            <!-- Box 1 -->
+            <rect x="30" y="10" width="240" height="36" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
+            <text x="150" y="32" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="600">(x + y)ⁿ  →  Total (n + 1) Terms</text>
+
+            <line x1="150" y1="46" x2="150" y2="68" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arrow-sky)" />
+
+            <!-- Box 2 -->
+            <rect x="20" y="70" width="260" height="38" rx="8" fill="#0f172a" stroke="#818cf8" stroke-width="1.5" />
+            <text x="150" y="93" text-anchor="middle" fill="#c7d2fe" font-size="11.5" font-weight="600">General Term: T(r+1) = ⁿCᵣ · xⁿ⁻ʳ · yʳ</text>
+
+            <!-- Split Arrows -->
+            <line x1="95" y1="108" x2="75" y2="140" stroke="#fbbf24" stroke-width="1.5" />
+            <line x1="205" y1="108" x2="225" y2="140" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrow-emerald)" />
+
+            <!-- Box 3 Left -->
+            <rect x="10" y="142" width="132" height="64" rx="8" fill="#1e1b18" stroke="#f59e0b" stroke-width="1.5" />
+            <text x="76" y="162" text-anchor="middle" fill="#fcd34d" font-size="11" font-weight="700">Constant Term</text>
+            <text x="76" y="180" text-anchor="middle" fill="#e2e8f0" font-size="10.5">x ၏ ပါဝါစုစုပေါင်း = 0</text>
+            <text x="76" y="196" text-anchor="middle" fill="#94a3b8" font-size="10">ထား၍ r ကိုရှာပါ</text>
+
+            <!-- Box 3 Right -->
+            <rect x="158" y="142" width="132" height="64" rx="8" fill="#06281e" stroke="#34d399" stroke-width="1.5" />
+            <text x="224" y="162" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="700">Middle Term(s)</text>
+            <text x="224" y="180" text-anchor="middle" fill="#e2e8f0" font-size="10.5">Even n → 1 လုံး (r = n/2)</text>
+            <text x="224" y="196" text-anchor="middle" fill="#34d399" font-size="10">Odd n → 2 လုံး</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Conceptual Notes -->
+    <section id="concepts-sec" class="space-y-4">
+      <h2 class="text-lg font-bold text-white sm:text-xl flex items-center gap-2">
+        <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-sky-500/20 text-xs font-bold text-sky-300">၁</span>
+        အဓိကသဘောတရား ရှင်းလင်းချက်များ (Conceptual Notes)
+      </h2>
+
+      <div class="grid gap-4 md:grid-cols-2">
+        <!-- Concept 2.1 -->
+        <article class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md bg-sky-500/15 px-2.5 py-1 text-xs font-semibold text-sky-300">2.1 Pascal's Triangle</span>
+            <span class="text-xs text-slate-400">Book pp. 26–29</span>
+          </div>
+          <h3 class="text-base font-bold text-white">ပါဝါချိန်ညှိမှု နှင့် Pascal's Triangle</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            (<em>x</em> + <em>y</em>)<sup><em>n</em></sup> ကို အကျယ်ဖွင့်သောအခါ ကိန်းလုံးပေါင်း <strong>(<em>n</em> + 1) လုံး</strong> ရရှိပြီး ကိန်းလုံးတိုင်းတွင် <em>x</em> နှင့် <em>y</em> တို့၏ ပါဝါပေါင်းလဒ်သည် အမြဲတမ်း <em>n</em> နှင့် ညီသည်။
+          </p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs text-slate-300 space-y-1.5">
+            <p>• <em>x</em> ၏ ပါဝါသည် <em>n</em> မှ 0 သို့ လျော့ကျသွားပြီး <em>y</em> ၏ ပါဝါသည် 0 မှ <em>n</em> သို့ တိုးတက်သွားသည်။</p>
+            <p>• <strong>Pascal's Triangle:</strong> အတန်းတစ်ခုရှိ ကိန်းဂဏန်းတိုင်းသည် ၎င်း၏အပေါ်တန်းမှ ကပ်လျက်ကိန်း ၂ ခု၏ ပေါင်းလဒ်ဖြစ်ပြီး ဘယ်/ညာ အမြဲ <strong>Symmetry (တူညီမှု)</strong> ရှိသည်။</p>
+          </div>
+        </article>
+
+        <!-- Concept 2.2 -->
+        <article class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md bg-indigo-500/15 px-2.5 py-1 text-xs font-semibold text-indigo-300">2.2 Binomial Theorem</span>
+            <span class="text-xs text-slate-400">Book pp. 30–34</span>
+          </div>
+          <h3 class="text-base font-bold text-white">Combinatorial Coefficients (<sup>n</sup>C<sub>r</sub>)</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            <em>n</em> = 10 သို့မဟုတ် <em>n</em> = 15 ကဲ့သို့ ပါဝါကြီးမားလာပါက Pascal's Triangle ဆွဲရန် ခက်ခဲလာသည်။ ထို့ကြောင့် မြှောက်ဖော်ကိန်းများကို <strong><sup>n</sup>C<sub>r</sub></strong> ဖြင့် တိုက်ရိုက်တွက်ချက်နိုင်သည်။
+          </p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs text-slate-300 space-y-1.5">
+            <p class="font-mono-math text-indigo-300 font-semibold">ⁿCᵣ = n! / [ r! (n - r)! ]</p>
+            <p>• <strong>အဓိပ္ပာယ်:</strong> (<em>x</em> + <em>y</em>)<sup><em>n</em></sup> မြှောက်လဒ်ထဲတွင် <em>y</em> ကို <em>r</em> ကြိမ်နှင့် <em>x</em> ကို (<em>n</em> - <em>r</em>) ကြိမ် ရွေးချယ်မြှောက်နိုင်သည့် နည်းလမ်းအရေအတွက်မှာ <sup>n</sup>C<sub>r</sub> ဖြစ်သည်။</p>
+          </div>
+        </article>
+
+        <!-- Concept 2.3 -->
+        <article class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md bg-amber-500/15 px-2.5 py-1 text-xs font-semibold text-amber-300">General &amp; Constant Term</span>
+            <span class="text-xs text-slate-400">Book pp. 34–38</span>
+          </div>
+          <h3 class="text-base font-bold text-white">T<sub>r+1</sub> နှင့် <em>x</em> မပါသောကိန်းလုံး (Constant Term)</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            ကိန်းလုံးအမှတ်စဉ် ရေတွက်ရာတွင် ပထမဆုံးကိန်းလုံး (<em>T</em><sub>1</sub>) ၌ <em>r</em> = 0 ဖြစ်သောကြောင့် <strong>(<em>r</em> + 1) ကြိမ်မြောက်ကိန်းလုံး</strong> ကို <em>T</em><sub><em>r</em>+1</sub> ဖြင့် ကိုယ်စားပြုသည်။
+          </p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs text-slate-300 space-y-1.5">
+            <p>• <strong>သတိပြုရန်:</strong> 5 ကြိမ်မြောက်ကိန်းလုံး (<em>T</em><sub>5</sub>) ကို ရှာလိုလျှင် <em>r</em> + 1 = 5 ⇒ <strong><em>r</em> = 4</strong> ကို ထည့်တွက်ရမည်။</p>
+            <p>• <strong>Term independent of <em>x</em>:</strong> <em>T</em><sub><em>r</em>+1</sub> ကို ရှင်းလင်းပြီးနောက် <em>x</em> ၏ စုစုပေါင်းပါဝါကို 0 နှင့် ညီပေးခြင်းဖြင့် <em>r</em> တန်ဖိုးကို ရှာနိုင်သည်။</p>
+          </div>
+        </article>
+
+        <!-- Concept 2.4 -->
+        <article class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md bg-emerald-500/15 px-2.5 py-1 text-xs font-semibold text-emerald-300">Middle Term(s)</span>
+            <span class="text-xs text-slate-400">Book pp. 38–42</span>
+          </div>
+          <h3 class="text-base font-bold text-white">အလယ်ကိန်းလုံး (Even <em>n</em> vs. Odd <em>n</em>)</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            စုစုပေါင်း ကိန်းလုံးအရေအတွက်မှာ <strong>(<em>n</em> + 1)</strong> ဖြစ်သောကြောင့် <em>n</em> သည် စုံကိန်း (Even) လား၊ မကိန်း (Odd) လားအပေါ်မူတည်၍ အလယ်ကိန်းလုံး အရေအတွက် ပြောင်းလဲသည်။
+          </p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs text-slate-300 space-y-1.5">
+            <p>• <strong><em>n</em> သည် Even ဖြစ်လျှင်:</strong> <em>n</em> + 1 သည် Odd ဖြစ်၍ အလယ်ကိန်းလုံး <strong>၁ လုံးတည်း</strong> ရှိမည် (<em>r</em> = <em>n</em>/2 ⇒ <em>T</em><sub>(<em>n</em>/2)+1</sub>)။</p>
+            <p>• <strong><em>n</em> သည် Odd ဖြစ်လျှင်:</strong> <em>n</em> + 1 သည် Even ဖြစ်၍ အလယ်ကိန်းလုံး <strong>၂ လုံး</strong> ရှိမည် (<em>r</em> = (<em>n</em> - 1)/2 နှင့် <em>r</em> = (<em>n</em> + 1)/2)။</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 2: Focused 3D Visual Explorer -->
+    <section id="visual-3d-sec" class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-white sm:text-xl flex items-center gap-2">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-sky-500/20 text-xs font-bold text-sky-300">၂</span>
+            3D Pascal's Pyramid &amp; Middle-Term Peak Visualizer
+          </h2>
+          <p class="mt-1 text-xs sm:text-sm text-slate-400">
+            အတန်း <em>n</em> မှ 0–7 အထိ <sup>n</sup>C<sub>r</sub> မြှောက်ဖော်ကိန်းတန်ဖိုးများ၏ အမြင့်နှင့် Symmetry ကို 3D တိုင်များဖြင့် ကြည့်ရှုပါ။ <strong class="text-emerald-300">အစိမ်းရောင်တိုင်</strong> များသည် အလယ်ကိန်းလုံး (Middle Term) များဖြစ်ပြီး <strong class="text-amber-300">ရွှေရောင်တိုင်</strong> သည် လက်ရှိရွေးချယ်ထားသော <em>T</em><sub><em>r</em>+1</sub> ဖြစ်သည်။
+          </p>
+        </div>
+      </div>
+
+      <div class="grid gap-4 lg:grid-cols-4">
+        <div class="relative lg:col-span-3 h-72 sm:h-80 overflow-hidden rounded-xl border border-slate-800 bg-slate-950">
+          <canvas id="pascal-3d-canvas" class="h-full w-full block"></canvas>
+          <div class="pointer-events-none absolute left-3 top-3 rounded-lg border border-slate-800 bg-slate-900/90 px-3 py-1.5 text-xs text-slate-300">
+            Mouse ဖြင့် လှည့်ကြည့်နိုင်သည်
+          </div>
+          <button id="reset-3d-view" type="button" class="absolute bottom-3 right-3 rounded-lg border border-slate-700 bg-slate-900/90 px-2.5 py-1 text-[11px] font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">
+            View ပြန်ချိန်ရန်
+          </button>
+        </div>
+
+        <!-- Controls & Live Readout -->
+        <div class="flex flex-col justify-between rounded-xl border border-slate-800 bg-slate-950/90 p-4 space-y-4">
+          <div class="space-y-3">
+            <div>
+              <div class="flex items-center justify-between text-xs">
+                <label for="n-slider" class="font-semibold text-slate-300">ပါဝါအတန်း (Row n)</label>
+                <span id="n-val-badge" class="font-mono-math rounded bg-sky-500/20 px-2 py-0.5 font-bold text-sky-300">n = 5</span>
+              </div>
+              <input id="n-slider" type="range" min="1" max="7" step="1" value="5" class="mt-2 w-full accent-sky-400 cursor-pointer" />
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between text-xs">
+                <label for="r-slider" class="font-semibold text-slate-300">ကိန်းလုံးအညွှန်း (r)</label>
+                <span id="r-val-badge" class="font-mono-math rounded bg-amber-500/20 px-2 py-0.5 font-bold text-amber-300">r = 2 (T₃)</span>
+              </div>
+              <input id="r-slider" type="range" min="0" max="5" step="1" value="2" class="mt-2 w-full accent-amber-400 cursor-pointer" />
+            </div>
+
+            <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-3 space-y-2">
+              <div class="text-[11px] text-slate-400">ရွေးချယ်ထားသော ကိန်းလုံး (T<sub>r+1</sub>)</div>
+              <div id="term-3d-formula" class="font-mono-math text-sm font-bold text-white">⁵C₂ · x³ · y² = 10 x³y²</div>
+              <div id="term-3d-status" class="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1.5 text-xs font-semibold text-emerald-300">
+                ★ ဤကိန်းလုံးသည် Middle Term ဖြစ်သည်!
+              </div>
+            </div>
+          </div>
+
+          <div class="text-[11px] text-slate-400 leading-relaxed">
+            Row <span id="row-sum-n" class="font-mono-math text-white">5</span> ရှိ မြှောက်ဖော်ကိန်းအားလုံး၏ ပေါင်းလဒ် = <strong id="row-sum-val" class="font-mono-math text-sky-300">2⁵ = 32</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Binomial Expansion & Term Lab -->
+    <section id="expansion-sec" class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+      <div>
+        <h2 class="text-lg font-bold text-white sm:text-xl flex items-center gap-2">
+          <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-500/20 text-xs font-bold text-indigo-300">၃</span>
+          Interactive Binomial Expansion &amp; Term Inspector
+        </h2>
+        <p class="mt-1 text-xs sm:text-sm text-slate-400">
+          (<em>ax</em> ± <em>by</em>)<sup><em>n</em></sup> ကို ကိုယ်တိုင်ပြောင်းလဲပြီး အကျယ်ဖွင့်ရလဒ်နှင့် ကိန်းလုံးတစ်ခုချင်းစီ (<em>T</em><sub>1</sub>, <em>T</em><sub>2</sub>, ...) ကို စစ်ဆေးပါ။
+        </p>
+      </div>
+
+      <!-- Controls -->
+      <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <label class="rounded-xl border border-slate-800 bg-slate-950/80 p-2.5 text-xs">
+          <span class="block text-slate-400 mb-1">First Coeff (a in ax)</span>
+          <input id="exp-a" type="number" value="1" min="-9" max="9" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 font-mono-math text-sm text-white focus:border-sky-500 focus:outline-none" />
+        </label>
+        <label class="rounded-xl border border-slate-800 bg-slate-950/80 p-2.5 text-xs">
+          <span class="block text-slate-400 mb-1">Sign (±)</span>
+          <select id="exp-sign" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 font-mono-math text-sm text-white focus:border-sky-500 focus:outline-none">
+            <option value="1">+ (Plus)</option>
+            <option value="-1">- (Minus)</option>
+          </select>
+        </label>
+        <label class="rounded-xl border border-slate-800 bg-slate-950/80 p-2.5 text-xs">
+          <span class="block text-slate-400 mb-1">Second Coeff (b in by)</span>
+          <input id="exp-b" type="number" value="2" min="0" max="9" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 font-mono-math text-sm text-white focus:border-sky-500 focus:outline-none" />
+        </label>
+        <label class="rounded-xl border border-sky-500/40 bg-sky-500/10 p-2.5 text-xs">
+          <span class="block font-semibold text-sky-300 mb-1">Power n (0 to 7)</span>
+          <input id="exp-n" type="number" value="4" min="0" max="7" class="w-full rounded-lg border border-sky-500/40 bg-slate-900 px-2.5 py-1.5 font-mono-math text-sm font-bold text-sky-300 focus:border-sky-400 focus:outline-none" />
+        </label>
+      </div>
+
+      <!-- Full Expansion Output -->
+      <div class="rounded-xl border border-slate-800 bg-slate-950/90 p-4 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-semibold text-slate-400">အကျယ်ဖွင့်ရလဒ် (Full Expansion):</span>
+          <span id="exp-middle-badge" class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300"></span>
+        </div>
+        <div id="exp-output" class="font-mono-math text-sm sm:text-base font-semibold text-sky-300 break-words leading-relaxed"></div>
+      </div>
+
+      <!-- Term-by-Term Table -->
+      <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/80">
+        <table class="w-full text-left text-xs">
+          <thead class="border-b border-slate-800 bg-slate-900/90 text-slate-400">
+            <tr>
+              <th class="px-3 py-2.5">Term</th>
+              <th class="px-3 py-2.5">r</th>
+              <th class="px-3 py-2.5">ⁿCᵣ</th>
+              <th class="px-3 py-2.5">Powers (ax)ⁿ⁻ʳ (±by)ʳ</th>
+              <th class="px-3 py-2.5">Simplified Term</th>
+            </tr>
+          </thead>
+          <tbody id="exp-table-body" class="divide-y divide-slate-800/70 font-mono-math"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 4: Complete Formula Collection -->
+    <section id="formulas-sec" class="space-y-4">
+      <div>
+        <h2 class="text-lg font-bold text-white sm:text-xl flex items-center gap-2">
+          <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500/20 text-xs font-bold text-emerald-300">၄</span>
+          အခန်း (၂) Formula အစုအဝေး (Formula Collection)
+        </h2>
+        <p class="mt-1 text-xs sm:text-sm text-slate-400">
+          Ex 2.1 နှင့် Ex 2.2 ပုစ္ဆာများ တွက်ချက်ရာတွင် အသုံးပြုရမည့် Binomial Theorem ပုံသေနည်းအားလုံးကို စုစည်းပေးထားပါသည်။
+        </p>
+      </div>
+
+      <div id="formula-grid" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-xl border border-emerald-500/40 bg-slate-900/95 px-4 py-2 text-xs font-medium text-emerald-300 opacity-0 shadow-xl transition-all duration-300"></div>
+
+  <script>
+    // ==========================================
+    // MATH HELPERS
+    // ==========================================
+    function nCr(n, r) {
+      if (r < 0 || r > n) return 0;
+      if (r === 0 || r === n) return 1;
+      let k = Math.min(r, n - r);
+      let res = 1;
+      for (let i = 1; i <= k; i++) {
+        res = (res * (n - k + i)) / i;
+      }
+      return Math.round(res);
+    }
+
+    function toSup(num) {
+      const map = { "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹" };
+      return String(num).split("").map((c) => map[c] || c).join("");
+    }
+
+    function toSub(num) {
+      const map = { "0": "₀", "1": "₁", "2": "₂", "3": "₃", "4": "₄", "5": "₅", "6": "₆", "7": "₇", "8": "₈", "9": "₉" };
+      return String(num).split("").map((c) => map[c] || c).join("");
+    }
+
+    // ==========================================
+    // 1. FORMULA COLLECTION
+    // ==========================================
+    const FORMULAS = [
+      {
+        tag: "2.2 Theorem 2.1",
+        title: "The Binomial Theorem",
+        formula: "(x + y)ⁿ = Σ ⁿCᵣ · xⁿ⁻ʳ · yʳ   (r = 0..n)",
+        note: "စုစုပေါင်း ကိန်းလုံး (n + 1) လုံးရှိပြီး ကိန်းလုံးတိုင်း၏ ပါဝါပေါင်းလဒ်သည် n ဖြစ်သည်။",
+        copyText: "(x + y)^n = sum_{r=0}^n nCr * x^(n-r) * y^r"
+      },
+      {
+        tag: "General Term",
+        title: "(r + 1) ကြိမ်မြောက် ကိန်းလုံး",
+        formula: "T(r+1) = ⁿCᵣ · xⁿ⁻ʳ · yʳ",
+        note: "k ကြိမ်မြောက်ကိန်းလုံး Tk ကို ရှာလိုလျှင် r = k - 1 ဟု ယူ၍ အစားသွင်းပါ။",
+        copyText: "T_(r+1) = nCr * x^(n-r) * y^r"
+      },
+      {
+        tag: "Alternating Sign",
+        title: "(x - y)ⁿ ၏ General Term",
+        formula: "T(r+1) = (-1)ʳ · ⁿCᵣ · xⁿ⁻ʳ · yʳ",
+        note: "r သည် စုံကိန်းဖြစ်လျှင် (+) ဖြစ်ပြီး၊ r သည် မကိန်းဖြစ်လျှင် (-) လက္ခဏာ ရရှိမည်။",
+        copyText: "For (x - y)^n: T_(r+1) = (-1)^r * nCr * x^(n-r) * y^r"
+      },
+      {
+        tag: "2.2 Corollary 2.2",
+        title: "(1 + x)ⁿ အထူးပုံစံ",
+        formula: "(1 + x)ⁿ = 1 + ⁿC₁x + ⁿC₂x² + ... + xⁿ",
+        note: "ပထမကိန်း 1 ဖြစ်သောအခါ 1ⁿ⁻ʳ = 1 ဖြစ်၍ ⁿCᵣ xʳ ပုံစံသို့ ရိုးရှင်းသွားသည်။",
+        copyText: "(1 + x)^n = 1 + nC1 x + nC2 x^2 + ... + nCr x^r + ... + x^n"
+      },
+      {
+        tag: "Combinatorics",
+        title: "Combination Formula & Symmetry",
+        formula: "ⁿCᵣ = n! / [r!(n - r)!]  |  ⁿCᵣ = ⁿCₙ₋ᵣ",
+        note: "⁰! = 1, ⁿC₀ = ⁿCₙ = 1, ⁿC₁ = n ဖြစ်သည်။ Symmetry ကြောင့် တွက်ချက်မှု ပိုမြန်စေသည်။",
+        copyText: "nCr = n! / (r!(n-r)!), and nCr = nC(n-r)"
+      },
+      {
+        tag: "Pascal's Identity",
+        title: "Pascal's Triangle ဆက်သွယ်ချက်",
+        formula: "ⁿCᵣ = ⁿ⁻¹Cᵣ₋₁ + ⁿ⁻¹Cᵣ",
+        note: "အောက်တန်းရှိ ကိန်းတစ်ခုသည် အပေါ်တန်းမှ ကပ်လျက်ကိန်း ၂ ခု၏ ပေါင်းလဒ်ဖြစ်သည်။",
+        copyText: "nCr = (n-1)C(r-1) + (n-1)Cr"
+      },
+      {
+        tag: "Middle Term (Even n)",
+        title: "n စုံကိန်းဖြစ်သောအခါ အလယ်ကိန်းလုံး",
+        formula: "Middle Term = T(n/2 + 1)   (r = n/2)",
+        note: "n စုံကိန်းဖြစ်လျှင် စုစုပေါင်းကိန်းလုံး (n+1) သည် မကိန်းဖြစ်၍ အလယ်ကိန်း ၁ လုံးသာ ရှိသည်။",
+        copyText: "If n is even, 1 middle term at T_(n/2 + 1) with r = n/2."
+      },
+      {
+        tag: "Middle Terms (Odd n)",
+        title: "n မကိန်းဖြစ်သောအခါ အလယ်ကိန်းလုံးများ",
+        formula: "T((n+1)/2) & T((n+3)/2)  [r = (n±1)/2]",
+        note: "n မကိန်းဖြစ်လျှင် (n+1) သည် စုံကိန်းဖြစ်၍ အလယ်ကိန်း ၂ လုံး ထွက်ပေါ်သည်။",
+        copyText: "If n is odd, 2 middle terms at r = (n-1)/2 and r = (n+1)/2."
+      },
+      {
+        tag: "Coefficient Sum",
+        title: "မြှောက်ဖော်ကိန်းအားလုံး၏ ပေါင်းလဒ်",
+        formula: "ⁿC₀ + ⁿC₁ + ⁿC₂ + ... + ⁿCₙ = 2ⁿ",
+        note: "(1 + x)ⁿ တွင် x = 1 ထည့်ခြင်းဖြင့် ရရှိသည်။ Alternating sum သည် 0 ဖြစ်သည်။",
+        copyText: "nC0 + nC1 + ... + nCn = 2^n"
+      }
+    ];
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0", "translate-y-4");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-4");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 2200);
+    }
+
+    function copyTextSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast("Formula ကို Copy ကူးပြီးပါပြီ!");
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Formula ကို Copy ကူးပြီးပါပြီ!");
+      } catch (err) {
+        showToast("Copy ကူး၍ မရပါ");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function renderFormulas() {
+      const grid = document.getElementById("formula-grid");
+      if (!grid) return;
+      grid.innerHTML = FORMULAS.map((f, idx) => `
+        <div class="formula-card flex flex-col justify-between rounded-2xl p-4 space-y-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-md bg-sky-500/15 px-2 py-0.5 text-[11px] font-semibold text-sky-300">${f.tag}</span>
+              <button type="button" data-copy-idx="${idx}" class="copy-formula-btn rounded-md border border-slate-700 bg-slate-900/80 px-2 py-0.5 text-[11px] text-slate-300 hover:border-sky-500/50 hover:text-white transition">
+                Copy
+              </button>
+            </div>
+            <h3 class="text-sm font-bold text-white">${f.title}</h3>
+            <div class="rounded-lg border border-slate-800 bg-slate-950/90 px-3 py-2 font-mono-math text-xs sm:text-sm font-semibold text-sky-300 overflow-x-auto">
+              ${f.formula}
+            </div>
+          </div>
+          <p class="text-xs leading-relaxed text-slate-400">${f.note}</p>
+        </div>
+      `).join("");
+
+      grid.querySelectorAll(".copy-formula-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.getAttribute("data-copy-idx"));
+          if (FORMULAS[i]) copyTextSafe(FORMULAS[i].copyText);
+        });
+      });
+    }
+
+    // ==========================================
+    // 2. INTERACTIVE EXPANSION & TERM LAB
+    // ==========================================
+    function formatVarPower(varName, pow) {
+      if (pow === 0) return "";
+      if (pow === 1) return varName;
+      return `${varName}${toSup(pow)}`;
+    }
+
+    function updateExpansionLab() {
+      const aInput = document.getElementById("exp-a");
+      const bInput = document.getElementById("exp-b");
+      const signInput = document.getElementById("exp-sign");
+      const nInput = document.getElementById("exp-n");
+
+      const a = parseInt(aInput.value, 10) || 0;
+      const bRaw = parseInt(bInput.value, 10) || 0;
+      const sign = parseInt(signInput.value, 10) || 1;
+      const b = sign * bRaw;
+      let n = parseInt(nInput.value, 10);
+      if (!Number.isFinite(n) || n < 0) n = 0;
+      if (n > 7) { n = 7; nInput.value = "7"; }
+
+      const isEven = n % 2 === 0;
+      const midSet = new Set(isEven ? [n / 2] : [(n - 1) / 2, (n + 1) / 2]);
+
+      const midBadge = document.getElementById("exp-middle-badge");
+      if (midBadge) {
+        midBadge.textContent = isEven
+          ? `n=${n} (Even) → 1 Middle Term: T${toSub(n / 2 + 1)}`
+          : `n=${n} (Odd) → 2 Middle Terms: T${toSub((n - 1) / 2 + 1)}, T${toSub((n + 1) / 2 + 1)}`;
+      }
+
+      const termsStr = [];
+      const rowsHtml = [];
+
+      for (let r = 0; r <= n; r++) {
+        const comb = nCr(n, r);
+        const powX = n - r;
+        const powY = r;
+        const coeff = comb * Math.pow(a, powX) * Math.pow(b, powY);
+        const xStr = formatVarPower("x", powX);
+        const yStr = formatVarPower("y", powY);
+        const varPart = `${xStr}${yStr}`;
+
+        let termDisplay = "";
+        if (coeff === 0) {
+          termDisplay = "0";
+        } else if (varPart === "") {
+          termDisplay = String(coeff);
+        } else if (coeff === 1) {
+          termDisplay = varPart;
+        } else if (coeff === -1) {
+          termDisplay = `-${varPart}`;
+        } else {
+          termDisplay = `${coeff}${varPart}`;
+        }
+
+        if (coeff !== 0 || n === 0) {
+          if (termsStr.length === 0) {
+            termsStr.push(termDisplay);
+          } else if (coeff < 0) {
+            termsStr.push(` - ${termDisplay.replace(/^-/, "")}`);
+          } else {
+            termsStr.push(` + ${termDisplay}`);
+          }
+        }
+
+        const isMid = midSet.has(r);
+        const axPart = powX === 0 ? "1" : `(${a}x)${powX > 1 ? toSup(powX) : ""}`;
+        const byPart = powY === 0 ? "1" : `(${b >= 0 ? b : b}y)${powY > 1 ? toSup(powY) : ""}`;
+
+        rowsHtml.push(`
+          <tr class="${isMid ? "bg-emerald-500/10" : "hover:bg-slate-900/60"}">
+            <td class="px-3 py-2 font-semibold ${isMid ? "text-emerald-300" : "text-white"}">
+              T${toSub(r + 1)} ${isMid ? '<span class="ml-1 rounded bg-emerald-500/20 px-1.5 py-0.5 text-[10px] text-emerald-300">MID</span>' : ""}
+            </td>
+            <td class="px-3 py-2 text-slate-300">${r}</td>
+            <td class="px-3 py-2 text-sky-300">${comb}</td>
+            <td class="px-3 py-2 text-slate-400">${axPart} · ${byPart}</td>
+            <td class="px-3 py-2 font-bold ${isMid ? "text-emerald-300" : "text-indigo-300"}">${termDisplay}</td>
+          </tr>
+        `);
+      }
+
+      const outEl = document.getElementById("exp-output");
+      if (outEl) {
+        const bSignStr = sign >= 0 ? `+ ${bRaw}y` : `- ${bRaw}y`;
+        outEl.textContent = `(${a}x ${bSignStr})${toSup(n)} = ${termsStr.join("") || "0"}`;
+      }
+      const tbody = document.getElementById("exp-table-body");
+      if (tbody) tbody.innerHTML = rowsHtml.join("");
+    }
+
+    // ==========================================
+    // 3. 3D PASCAL'S PYRAMID (THREE.JS)
+    // ==========================================
+    let activeN = 5;
+    let activeR = 2;
+
+    function init3DPascal() {
+      const canvas = document.getElementById("pascal-3d-canvas");
+      if (!canvas || typeof THREE === "undefined") return;
+
+      const parent = canvas.parentElement;
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+
+      let camTheta = 0.55;
+      let camPhi = 1.05;
+      let camRadius = 13.0;
+
+      function updateCamera() {
+        camera.position.x = camRadius * Math.sin(camPhi) * Math.sin(camTheta);
+        camera.position.y = camRadius * Math.cos(camPhi);
+        camera.position.z = camRadius * Math.sin(camPhi) * Math.cos(camTheta);
+        camera.lookAt(0, 0.7, 0);
+      }
+      updateCamera();
+
+      function resize() {
+        const w = parent.clientWidth || 600;
+        const h = parent.clientHeight || 320;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+      const dirLight = new THREE.DirectionalLight(0x38bdf8, 0.95);
+      dirLight.position.set(6, 12, 8);
+      scene.add(dirLight);
+
+      const grid = new THREE.GridHelper(14, 14, 0x334155, 0x1e293b);
+      scene.add(grid);
+
+      const bars = [];
+      const maxRow = 7;
+
+      for (let n = 0; n <= maxRow; n++) {
+        for (let r = 0; r <= n; r++) {
+          const val = nCr(n, r);
+          const height = 0.3 + Math.log2(val + 1) * 0.55;
+          const geo = new THREE.BoxGeometry(0.65, height, 0.65);
+          const mat = new THREE.MeshStandardMaterial({
+            color: 0x334155,
+            roughness: 0.35,
+            metalness: 0.1
+          });
+          const mesh = new THREE.Mesh(geo, mat);
+          const x = (r - n / 2) * 0.95;
+          const z = (n - maxRow / 2) * 0.95;
+          mesh.position.set(x, height / 2, z);
+          mesh.userData = { n, r, val };
+          scene.add(mesh);
+          bars.push(mesh);
+        }
+      }
+
+      function updateHighlights() {
+        const isEven = activeN % 2 === 0;
+        const midSet = new Set(isEven ? [activeN / 2] : [(activeN - 1) / 2, (activeN + 1) / 2]);
+
+        bars.forEach((b) => {
+          const { n, r } = b.userData;
+          if (n === activeN && r === activeR) {
+            b.material.color.setHex(0xfbbf24);
+            b.material.emissive.setHex(0xd97706);
+            b.material.emissiveIntensity = 0.5;
+          } else if (n === activeN && midSet.has(r)) {
+            b.material.color.setHex(0x34d399);
+            b.material.emissive.setHex(0x059669);
+            b.material.emissiveIntensity = 0.45;
+          } else if (n === activeN) {
+            b.material.color.setHex(0x38bdf8);
+            b.material.emissive.setHex(0x0284c7);
+            b.material.emissiveIntensity = 0.3;
+          } else {
+            b.material.color.setHex(0x334155);
+            b.material.emissive.setHex(0x000000);
+            b.material.emissiveIntensity = 0;
+          }
+        });
+
+        // Update UI
+        const nBadge = document.getElementById("n-val-badge");
+        const rBadge = document.getElementById("r-val-badge");
+        const formulaEl = document.getElementById("term-3d-formula");
+        const statusEl = document.getElementById("term-3d-status");
+        const sumNEl = document.getElementById("row-sum-n");
+        const sumValEl = document.getElementById("row-sum-val");
+
+        const comb = nCr(activeN, activeR);
+        const px = activeN - activeR;
+        const py = activeR;
+        const isMid = midSet.has(activeR);
+
+        if (nBadge) nBadge.textContent = `n = ${activeN}`;
+        if (rBadge) rBadge.textContent = `r = ${activeR} (T${toSub(activeR + 1)})`;
+        if (formulaEl) {
+          const xStr = formatVarPower("x", px);
+          const yStr = formatVarPower("y", py);
+          formulaEl.textContent = `${toSup(activeN)}C${toSub(activeR)} · ${xStr || "1"} · ${yStr || "1"} = ${comb} ${xStr}${yStr}`;
+        }
+        if (statusEl) {
+          if (isMid) {
+            statusEl.className = "rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1.5 text-xs font-semibold text-emerald-300";
+            statusEl.textContent = "★ ဤကိန်းလုံးသည် Middle Term ဖြစ်သည်!";
+          } else {
+            statusEl.className = "rounded-lg border border-sky-500/30 bg-sky-500/10 px-2.5 py-1.5 text-xs font-semibold text-sky-300";
+            statusEl.textContent = `• Symmetry: ⁿCᵣ = ⁿC${toSub(activeN - activeR)} = ${comb}`;
+          }
+        }
+        if (sumNEl) sumNEl.textContent = String(activeN);
+        if (sumValEl) sumValEl.textContent = `2${toSup(activeN)} = ${Math.pow(2, activeN)}`;
+      }
+
+      // Pointer drag for 3D orbit
+      let dragging = false;
+      let prevX = 0;
+      let prevY = 0;
+      canvas.addEventListener("pointerdown", (e) => {
+        dragging = true;
+        prevX = e.clientX;
+        prevY = e.clientY;
+        canvas.setPointerCapture(e.pointerId);
+      });
+      canvas.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - prevX;
+        const dy = e.clientY - prevY;
+        prevX = e.clientX;
+        prevY = e.clientY;
+        camTheta -= dx * 0.008;
+        camPhi = Math.max(0.35, Math.min(1.45, camPhi - dy * 0.008));
+        updateCamera();
+      });
+      canvas.addEventListener("pointerup", () => { dragging = false; });
+      canvas.addEventListener("pointercancel", () => { dragging = false; });
+
+      const nSlider = document.getElementById("n-slider");
+      const rSlider = document.getElementById("r-slider");
+      if (nSlider && rSlider) {
+        nSlider.addEventListener("input", () => {
+          activeN = parseInt(nSlider.value, 10) || 1;
+          rSlider.max = String(activeN);
+          if (activeR > activeN) {
+            activeR = activeN;
+            rSlider.value = String(activeR);
+          }
+          updateHighlights();
+        });
+        rSlider.addEventListener("input", () => {
+          activeR = parseInt(rSlider.value, 10) || 0;
+          updateHighlights();
+        });
+      }
+
+      const resetBtn = document.getElementById("reset-3d-view");
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+          camTheta = 0.55;
+          camPhi = 1.05;
+          updateCamera();
+        });
+      }
+
+      updateHighlights();
+
+      function animate() {
+        requestAnimationFrame(animate);
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    // ==========================================
+    // 4. BOOTSTRAP
+    // ==========================================
+    window.addEventListener("DOMContentLoaded", () => {
+      renderFormulas();
+      updateExpansionLab();
+      ["exp-a", "exp-b", "exp-sign", "exp-n"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener("input", updateExpansionLab);
+          el.addEventListener("change", updateExpansionLab);
+        }
+      });
+      init3DPascal();
+    });
+  </script>
+</body>
+</html>
