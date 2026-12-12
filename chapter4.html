@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 4: Sequences and Series — Grade 11 Maths</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans Myanmar', system-ui, -apple-system, sans-serif;
+      background-color: #0b1120;
+      color: #e2e8f0;
+    }
+    .font-mono-math {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .formula-card {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.65));
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .formula-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 10px 24px -8px rgba(14, 165, 233, 0.22);
+    }
+    #seq-3d-canvas {
+      cursor: grab;
+      touch-action: none;
+    }
+    #seq-3d-canvas:active {
+      cursor: grabbing;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-sky-500/30 selection:text-sky-200">
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 text-sm font-extrabold text-white shadow-lg shadow-sky-500/20">
+          Ch 4
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="rounded-md border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 text-[11px] font-semibold text-sky-300">Algebra • Book pp. 61–112</span>
+            <span class="text-[11px] text-slate-400">PDF pp. 64–115</span>
+          </div>
+          <h1 class="mt-0.5 text-sm font-bold tracking-tight text-white sm:text-base">
+            Sequences and Series (A.P., G.P. &amp; Infinite Series)
+          </h1>
+        </div>
+      </div>
+
+      <nav class="flex flex-wrap items-center gap-1.5 text-xs">
+        <a href="#concepts-sec" class="rounded-lg bg-slate-800/90 px-2.5 py-1.5 font-medium text-slate-200 hover:bg-sky-500/20 hover:text-sky-300 transition">၁။ Concepts</a>
+        <a href="#visual-3d-sec" class="rounded-lg bg-slate-800/90 px-2.5 py-1.5 font-medium text-slate-200 hover:bg-sky-500/20 hover:text-sky-300 transition">၂။ 3D Growth</a>
+        <a href="#lab-sec" class="rounded-lg bg-slate-800/90 px-2.5 py-1.5 font-medium text-slate-200 hover:bg-sky-500/20 hover:text-sky-300 transition">၃။ Series Lab</a>
+        <a href="#formulas-sec" class="rounded-lg bg-sky-500/20 border border-sky-500/40 px-2.5 py-1.5 font-semibold text-sky-300 hover:bg-sky-500/30 transition">၄။ Formulas</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl space-y-8 px-4 py-6 sm:px-6">
+    <!-- Hero Overview Banner -->
+    <section class="glass-card relative overflow-hidden rounded-2xl p-5 sm:p-7">
+      <div class="grid gap-6 lg:grid-cols-3 lg:items-center">
+        <div class="lg:col-span-2 space-y-3">
+          <p class="text-xs font-semibold uppercase tracking-wider text-sky-400">Grade 11 Mathematics — Conceptual Article</p>
+          <h2 class="text-xl font-extrabold text-white sm:text-2xl">
+            ကိန်းစဉ် နှင့် ကိန်းတန်းများ (A.P., G.P. &amp; Infinite Geometric Series)
+          </h2>
+          <p class="text-sm leading-relaxed text-slate-300">
+            စနစ်တကျစီထားသော ကိန်းစဉ် (Sequence) နှင့် ၎င်းတို့၏ ပေါင်းလဒ် ကိန်းတန်း (Series) များကို အဓိကအမျိုးအစား ၂ ခုခွဲ၍ လေ့လာရသည်။ ကိန်းသေ <em>d</em> ပေါင်း၍ တိုးသွားသော <strong class="text-sky-300">Arithmetic Progression (A.P.)</strong> နှင့် ကိန်းသေ <em>r</em> မြှောက်၍ တိုး/လျော့သွားသော <strong class="text-emerald-300">Geometric Progression (G.P.)</strong> တို့အပြင် |<em>r</em>| &lt; 1 ဖြစ်ချိန်တွင် အဆုံးမရှိပေါင်းလဒ် <strong class="text-amber-300">Infinite Sum (S<sub>∞</sub>)</strong> ရှာနည်းကိုပါ ဤအခန်းတွင် ရှင်းလင်းထားသည်။
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1 text-xs">
+            <span class="rounded-full border border-slate-700 bg-slate-900/90 px-3 py-1 text-slate-300">4.1 Sequence vs Series</span>
+            <span class="rounded-full border border-slate-700 bg-slate-900/90 px-3 py-1 text-slate-300">4.2–4.3 A.P. &amp; A.M.</span>
+            <span class="rounded-full border border-slate-700 bg-slate-900/90 px-3 py-1 text-slate-300">4.4–4.5 G.P. &amp; G.M.</span>
+            <span class="rounded-full border border-slate-700 bg-slate-900/90 px-3 py-1 text-slate-300">4.6 Infinite G.S.</span>
+          </div>
+        </div>
+
+        <!-- SVG Concept Decision Flowchart -->
+        <div class="rounded-xl border border-slate-800 bg-slate-950/90 p-4">
+          <p class="mb-2 text-center text-[11px] font-semibold uppercase tracking-wider text-slate-400">A.P. vs G.P. Decision Diagram</p>
+          <svg viewBox="0 0 300 220" class="w-full h-auto" aria-label="Chapter 4 Decision Flowchart">
+            <defs>
+              <marker id="arrow-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+              </marker>
+            </defs>
+            <rect x="45" y="8" width="210" height="32" rx="8" fill="#0f172a" stroke="#94a3b8" stroke-width="1.5" />
+            <text x="150" y="28" text-anchor="middle" fill="#e2e8f0" font-size="11.5" font-weight="600">Sequence: u₁, u₂, u₃, ..., uₙ</text>
+
+            <line x1="100" y1="40" x2="75" y2="68" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arrow-sky)" />
+            <line x1="200" y1="40" x2="225" y2="68" stroke="#34d399" stroke-width="1.5" />
+
+            <!-- Left: A.P. -->
+            <rect x="10" y="70" width="132" height="62" rx="8" fill="#0c1d33" stroke="#38bdf8" stroke-width="1.5" />
+            <text x="76" y="89" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="700">Constant +d (A.P.)</text>
+            <text x="76" y="106" text-anchor="middle" fill="#e2e8f0" font-size="10">uₙ = a + (n - 1)d</text>
+            <text x="76" y="121" text-anchor="middle" fill="#94a3b8" font-size="9.5">Sₙ = n/2 [2a + (n-1)d]</text>
+
+            <!-- Right: G.P. -->
+            <rect x="158" y="70" width="132" height="62" rx="8" fill="#06281e" stroke="#34d399" stroke-width="1.5" />
+            <text x="224" y="89" text-anchor="middle" fill="#34d399" font-size="11" font-weight="700">Constant ×r (G.P.)</text>
+            <text x="224" y="106" text-anchor="middle" fill="#e2e8f0" font-size="10">uₙ = a · rⁿ⁻¹</text>
+            <text x="224" y="121" text-anchor="middle" fill="#94a3b8" font-size="9.5">Sₙ = a(1 - rⁿ)/(1 - r)</text>
+
+            <!-- Infinite G.S. -->
+            <line x1="224" y1="132" x2="224" y2="156" stroke="#fbbf24" stroke-width="1.5" />
+            <rect x="148" y="158" width="142" height="50" rx="8" fill="#231c0d" stroke="#f59e0b" stroke-width="1.5" />
+            <text x="219" y="177" text-anchor="middle" fill="#fcd34d" font-size="10.5" font-weight="700">If |r| &lt; 1 (Convergent)</text>
+            <text x="219" y="195" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="600">S∞ = a / (1 - r)</text>
+
+            <!-- u_n from S_n -->
+            <rect x="10" y="158" width="128" height="50" rx="8" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.5" />
+            <text x="74" y="177" text-anchor="middle" fill="#c7d2fe" font-size="10.5" font-weight="700">General Link</text>
+            <text x="74" y="195" text-anchor="middle" fill="#e0e7ff" font-size="10.5">uₙ = Sₙ - Sₙ₋₁ (n ≥ 2)</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Conceptual Notes -->
+    <section id="concepts-sec" class="space-y-4">
+      <h2 class="text-lg font-bold text-white sm:text-xl flex items-center gap-2">
+        <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-sky-500/20 text-xs font-bold text-sky-300">၁</span>
+        အဓိကသဘောတရား ရှင်းလင်းချက်များ (Conceptual Notes)
+      </h2>
+
+      <div class="grid gap-4 md:grid-cols-2">
+        <!-- Concept 4.1 -->
+        <article class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md bg-indigo-500/15 px-2.5 py-1 text-xs font-semibold text-indigo-300">4.1 Sequences &amp; Series</span>
+            <span class="text-xs text-slate-400">Book pp. 61–66</span>
+          </div>
+          <h3 class="text-base font-bold text-white">ကိန်းစဉ် (<em>u</em><sub>n</sub>) နှင့် ပေါင်းလဒ် (<em>S</em><sub>n</sub>) ဆက်စပ်မှု</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            <strong>Sequence</strong> သည် ကော်မာ (,) ခြား၍ စီထားသော ကိန်းတန်းဖြစ်ပြီး <strong>Series</strong> သည် ၎င်းတို့ကို အပေါင်း (+) ဖြင့် ဆက်ထားသော ပေါင်းလဒ်ဖြစ်သည်။
+          </p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs text-slate-300 space-y-1.5">
+            <p>• <strong><em>S</em><sub>n</sub> ပေးထားလျှင် <em>u</em><sub>n</sub> ရှာနည်း:</strong> ပထမ <em>n</em> လုံးပေါင်းလဒ်မှ ပထမ (<em>n</em> - 1) လုံးပေါင်းလဒ်ကို နှုတ်ပါ ⇒ <strong><em>u</em><sub>n</sub> = <em>S</em><sub>n</sub> - <em>S</em><sub>n-1</sub></strong> (<em>n</em> ≥ 2)။</p>
+            <p>• <strong>ပထမကိန်း:</strong> <em>u</em><sub>1</sub> = <em>S</em><sub>1</sub> ဖြစ်သည်။</p>
+          </div>
+        </article>
+
+        <!-- Concept 4.2-4.3 -->
+        <article class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md bg-sky-500/15 px-2.5 py-1 text-xs font-semibold text-sky-300">4.2–4.3 Arithmetic (A.P.)</span>
+            <span class="text-xs text-slate-400">Book pp. 67–84</span>
+          </div>
+          <h3 class="text-base font-bold text-white">အပေါင်းကိန်းစဉ် (A.P.) နှင့် A.M.</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            ကပ်လျက်ကိန်း ၂ ခုကြား ခြားနားချက် <em>d</em> တူညီနေသော ကိန်းစဉ်ဖြစ်သည်။ <em>u</em><sub>1</sub> မှ <em>u</em><sub>n</sub> သို့ရောက်ရန် <em>d</em> ကို <strong>(<em>n</em> - 1) ကြိမ်</strong> ပေါင်းရသည်။
+          </p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs text-slate-300 space-y-1.5">
+            <p>• <strong>Gauss's Sum Idea:</strong> ရှေ့ဆုံး (<em>a</em>) နှင့် နောက်ဆုံး (<em>l</em>) ကို တွဲပေါင်းပါက အတွဲတိုင်း (<em>a</em> + <em>l</em>) တူညီပြီး စုစုပေါင်း <em>n</em>/2 တွဲ ရသောကြောင့် <strong><em>S</em><sub>n</sub> = (<em>n</em>/2)(<em>a</em> + <em>l</em>)</strong> ဖြစ်လာသည်။</p>
+            <p>• <strong>Arithmetic Mean (A.M.):</strong> <em>a</em> နှင့် <em>b</em> ကြားရှိ A.M. မှာ (<em>a</em> + <em>b</em>)/2 ဖြစ်သည်။</p>
+          </div>
+        </article>
+
+        <!-- Concept 4.4-4.5 -->
+        <article class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md bg-emerald-500/15 px-2.5 py-1 text-xs font-semibold text-emerald-300">4.4–4.5 Geometric (G.P.)</span>
+            <span class="text-xs text-slate-400">Book pp. 85–102</span>
+          </div>
+          <h3 class="text-base font-bold text-white">အမြှောက်ကိန်းစဉ် (G.P.) နှင့် G.M.</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            ကပ်လျက်ကိန်း ၂ ခုကြား အချိုး <em>r</em> = <em>u</em><sub>n</sub> / <em>u</em><sub>n-1</sub> တူညီသော ကိန်းစဉ်ဖြစ်သည်။ <em>u</em><sub>n</sub> = <em>ar</em><sup><em>n</em>-1</sup> ဖြစ်၍ Exponential ပုံစံ တိုးတက်/လျော့ကျသည်။
+          </p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs text-slate-300 space-y-1.5">
+            <p>• <strong>Geometric Mean (G.M.):</strong> <em>a</em>, <em>G</em>, <em>b</em> သည် G.P. ဖြစ်လျှင် <em>G</em>/<em>a</em> = <em>b</em>/<em>G</em> ⇒ <em>G</em><sup>2</sup> = <em>ab</em> ⇒ <strong><em>G</em> = ±√(<em>ab</em>)</strong> ဖြစ်သည်။</p>
+            <p>• <strong>Sum <em>S</em><sub>n</sub>:</strong> <em>r</em> = 1 ဖြစ်လျှင် ကိန်းတိုင်း <em>a</em> ဖြစ်၍ <em>S</em><sub>n</sub> = <em>na</em> ဖြစ်ပြီး <em>r</em> ≠ 1 ဖြစ်လျှင် <em>a</em>(1 - <em>r</em><sup>n</sup>)/(1 - <em>r</em>) ကို သုံးပါ။</p>
+          </div>
+        </article>
+
+        <!-- Concept 4.6 -->
+        <article class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md bg-amber-500/15 px-2.5 py-1 text-xs font-semibold text-amber-300">4.6 Infinite Geometric Series</span>
+            <span class="text-xs text-slate-400">Book pp. 103–112</span>
+          </div>
+          <h3 class="text-base font-bold text-white">အနန္တကိန်းတန်း စုစည်းမှု (Convergence |<em>r</em>| &lt; 1)</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            အဆုံးမရှိ ကိန်းလုံးများကို ပေါင်းသော်လည်း <strong>|<em>r</em>| &lt; 1</strong> (−1 &lt; <em>r</em> &lt; 1) ဖြစ်နေပါက နောက်ပိုင်းကိန်းလုံးများသည် 0 သို့ ချဉ်းကပ်သွားပြီး ပေါင်းလဒ်သည် ကိန်းသေတစ်ခုသို့ စုစည်း (Converge) သွားသည်။
+          </p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs text-slate-300 space-y-1.5">
+            <p>• <em>n</em> → ∞ ဖြစ်သောအခါ <em>r</em><sup>n</sup> → 0 ဖြစ်၍ <em>S</em><sub>n</sub> = <em>a</em>(1 - <em>r</em><sup>n</sup>)/(1 - <em>r</em>) မှ <strong><em>S</em><sub>∞</sub> = <em>a</em> / (1 - <em>r</em>)</strong> ရရှိသည်။</p>
+            <p>• |<em>r</em>| ≥ 1 ဖြစ်လျှင် ပေါင်းလဒ်သည် အဆုံးမရှိ ကြီးထွား/ပြောင်းလဲသွား၍ <strong>Divergent</strong> ဖြစ်သည် (<em>S</em><sub>∞</sub> မရှိပါ)။</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 2: Focused 3D Visual Explorer -->
+    <section id="visual-3d-sec" class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-white sm:text-xl flex items-center gap-2">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-sky-500/20 text-xs font-bold text-sky-300">၂</span>
+            3D A.P. Linear vs. G.P. Exponential/Convergent Visualizer
+          </h2>
+          <p class="mt-1 text-xs sm:text-sm text-slate-400">
+            <strong class="text-sky-300">အပြာရောင်တန်း (A.P.)</strong> ၏ မျဉ်းဖြောင့်လှေကားထစ် တိုးတက်မှုနှင့် <strong class="text-emerald-300">အစိမ်းရောင်တန်း (G.P.)</strong> ၏ Exponential တိုး/လျော့မှုကို 3D ဖြင့် နှိုင်းယှဉ်ကြည့်ပါ။
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" data-mode="grow" class="mode-btn rounded-lg bg-sky-500 px-2.5 py-1.5 text-xs font-semibold text-white transition">G.P. Growth (r = 1.4)</button>
+          <button type="button" data-mode="converge" class="mode-btn rounded-lg bg-slate-800 px-2.5 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">Convergent (r = 0.6)</button>
+          <button type="button" data-mode="alt" class="mode-btn rounded-lg bg-slate-800 px-2.5 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">Alternating (r = -0.65)</button>
+        </div>
+      </div>
+
+      <div class="grid gap-4 lg:grid-cols-4">
+        <div class="relative lg:col-span-3 h-72 sm:h-80 overflow-hidden rounded-xl border border-slate-800 bg-slate-950">
+          <canvas id="seq-3d-canvas" class="h-full w-full block"></canvas>
+          <div class="pointer-events-none absolute left-3 top-3 flex flex-wrap gap-2 text-[11px]">
+            <span class="rounded border border-sky-500/40 bg-slate-900/90 px-2 py-0.5 text-sky-300">■ Back: A.P. (Linear +d)</span>
+            <span class="rounded border border-emerald-500/40 bg-slate-900/90 px-2 py-0.5 text-emerald-300">■ Front: G.P. (Ratio ×r)</span>
+          </div>
+          <button id="reset-3d-view" type="button" class="absolute bottom-3 right-3 rounded-lg border border-slate-700 bg-slate-900/90 px-2.5 py-1 text-[11px] font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">
+            View ပြန်ချိန်ရန်
+          </button>
+        </div>
+
+        <!-- Sliders & Live Readout -->
+        <div class="flex flex-col justify-between rounded-xl border border-slate-800 bg-slate-950/90 p-4 space-y-3">
+          <div class="space-y-2.5">
+            <div>
+              <div class="flex justify-between text-xs"><span class="text-slate-300">First Term (a)</span><span id="v3d-a" class="font-mono-math text-white font-bold">2</span></div>
+              <input id="sl3d-a" type="range" min="1" max="4" step="0.5" value="2" class="w-full accent-slate-300 cursor-pointer" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs"><span class="text-sky-300">A.P. Difference (d)</span><span id="v3d-d" class="font-mono-math text-sky-300 font-bold">1.0</span></div>
+              <input id="sl3d-d" type="range" min="-1" max="2" step="0.5" value="1" class="w-full accent-sky-400 cursor-pointer" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs"><span class="text-emerald-300">G.P. Ratio (r)</span><span id="v3d-r" class="font-mono-math text-emerald-300 font-bold">1.40</span></div>
+              <input id="sl3d-r" type="range" min="-0.9" max="1.6" step="0.05" value="1.4" class="w-full accent-emerald-400 cursor-pointer" />
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-3 space-y-1.5 text-xs">
+            <div class="flex justify-between">
+              <span class="text-slate-400">A.P. Sum (S₈):</span>
+              <span id="out-ap-sum" class="font-mono-math font-bold text-sky-300">44.00</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-400">G.P. Sum (S₈):</span>
+              <span id="out-gp-sum" class="font-mono-math font-bold text-emerald-300">68.79</span>
+            </div>
+            <div class="border-t border-slate-800 pt-1.5 flex justify-between">
+              <span class="text-slate-400">Infinite (S∞):</span>
+              <span id="out-gp-inf" class="font-mono-math font-bold text-amber-300">Diverges</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Sequence & Series Calculator Lab -->
+    <section id="lab-sec" class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-white sm:text-xl flex items-center gap-2">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500/20 text-xs font-bold text-emerald-300">၃</span>
+            Interactive A.P. / G.P. &amp; Infinite Convergence Lab
+          </h2>
+          <p class="mt-1 text-xs sm:text-sm text-slate-400">
+            ကိန်းတန်းအမျိုးအစား (A.P. သို့မဟုတ် G.P.) ရွေးချယ်၍ <em>u</em><sub>n</sub>, <em>S</em><sub>n</sub> နှင့် Infinite Sum (|<em>r</em>| &lt; 1) သို့ ချဉ်းကပ်ပုံကို တွက်ချက်စစ်ဆေးပါ။
+          </p>
+        </div>
+
+        <div class="flex gap-1.5">
+          <button type="button" id="lab-ap-btn" class="rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-semibold text-white transition">Arithmetic (A.P.)</button>
+          <button type="button" id="lab-gp-btn" class="rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">Geometric (G.P.)</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <label class="rounded-xl border border-slate-800 bg-slate-950/80 p-2.5 text-xs">
+          <span class="block text-slate-400 mb-1">First Term (a)</span>
+          <input id="lab-a" type="number" step="any" value="3" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 font-mono-math text-sm text-white focus:border-sky-500 focus:outline-none" />
+        </label>
+        <label class="rounded-xl border border-slate-800 bg-slate-950/80 p-2.5 text-xs">
+          <span id="lab-step-label" class="block text-slate-400 mb-1">Common Difference (d)</span>
+          <input id="lab-step" type="number" step="any" value="4" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 font-mono-math text-sm text-white focus:border-sky-500 focus:outline-none" />
+        </label>
+        <label class="rounded-xl border border-sky-500/40 bg-sky-500/10 p-2.5 text-xs">
+          <span class="block font-semibold text-sky-300 mb-1">Number of Terms (n: 1–12)</span>
+          <input id="lab-n" type="number" min="1" max="12" value="6" class="w-full rounded-lg border border-sky-500/40 bg-slate-900 px-2.5 py-1.5 font-mono-math text-sm font-bold text-sky-300 focus:border-sky-400 focus:outline-none" />
+        </label>
+      </div>
+
+      <div class="rounded-xl border border-slate-800 bg-slate-950/90 p-4 space-y-3">
+        <div class="flex flex-wrap gap-2 items-center" id="lab-terms-pills"></div>
+        <div class="grid gap-3 sm:grid-cols-3 border-t border-slate-800 pt-3 text-sm">
+          <div>
+            <span class="text-xs text-slate-400 block">n ကြိမ်မြောက်ကိန်းလုံး (uₙ)</span>
+            <span id="lab-un" class="font-mono-math text-lg font-bold text-sky-300">23</span>
+          </div>
+          <div>
+            <span class="text-xs text-slate-400 block">ပေါင်းလဒ် (Sₙ)</span>
+            <span id="lab-sn" class="font-mono-math text-lg font-bold text-emerald-300">78</span>
+          </div>
+          <div>
+            <span class="text-xs text-slate-400 block">Infinite Sum (S∞)</span>
+            <span id="lab-sinf" class="font-mono-math text-lg font-bold text-amber-300">— (A.P. တွင် မရှိပါ)</span>
+          </div>
+        </div>
+        <div id="conv-bar-wrap" class="hidden space-y-1 border-t border-slate-800 pt-3">
+          <div class="flex justify-between text-xs text-slate-400">
+            <span>Convergence Progress (Sₙ / S∞)</span>
+            <span id="conv-pct" class="font-mono-math text-emerald-300 font-semibold">0%</span>
+          </div>
+          <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-800">
+            <div id="conv-bar" class="h-full rounded-full bg-gradient-to-r from-sky-500 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Complete Formula Collection -->
+    <section id="formulas-sec" class="space-y-4">
+      <div>
+        <h2 class="text-lg font-bold text-white sm:text-xl flex items-center gap-2">
+          <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500/20 text-xs font-bold text-emerald-300">၄</span>
+          အခန်း (၄) Formula အစုအဝေး (Formula Collection)
+        </h2>
+        <p class="mt-1 text-xs sm:text-sm text-slate-400">
+          Ex 4.1 မှ Ex 4.6 အထိ ပုစ္ဆာများတွင် အသုံးပြုရမည့် A.P., G.P. နှင့် Infinite Series ပုံသေနည်းအားလုံးကို စုစည်းပေးထားပါသည်။
+        </p>
+      </div>
+
+      <div id="formula-grid" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-xl border border-emerald-500/40 bg-slate-900/95 px-4 py-2 text-xs font-medium text-emerald-300 opacity-0 shadow-xl transition-all duration-300"></div>
+
+  <script>
+    // ==========================================
+    // 1. FORMULA COLLECTION
+    // ==========================================
+    const FORMULAS = [
+      {
+        tag: "4.1 Sequence & Series",
+        title: "Sₙ မှ uₙ ရှာသော ပုံသေနည်း",
+        formula: "uₙ = Sₙ - Sₙ₋₁  (n ≥ 2)  |  u₁ = S₁",
+        note: "ပေါင်းလဒ် Formula Sₙ ပေးထားပြီး ကိန်းစဉ် uₙ ကို ရှာခိုင်းသောအခါ အသုံးပြုသည်။",
+        copyText: "u_n = S_n - S_(n-1) for n >= 2, and u_1 = S_1"
+      },
+      {
+        tag: "4.2 A.P. Term",
+        title: "A.P. ၏ n ကြိမ်မြောက်ကိန်းလုံး",
+        formula: "uₙ = a + (n - 1)d",
+        note: "a = ပထမကိန်း (u₁), d = uₙ - uₙ₋₁ (Common difference) ဖြစ်သည်။",
+        copyText: "A.P. nth term: u_n = a + (n - 1)d"
+      },
+      {
+        tag: "4.2 Arithmetic Mean",
+        title: "Arithmetic Mean (A.M.)",
+        formula: "A.M. = (a + b) / 2",
+        note: "a, A, b သည် A.P. ဖြစ်လျှင် 2A = a + b ဖြစ်သည်။",
+        copyText: "Arithmetic Mean between a and b: A = (a + b) / 2"
+      },
+      {
+        tag: "4.3 A.P. Sum",
+        title: "Arithmetic Series ပေါင်းလဒ် (Sₙ)",
+        formula: "Sₙ = (n/2)[2a + (n - 1)d] = (n/2)(a + l)",
+        note: "နောက်ဆုံးကိန်း l = uₙ ကို သိလျှင် (n/2)(a + l) ကို သုံးပါက ပိုမြန်သည်။",
+        copyText: "A.P. Sum: S_n = (n/2)[2a + (n - 1)d] = (n/2)(a + l)"
+      },
+      {
+        tag: "4.4 G.P. Term",
+        title: "G.P. ၏ n ကြိမ်မြောက်ကိန်းလုံး",
+        formula: "uₙ = a · rⁿ⁻¹",
+        note: "r = uₙ / uₙ₋₁ (Common ratio, r ≠ 0) ဖြစ်သည်။",
+        copyText: "G.P. nth term: u_n = a * r^(n - 1)"
+      },
+      {
+        tag: "4.4 Geometric Mean",
+        title: "Geometric Mean (G.M.)",
+        formula: "G = ±√(ab)   (G² = ab)",
+        note: "a, G, b သည် G.P. ဖြစ်လျှင် G² = ab ဖြစ်သည်။ (a, b > 0 ဆိုလျှင် +√ab ကို ယူလေ့ရှိသည်)",
+        copyText: "Geometric Mean between a and b: G = +-sqrt(ab)"
+      },
+      {
+        tag: "4.5 G.P. Sum (r ≠ 1)",
+        title: "Geometric Series ပေါင်းလဒ် (Sₙ)",
+        formula: "Sₙ = a(1 - rⁿ)/(1 - r) = a(rⁿ - 1)/(r - 1)",
+        note: "|r| < 1 ဆိုလျှင် (1 - rⁿ)/(1 - r) ကိုသုံးပြီး r > 1 ဆိုလျှင် (rⁿ - 1)/(r - 1) ကိုသုံးပါ။",
+        copyText: "G.P. Sum (r != 1): S_n = a(1 - r^n)/(1 - r)"
+      },
+      {
+        tag: "4.5 G.P. Special (r = 1)",
+        title: "r = 1 ဖြစ်သောအခါ G.P. ပေါင်းလဒ်",
+        formula: "Sₙ = n · a   (when r = 1)",
+        note: "r = 1 ဖြစ်လျှင် ကိန်းလုံးတိုင်း a နှင့် ညီနေသောကြောင့် 1 - r ဖြင့် စား၍မရပါ။",
+        copyText: "G.P. Sum (r = 1): S_n = n * a"
+      },
+      {
+        tag: "4.6 Infinite G.S.",
+        title: "အနန္တကိန်းတန်း ပေါင်းလဒ် (S∞)",
+        formula: "S∞ = a / (1 - r)   (|r| < 1)",
+        note: "-1 < r < 1 ဖြစ်မှသာ Converge ဖြစ်ပြီး S∞ ရှိသည်။ |r| ≥ 1 ဆိုလျှင် Diverge ဖြစ်သည်။",
+        copyText: "Infinite Geometric Series (|r| < 1): S_inf = a / (1 - r)"
+      }
+    ];
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0", "translate-y-4");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-4");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 2200);
+    }
+
+    function copyTextSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast("Formula ကို Copy ကူးပြီးပါပြီ!");
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Formula ကို Copy ကူးပြီးပါပြီ!");
+      } catch (err) {
+        showToast("Copy ကူး၍ မရပါ");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function renderFormulas() {
+      const grid = document.getElementById("formula-grid");
+      if (!grid) return;
+      grid.innerHTML = FORMULAS.map((f, idx) => `
+        <div class="formula-card flex flex-col justify-between rounded-2xl p-4 space-y-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-md bg-sky-500/15 px-2 py-0.5 text-[11px] font-semibold text-sky-300">${f.tag}</span>
+              <button type="button" data-copy-idx="${idx}" class="copy-formula-btn rounded-md border border-slate-700 bg-slate-900/80 px-2 py-0.5 text-[11px] text-slate-300 hover:border-sky-500/50 hover:text-white transition">
+                Copy
+              </button>
+            </div>
+            <h3 class="text-sm font-bold text-white">${f.title}</h3>
+            <div class="rounded-lg border border-slate-800 bg-slate-950/90 px-3 py-2 font-mono-math text-xs sm:text-sm font-semibold text-sky-300 overflow-x-auto">
+              ${f.formula}
+            </div>
+          </div>
+          <p class="text-xs leading-relaxed text-slate-400">${f.note}</p>
+        </div>
+      `).join("");
+
+      grid.querySelectorAll(".copy-formula-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.getAttribute("data-copy-idx"));
+          if (FORMULAS[i]) copyTextSafe(FORMULAS[i].copyText);
+        });
+      });
+    }
+
+    function fmtNum(n) {
+      if (!Number.isFinite(n)) return "0";
+      return Number.isInteger(n) ? String(n) : n.toFixed(3).replace(/\.?0+$/, "");
+    }
+
+    // ==========================================
+    // 2. INTERACTIVE SERIES & CONVERGENCE LAB
+    // ==========================================
+    let labType = "ap";
+
+    function updateLab() {
+      const a = parseFloat(document.getElementById("lab-a").value) || 0;
+      const step = parseFloat(document.getElementById("lab-step").value) || 0;
+      let n = parseInt(document.getElementById("lab-n").value, 10);
+      if (!Number.isFinite(n) || n < 1) n = 1;
+      if (n > 12) { n = 12; document.getElementById("lab-n").value = "12"; }
+
+      const terms = [];
+      let sum = 0;
+      for (let i = 1; i <= n; i++) {
+        const val = labType === "ap" ? a + (i - 1) * step : a * Math.pow(step, i - 1);
+        terms.push(val);
+        sum += val;
+      }
+
+      const pills = document.getElementById("lab-terms-pills");
+      if (pills) {
+        pills.innerHTML = terms.map((t, idx) => `
+          <span class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 font-mono-math text-xs text-slate-200">
+            <span class="text-[10px] text-slate-500 mr-1">u${idx + 1}:</span>${fmtNum(t)}
+          </span>
+        `).join("");
+      }
+
+      document.getElementById("lab-un").textContent = fmtNum(terms[terms.length - 1]);
+      document.getElementById("lab-sn").textContent = fmtNum(sum);
+
+      const sinfEl = document.getElementById("lab-sinf");
+      const convWrap = document.getElementById("conv-bar-wrap");
+      const convPctEl = document.getElementById("conv-pct");
+      const convBar = document.getElementById("conv-bar");
+
+      if (labType === "ap") {
+        sinfEl.textContent = "— (A.P. တွင် မရှိပါ)";
+        sinfEl.className = "font-mono-math text-lg font-bold text-slate-400";
+        convWrap.classList.add("hidden");
+      } else {
+        if (Math.abs(step) < 1) {
+          const sInf = a / (1 - step);
+          sinfEl.textContent = fmtNum(sInf);
+          sinfEl.className = "font-mono-math text-lg font-bold text-emerald-300";
+          if (Math.abs(sInf) > 1e-9) {
+            convWrap.classList.remove("hidden");
+            const pct = Math.min(100, Math.max(0, (sum / sInf) * 100));
+            convPctEl.textContent = `${pct.toFixed(1)}%`;
+            convBar.style.width = `${pct.toFixed(1)}%`;
+          } else {
+            convWrap.classList.add("hidden");
+          }
+        } else {
+          sinfEl.textContent = "Diverges (|r| ≥ 1)";
+          sinfEl.className = "font-mono-math text-lg font-bold text-amber-300";
+          convWrap.classList.add("hidden");
+        }
+      }
+    }
+
+    // ==========================================
+    // 3. 3D A.P. VS G.P. GROWTH VISUALIZER
+    // ==========================================
+    let pA = 2, pD = 1, pR = 1.4;
+
+    function init3DSeq() {
+      const canvas = document.getElementById("seq-3d-canvas");
+      if (!canvas || typeof THREE === "undefined") return;
+
+      const parent = canvas.parentElement;
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+
+      let camTheta = 0.55;
+      let camPhi = 1.05;
+      let camRadius = 13.0;
+
+      function updateCamera() {
+        camera.position.x = camRadius * Math.sin(camPhi) * Math.sin(camTheta);
+        camera.position.y = camRadius * Math.cos(camPhi);
+        camera.position.z = camRadius * Math.sin(camPhi) * Math.cos(camTheta);
+        camera.lookAt(0, 1.2, 0);
+      }
+      updateCamera();
+
+      function resize() {
+        const w = parent.clientWidth || 600;
+        const h = parent.clientHeight || 320;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+      const dirLight = new THREE.DirectionalLight(0x38bdf8, 0.9);
+      dirLight.position.set(6, 12, 8);
+      scene.add(dirLight);
+
+      const grid = new THREE.GridHelper(12, 12, 0x334155, 0x1e293b);
+      scene.add(grid);
+
+      const barGroup = new THREE.Group();
+      scene.add(barGroup);
+
+      function rebuildBars() {
+        while (barGroup.children.length > 0) {
+          const obj = barGroup.children[0];
+          barGroup.remove(obj);
+          if (obj.geometry) obj.geometry.dispose();
+        }
+
+        const nCount = 8;
+        let apSum = 0;
+        let gpSum = 0;
+
+        for (let i = 0; i < nCount; i++) {
+          const x = (i - (nCount - 1) / 2) * 1.15;
+
+          // A.P. bar at z = -1.5
+          const apVal = pA + i * pD;
+          apSum += apVal;
+          const apH = Math.max(0.15, Math.min(6.5, Math.abs(apVal) * 0.35));
+          const apMesh = new THREE.Mesh(
+            new THREE.BoxGeometry(0.65, apH, 0.65),
+            new THREE.MeshStandardMaterial({
+              color: apVal >= 0 ? 0x38bdf8 : 0xf43f5e,
+              emissive: apVal >= 0 ? 0x0284c7 : 0x9f1239,
+              emissiveIntensity: 0.35
+            })
+          );
+          apMesh.position.set(x, apVal >= 0 ? apH / 2 : -apH / 2, -1.5);
+          barGroup.add(apMesh);
+
+          // G.P. bar at z = +1.5
+          const gpVal = pA * Math.pow(pR, i);
+          gpSum += gpVal;
+          const gpH = Math.max(0.12, Math.min(6.5, Math.abs(gpVal) * 0.35));
+          const gpMesh = new THREE.Mesh(
+            new THREE.BoxGeometry(0.65, gpH, 0.65),
+            new THREE.MeshStandardMaterial({
+              color: gpVal >= 0 ? 0x34d399 : 0xfbbf24,
+              emissive: gpVal >= 0 ? 0x059669 : 0xb45309,
+              emissiveIntensity: 0.35
+            })
+          );
+          gpMesh.position.set(x, gpVal >= 0 ? gpH / 2 : -gpH / 2, 1.5);
+          barGroup.add(gpMesh);
+        }
+
+        document.getElementById("v3d-a").textContent = fmtNum(pA);
+        document.getElementById("v3d-d").textContent = fmtNum(pD);
+        document.getElementById("v3d-r").textContent = pR.toFixed(2);
+        document.getElementById("out-ap-sum").textContent = apSum.toFixed(2);
+        document.getElementById("out-gp-sum").textContent = gpSum.toFixed(2);
+        const infEl = document.getElementById("out-gp-inf");
+        if (Math.abs(pR) < 1) {
+          infEl.textContent = (pA / (1 - pR)).toFixed(2);
+          infEl.className = "font-mono-math font-bold text-emerald-300";
+        } else {
+          infEl.textContent = "Diverges";
+          infEl.className = "font-mono-math font-bold text-amber-300";
+        }
+      }
+
+      // Orbit drag
+      let dragging = false, prevX = 0, prevY = 0;
+      canvas.addEventListener("pointerdown", (e) => {
+        dragging = true; prevX = e.clientX; prevY = e.clientY;
+        canvas.setPointerCapture(e.pointerId);
+      });
+      canvas.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        camTheta -= (e.clientX - prevX) * 0.008;
+        camPhi = Math.max(0.35, Math.min(1.45, camPhi - (e.clientY - prevY) * 0.008));
+        prevX = e.clientX; prevY = e.clientY;
+        updateCamera();
+      });
+      canvas.addEventListener("pointerup", () => { dragging = false; });
+      canvas.addEventListener("pointercancel", () => { dragging = false; });
+
+      const slA = document.getElementById("sl3d-a");
+      const slD = document.getElementById("sl3d-d");
+      const slR = document.getElementById("sl3d-r");
+
+      [slA, slD, slR].forEach((sl) => {
+        if (!sl) return;
+        sl.addEventListener("input", () => {
+          pA = parseFloat(slA.value);
+          pD = parseFloat(slD.value);
+          pR = parseFloat(slR.value);
+          rebuildBars();
+        });
+      });
+
+      document.querySelectorAll(".mode-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const mode = btn.getAttribute("data-mode");
+          if (mode === "grow") { pA = 2; pD = 1; pR = 1.4; }
+          else if (mode === "converge") { pA = 4; pD = 0.5; pR = 0.6; }
+          else { pA = 4; pD = 0.5; pR = -0.65; }
+          if (slA) slA.value = String(pA);
+          if (slD) slD.value = String(pD);
+          if (slR) slR.value = String(pR);
+          document.querySelectorAll(".mode-btn").forEach((b) => {
+            b.className = b === btn
+              ? "mode-btn rounded-lg bg-sky-500 px-2.5 py-1.5 text-xs font-semibold text-white transition"
+              : "mode-btn rounded-lg bg-slate-800 px-2.5 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition";
+          });
+          rebuildBars();
+        });
+      });
+
+      const resetViewBtn = document.getElementById("reset-3d-view");
+      if (resetViewBtn) {
+        resetViewBtn.addEventListener("click", () => {
+          camTheta = 0.55; camPhi = 1.05;
+          updateCamera();
+        });
+      }
+
+      rebuildBars();
+
+      function animate() {
+        requestAnimationFrame(animate);
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    // ==========================================
+    // 4. BOOTSTRAP
+    // ==========================================
+    window.addEventListener("DOMContentLoaded", () => {
+      renderFormulas();
+      updateLab();
+      init3DSeq();
+
+      const apBtn = document.getElementById("lab-ap-btn");
+      const gpBtn = document.getElementById("lab-gp-btn");
+      const stepLabel = document.getElementById("lab-step-label");
+      const stepInput = document.getElementById("lab-step");
+
+      if (apBtn && gpBtn) {
+        apBtn.addEventListener("click", () => {
+          labType = "ap";
+          apBtn.className = "rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-semibold text-white transition";
+          gpBtn.className = "rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition";
+          if (stepLabel) stepLabel.textContent = "Common Difference (d)";
+          if (stepInput && parseFloat(stepInput.value) === 0.5) stepInput.value = "4";
+          updateLab();
+        });
+        gpBtn.addEventListener("click", () => {
+          labType = "gp";
+          gpBtn.className = "rounded-lg bg-emerald-500 px-3 py-1.5 text-xs font-semibold text-white transition";
+          apBtn.className = "rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition";
+          if (stepLabel) stepLabel.textContent = "Common Ratio (r)";
+          if (stepInput && parseFloat(stepInput.value) === 4) stepInput.value = "0.5";
+          updateLab();
+        });
+      }
+
+      ["lab-a", "lab-step", "lab-n"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener("input", updateLab);
+          el.addEventListener("change", updateLab);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
