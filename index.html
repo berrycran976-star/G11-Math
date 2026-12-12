@@ -47,7 +47,7 @@
     }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-sky-500/30 selection:text-sky-200">
+<body class="min-h-screen flex flex-col antialiased selection:bg-sky-500/30 selection:text-sky-200">
   <!-- Header -->
   <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-md">
     <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
@@ -78,7 +78,7 @@
     </div>
   </header>
 
-  <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 space-y-6">
+  <main class="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 space-y-6">
     <!-- 3D Curriculum Constellation -->
     <section id="constellation-section" class="glass-card relative overflow-hidden rounded-2xl p-4 sm:p-5">
       <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -88,7 +88,7 @@
             3D Curriculum Knowledge Graph (သင်ရိုးချိတ်ဆက်မှု 3D မြေပုံ)
           </h2>
           <p class="text-xs text-slate-400">
-            Mouse ဖြင့် လှည့်ကြည့်နိုင်ပြီး Node (အခန်း) တစ်ခုခုကို နှိပ်၍ Conceptual Preview ကြည့်နိုင်ပါသည်။
+            Mouse ဖြင့် လှည့်ကြည့်နိုင်ပြီး Node (အခန်း) တစ်ခုခုကို နှိပ်၍ Conceptual Preview ကြည့်ခြင်း သို့မဟုတ် တိုက်ရိုက်ဖွင့်ခြင်း ပြုလုပ်နိုင်ပါသည်။
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2 text-[11px]">
@@ -130,6 +130,17 @@
     <section id="chapters-grid" class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"></section>
   </main>
 
+  <!-- Footer -->
+  <footer class="mt-8 border-t border-slate-800/80 bg-slate-950/60 py-8 px-4 text-center">
+    <p class="text-sm text-slate-400">
+      © 2026 Created by
+      <strong class="text-sky-400">Cranberry</strong>
+    </p>
+    <span class="mt-2 inline-block rounded-full border border-sky-500/30 bg-sky-500/10 px-3 py-1 text-xs font-semibold text-sky-300">
+      Grade-11 Mathematics Interactive Notes · Version 1.0.0
+    </span>
+  </footer>
+
   <!-- Chapter Detail Modal -->
   <div id="chapter-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm">
     <div class="glass-card custom-scrollbar relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl p-5 sm:p-6 shadow-2xl">
@@ -148,6 +159,7 @@
     const CHAPTERS = [
       {
         id: 1,
+        file: "chapter1.html",
         title: "The Remainder Theorem and the Factor Theorem",
         mmTitle: "အကြွင်းသီအိုရမ် နှင့် ဆခွဲကိန်းသီအိုရမ်",
         strand: "Algebra",
@@ -172,6 +184,7 @@
       },
       {
         id: 2,
+        file: "chapter2.html",
         title: "The Binomial Theorem",
         mmTitle: "ဒွိပဒသီအိုရမ် (Binomial Expansion)",
         strand: "Algebra",
@@ -194,6 +207,7 @@
       },
       {
         id: 3,
+        file: "chapter3.html",
         title: "Elementary Functions and Transformations",
         mmTitle: "အခြေခံဖန်ရှင်များ နှင့် ပုံစံပြောင်းလဲခြင်းများ",
         strand: "Functions & Calculus",
@@ -216,6 +230,7 @@
       },
       {
         id: 4,
+        file: "chapter4.html",
         title: "Sequences and Series",
         mmTitle: "ကိန်းစဉ် နှင့် ကိန်းတန်းများ (A.P., G.P., Infinite)",
         strand: "Algebra",
@@ -242,6 +257,7 @@
       },
       {
         id: 5,
+        file: "chapter5.html",
         title: "Matrices",
         mmTitle: "မက်ထရစ်များ နှင့် ပြောင်းပြန်မက်ထရစ်",
         strand: "Algebra",
@@ -266,6 +282,7 @@
       },
       {
         id: 6,
+        file: "chapter6.html",
         title: "Statistics",
         mmTitle: "စာရင်းအင်းပညာ (Variation, Ogive & Correlation)",
         strand: "Statistics",
@@ -290,6 +307,7 @@
       },
       {
         id: 7,
+        file: "chapter7.html",
         title: "Circles",
         mmTitle: "စက်ဝိုင်း နှင့် ဝန်းထိမျဉ်း ဂုဏ်သတ္တိများ",
         strand: "Geometry & Vectors",
@@ -301,7 +319,7 @@
           "7.1 Properties of Tangents & Common Tangents (Thm 7.1–7.8)",
           "7.2 Concyclic Points (Thm 7.9–7.13)"
         ],
-        exercises: "Ex 7.1 (22), Ex 7.2 (12) (PDF p. 214 ဝါးနေသည်)",
+        exercises: "Ex 7.1 (22), Ex 7.2 (12)",
         summary: "စက်ဝိုင်းဝန်းထိမျဉ်း (Tangent) နှင့် အချင်းဝက် ထောင့်မှန်ကျခြင်း၊ Alternate Segment Theorem၊ Tangent-Secant ဂုဏ်သတ္တိများနှင့် အမှတ် ၄ မှတ် တစ်စက်ဝိုင်းတည်းကျခြင်း (Concyclic) သီအိုရီများ ဖြစ်သည်။",
         plannedVisuals: [
           "3D Cone-to-Circle / Tangent Plane Geometry View",
@@ -312,6 +330,7 @@
       },
       {
         id: 8,
+        file: "chapter8.html",
         title: "Areas of Similar Triangles",
         mmTitle: "သဏ္ဌာန်တူတြိဂံများ၏ ဧရိယာအချိုး",
         strand: "Geometry & Vectors",
@@ -333,6 +352,7 @@
       },
       {
         id: 9,
+        file: "chapter9.html",
         title: "Introduction to Vectors",
         mmTitle: "ဗက်တာများ မိတ်ဆက် နှင့် 2D ဗက်တာ",
         strand: "Geometry & Vectors",
@@ -357,6 +377,7 @@
       },
       {
         id: 10,
+        file: "chapter10.html",
         title: "Trigonometry",
         mmTitle: "ထရီဂိုနိုမေတြီ (Identities, Triangles & Bearings)",
         strand: "Trigonometry",
@@ -382,6 +403,7 @@
       },
       {
         id: 11,
+        file: "chapter11.html",
         title: "Methods of Differentiation",
         mmTitle: "ဒစ်ဖရန်ရှေးရှင်း နည်းလမ်းများ (Limits & Derivatives)",
         strand: "Functions & Calculus",
@@ -445,32 +467,6 @@
       }, 2400);
     }
 
-    function copyText(text) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => {
-          showToast("Prompt ကို Copy ကူးပြီးပါပြီ — Chat တွင် Paste ချ၍ တောင်းဆိုနိုင်ပါသည်။");
-        }).catch(() => fallbackCopy(text));
-      } else {
-        fallbackCopy(text);
-      }
-    }
-
-    function fallbackCopy(text) {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand("copy");
-        showToast("Prompt ကို Copy ကူးပြီးပါပြီ — Chat တွင် Paste ချ၍ တောင်းဆိုနိုင်ပါသည်။");
-      } catch (e) {
-        showToast("Copy မရပါ — ကိုယ်တိုင် ရွေးချယ်ကူးယူပါ။");
-      }
-      document.body.removeChild(ta);
-    }
-
     function renderGrid() {
       const q = searchQuery.trim().toLowerCase();
       const filtered = CHAPTERS.filter(ch => {
@@ -482,7 +478,8 @@
           ch.mmTitle.toLowerCase().includes(q) ||
           ch.summary.toLowerCase().includes(q) ||
           ch.sections.some(s => s.toLowerCase().includes(q)) ||
-          (`chapter ${ch.id}`).includes(q)
+          (`chapter ${ch.id}`).includes(q) ||
+          ch.file.toLowerCase().includes(q)
         );
       });
 
@@ -514,18 +511,32 @@
               <p class="mt-2.5 text-xs leading-relaxed text-slate-300 line-clamp-3">${ch.summary}</p>
             </div>
 
-            <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
-              <span>Book p. ${ch.bookPages} • PDF p. ${ch.pdfPages}</span>
-              <span class="font-semibold text-sky-400">ကြည့်ရှုရန် →</span>
+            <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2 text-[11px] text-slate-400">
+              <span>Book p. ${ch.bookPages}</span>
+              <div class="flex items-center gap-2">
+                <button type="button" data-preview-id="${ch.id}" class="rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1 font-medium text-slate-300 hover:bg-slate-700 hover:text-white transition">
+                  Preview
+                </button>
+                <a href="${ch.file}" class="open-chapter-link inline-flex items-center gap-1 rounded-lg px-3 py-1 font-semibold text-white transition hover:opacity-90" style="background:${ch.color}; color:#0b1120;">
+                  <span>ဖွင့်ရန် →</span>
+                </a>
+              </div>
             </div>
           </article>
         `;
       }).join("");
 
       gridEl.querySelectorAll("article[data-ch-id]").forEach(card => {
-        card.addEventListener("click", () => {
+        card.addEventListener("click", (e) => {
+          if (e.target.closest(".open-chapter-link")) return;
           const id = Number(card.getAttribute("data-ch-id"));
           openModal(id);
+        });
+      });
+
+      gridEl.querySelectorAll(".open-chapter-link").forEach(link => {
+        link.addEventListener("click", (e) => {
+          e.stopPropagation();
         });
       });
     }
@@ -534,7 +545,6 @@
       const ch = CHAPTERS.find(c => c.id === id);
       if (!ch) return;
       const isStudied = studiedSet.has(ch.id);
-      const promptText = `Chapter ${ch.id} (${ch.title}) အတွက် conceptual note article ကို 3D နှင့် diagram များပါဝင်အောင် ဖိုင်ထုတ်ပေးပါ။`;
 
       modalContentEl.innerHTML = `
         <div class="pr-8">
@@ -562,21 +572,22 @@
           </div>
 
           <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
-            <h4 class="mb-2 text-xs font-bold uppercase tracking-wider text-indigo-300">ပါဝင်မည့် 3D &amp; Diagram များ</h4>
+            <h4 class="mb-2 text-xs font-bold uppercase tracking-wider text-indigo-300">ပါဝင်သော 3D &amp; Diagram များ</h4>
             <ul class="space-y-2 text-xs text-slate-200">
               ${ch.plannedVisuals.map(v => `<li class="flex items-start gap-2"><span class="text-indigo-400">◆</span><span>${v}</span></li>`).join("")}
             </ul>
           </div>
         </div>
 
-        <div class="mt-5 rounded-xl border border-sky-500/30 bg-sky-500/10 p-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span class="text-xs font-bold text-sky-300">ဤအခန်းအတွက် Conceptual Article ဖိုင်ထုတ်ရန်</span>
-            <button id="modal-copy-btn" type="button" class="rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sky-400 transition">
-              Prompt Copy ကူးရန်
-            </button>
+        <div class="mt-5 rounded-xl border border-sky-500/30 bg-sky-500/10 p-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-bold text-sky-300">Conceptual Article &amp; Interactive Lab</p>
+            <p class="text-[11px] text-slate-400 mt-0.5 font-mono">${ch.file}</p>
           </div>
-          <p class="rounded-lg bg-slate-950/70 p-2.5 text-xs text-slate-200 font-mono select-all">${promptText}</p>
+          <a href="${ch.file}" class="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold shadow-lg transition hover:opacity-90" style="background:${ch.color}; color:#0b1120;">
+            <span>Chapter ${ch.id} ကို ဖွင့်လှစ်လေ့လာရန်</span>
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+          </a>
         </div>
 
         <div class="mt-5 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-800">
@@ -589,11 +600,15 @@
         </div>
       `;
 
-      document.getElementById("modal-copy-btn").addEventListener("click", () => copyText(promptText));
       document.getElementById("modal-done-btn").addEventListener("click", closeModal);
       document.getElementById("modal-toggle-studied").addEventListener("click", () => {
-        if (studiedSet.has(ch.id)) studiedSet.delete(ch.id);
-        else studiedSet.add(ch.id);
+        if (studiedSet.has(ch.id)) {
+          studiedSet.delete(ch.id);
+          showToast(`Chapter ${ch.id} ကို မှတ်သားမှု ဖယ်ရှားလိုက်ပါပြီ`);
+        } else {
+          studiedSet.add(ch.id);
+          showToast(`Chapter ${ch.id} ကို လေ့လာပြီးအဖြစ် မှတ်သားလိုက်ပါပြီ`);
+        }
         saveStudied();
         renderGrid();
         openModal(ch.id);
@@ -830,15 +845,5 @@
     renderGrid();
     window.addEventListener("load", init3DConstellation);
   </script>
-</body>  
-  <footer class="text-center py-8 px-4 mt-6 border-t border-slate-200">
-        <p class="text-sm text-slate-500">
-            © 2026 Created by
-            <strong class="text-blue-700">Cranberry</strong>
-        </p>
-        <span class="inline-block mt-2 px-3 py-1 rounded-full
-                     bg-blue-100 text-blue-700 text-xs font-semibold">
-            Grade-12 Mathematics Interactive Notes · Version 1.0.0
-        </span>
-</footer>
+</body>
 </html>
