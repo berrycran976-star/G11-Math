@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 1: The Remainder Theorem &amp; Factor Theorem — Grade 11 Maths</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans Myanmar', system-ui, -apple-system, sans-serif;
+      background-color: #0b1120;
+      color: #e2e8f0;
+    }
+    .font-mono-math {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .formula-card {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.65));
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .formula-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.5);
+      box-shadow: 0 10px 24px -8px rgba(14, 165, 233, 0.2);
+    }
+    #poly-3d-canvas {
+      cursor: grab;
+      touch-action: none;
+    }
+    #poly-3d-canvas:active {
+      cursor: grabbing;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-sky-500/30 selection:text-sky-200">
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 text-sm font-extrabold text-white shadow-lg shadow-sky-500/20">
+          Ch 1
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="rounded-md border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 text-[11px] font-semibold text-sky-300">Algebra • Book pp. 1–25</span>
+            <span class="text-[11px] text-slate-400">PDF pp. 4–28</span>
+          </div>
+          <h1 class="mt-0.5 text-sm font-bold tracking-tight text-white sm:text-base">
+            The Remainder Theorem &amp; The Factor Theorem
+          </h1>
+        </div>
+      </div>
+
+      <nav class="flex flex-wrap items-center gap-1.5 text-xs">
+        <a href="#concepts-sec" class="rounded-lg bg-slate-800/90 px-2.5 py-1.5 font-medium text-slate-200 hover:bg-sky-500/20 hover:text-sky-300 transition">၁။ Concepts</a>
+        <a href="#visual-3d-sec" class="rounded-lg bg-slate-800/90 px-2.5 py-1.5 font-medium text-slate-200 hover:bg-sky-500/20 hover:text-sky-300 transition">၂။ 3D Explorer</a>
+        <a href="#synthetic-sec" class="rounded-lg bg-slate-800/90 px-2.5 py-1.5 font-medium text-slate-200 hover:bg-sky-500/20 hover:text-sky-300 transition">၃။ Synthetic Lab</a>
+        <a href="#formulas-sec" class="rounded-lg bg-sky-500/20 border border-sky-500/40 px-2.5 py-1.5 font-semibold text-sky-300 hover:bg-sky-500/30 transition">၄။ Formulas</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl space-y-8 px-4 py-6 sm:px-6">
+    <!-- Hero Overview Banner -->
+    <section class="glass-card relative overflow-hidden rounded-2xl p-5 sm:p-7">
+      <div class="grid gap-6 lg:grid-cols-3 lg:items-center">
+        <div class="lg:col-span-2 space-y-3">
+          <p class="text-xs font-semibold uppercase tracking-wider text-sky-400">Grade 11 Mathematics — Conceptual Article</p>
+          <h2 class="text-xl font-extrabold text-white sm:text-2xl">
+            အကြွင်းသီအိုရမ် နှင့် ဆခွဲကိန်းသီအိုရမ် (Polynomials, Remainders &amp; Factors)
+          </h2>
+          <p class="text-sm leading-relaxed text-slate-300">
+            အခန်း (၁) သည် Degree မြင့်သော Polynomial များကို ခွဲခြမ်းစိတ်ဖြာရန် အခြေခံအကျဆုံး အခန်းဖြစ်သည်။ Long Division ဖြင့် အဆင့်ဆင့်စားနေစရာမလိုဘဲ <strong class="text-white">Synthetic Division</strong> ဖြင့် လျင်မြန်စွာ စားနည်း၊ မစားဘဲ အကြွင်းတန်ဖိုးကို တိုက်ရိုက်ရှာပေးသော <strong class="text-sky-300">Remainder Theorem</strong> နှင့် ဆခွဲကိန်း/အမြစ်များကို ရှာဖွေပေးသော <strong class="text-emerald-300">Factor &amp; Rational Root Theorems</strong> တို့၏ ဆက်စပ်မှုကို ဤဆောင်းပါးတွင် အပြည့်အစုံ လေ့လာနိုင်ပါသည်။
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1 text-xs">
+            <span class="rounded-full border border-slate-700 bg-slate-900/90 px-3 py-1 text-slate-300">1.1 Dividing Polynomials</span>
+            <span class="rounded-full border border-slate-700 bg-slate-900/90 px-3 py-1 text-slate-300">1.2 Synthetic Division</span>
+            <span class="rounded-full border border-slate-700 bg-slate-900/90 px-3 py-1 text-slate-300">1.3 Remainder Theorem</span>
+            <span class="rounded-full border border-slate-700 bg-slate-900/90 px-3 py-1 text-slate-300">1.4 Factor &amp; Rational Root</span>
+          </div>
+        </div>
+
+        <!-- SVG Concept Flow Diagram -->
+        <div class="rounded-xl border border-slate-800 bg-slate-950/90 p-4">
+          <p class="mb-2 text-center text-[11px] font-semibold uppercase tracking-wider text-slate-400">Core Concept Flow Diagram</p>
+          <svg viewBox="0 0 300 220" class="w-full h-auto" aria-label="Chapter 1 Concept Flow Diagram">
+            <defs>
+              <marker id="arrow-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+              </marker>
+              <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
+              </marker>
+            </defs>
+            <!-- Box 1 -->
+            <rect x="35" y="10" width="230" height="36" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
+            <text x="150" y="32" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="600">Polynomial f(x) ÷ (x - c)</text>
+
+            <line x1="150" y1="46" x2="150" y2="68" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arrow-sky)" />
+
+            <!-- Box 2 -->
+            <rect x="35" y="70" width="230" height="38" rx="8" fill="#0f172a" stroke="#818cf8" stroke-width="1.5" />
+            <text x="150" y="93" text-anchor="middle" fill="#c7d2fe" font-size="12" font-weight="600">Remainder Theorem: R = f(c)</text>
+
+            <!-- Split Arrows -->
+            <line x1="100" y1="108" x2="75" y2="140" stroke="#fbbf24" stroke-width="1.5" />
+            <line x1="200" y1="108" x2="225" y2="140" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrow-emerald)" />
+
+            <!-- Box 3 Left (R != 0) -->
+            <rect x="10" y="142" width="130" height="62" rx="8" fill="#1e1b18" stroke="#f59e0b" stroke-width="1.5" />
+            <text x="75" y="164" text-anchor="middle" fill="#fcd34d" font-size="11" font-weight="700">If R = f(c) ≠ 0</text>
+            <text x="75" y="182" text-anchor="middle" fill="#e2e8f0" font-size="10.5">(x - c) သည် ဆခွဲကိန်း</text>
+            <text x="75" y="196" text-anchor="middle" fill="#94a3b8" font-size="10">မဟုတ်ပါ (Not Factor)</text>
+
+            <!-- Box 3 Right (R == 0) -->
+            <rect x="160" y="142" width="130" height="62" rx="8" fill="#06281e" stroke="#34d399" stroke-width="1.5" />
+            <text x="225" y="164" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="700">If R = f(c) = 0</text>
+            <text x="225" y="182" text-anchor="middle" fill="#e2e8f0" font-size="10.5">(x - c) သည် Factor ဖြစ်</text>
+            <text x="225" y="196" text-anchor="middle" fill="#34d399" font-size="10">c သည် Root ဖြစ်သည်</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Conceptual Notes -->
+    <section id="concepts-sec" class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-bold text-white sm:text-xl flex items-center gap-2">
+          <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-sky-500/20 text-xs font-bold text-sky-300">၁</span>
+          အဓိကသဘောတရား ရှင်းလင်းချက်များ (Conceptual Notes)
+        </h2>
+      </div>
+
+      <div class="grid gap-4 md:grid-cols-2">
+        <!-- Concept 1.1 -->
+        <article class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md bg-sky-500/15 px-2.5 py-1 text-xs font-semibold text-sky-300">1.1 Dividing Polynomials</span>
+            <span class="text-xs text-slate-400">Book pp. 1–6</span>
+          </div>
+          <h3 class="text-base font-bold text-white">Polynomial စားခြင်း နှင့် Division Algorithm</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            ကိန်းဂဏန်းများကို စားသကဲ့သို့ပင် (17 = 5 × 3 + 2) Polynomial <em>f(x)</em> ကို <em>g(x)</em> ဖြင့် စားသောအခါ စားလဒ် (Quotient) <em>Q(x)</em> နှင့် အကြွင်း (Remainder) <em>R(x)</em> တို့ ထွက်ပေါ်လာသည်။
+          </p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs text-slate-300 space-y-1.5">
+            <p class="font-mono-math text-sky-300 font-semibold">f(x) = g(x) · Q(x) + R(x)</p>
+            <p>• <strong>အရေးကြီးသော စည်းကမ်း:</strong> အကြွင်း <em>R(x)</em> သည် 0 ဖြစ်ရမည် သို့မဟုတ် ၎င်း၏ Degree သည် စားကိန်း <em>g(x)</em> ၏ Degree ထက် ငယ်ရမည် (deg R(x) &lt; deg g(x))။</p>
+            <p>• Long Division တွက်ရာတွင် ပါဝါတစ်ခုခု ပျောက်နေပါက (ဥပမာ <em>x</em><sup>2</sup> မပါလျှင်) 0<em>x</em><sup>2</sup> ဟု နေရာဖြည့်ရေးရန် မမေ့ပါနှင့်။</p>
+          </div>
+        </article>
+
+        <!-- Concept 1.2 -->
+        <article class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md bg-indigo-500/15 px-2.5 py-1 text-xs font-semibold text-indigo-300">1.2 Synthetic Division</span>
+            <span class="text-xs text-slate-400">Book pp. 6–10</span>
+          </div>
+          <h3 class="text-base font-bold text-white">Synthetic Division (မြန်ဆန်သော စားနည်း)</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            စားကိန်းသည် <strong>Linear (<em>x</em> - <em>c</em>)</strong> ပုံစံဖြစ်နေပါက <em>x</em> များကို ချန်ထားခဲ့ပြီး မြှောက်ဖော်ကိန်း (Coefficients) များသီးသန့်ဖြင့် တွက်ချက်နိုင်သည်။
+          </p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs text-slate-300 space-y-1.5">
+            <p>• <strong>အဘယ်ကြောင့် +<em>c</em> ကို သုံးသနည်း?</strong> Long Division တွင် နှုတ်ခြင်း (Subtract) လုပ်ရသော်လည်း <em>x</em> - <em>c</em> မှ <em>c</em> ကို လက္ခဏာပြောင်းယူခြင်းဖြင့် အပေါင်း (Add) အဖြစ် လွယ်ကူစွာ ပြောင်းလဲတွက်နိုင်သည်။</p>
+            <p>• <strong>(<em>ax</em> - <em>b</em>) ဖြင့် စားလျှင်:</strong> <em>c</em> = <em>b/a</em> ဖြင့် Synthetic Division တွက်ပြီးနောက် ရလာသော Quotient <em>Q(x)</em> ကို <em>a</em> ဖြင့် ပြန်စားပေးရမည် (Remainder <em>R</em> ကိုမူ မစားရ)။</p>
+          </div>
+        </article>
+
+        <!-- Concept 1.3 -->
+        <article class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md bg-amber-500/15 px-2.5 py-1 text-xs font-semibold text-amber-300">1.3 The Remainder Theorem</span>
+            <span class="text-xs text-slate-400">Book pp. 10–14</span>
+          </div>
+          <h3 class="text-base font-bold text-white">မစားဘဲ အကြွင်းရှာနည်း (Thm 1.1 &amp; 1.2)</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            စားလဒ် <em>Q(x)</em> ကို မလိုအပ်ဘဲ <strong>အကြွင်း <em>R</em> တစ်ခုတည်း</strong> ကိုသာ သိလိုပါက Division Algorithm ထဲတွင် စားကိန်းကို 0 ဖြစ်စေမည့် <em>x</em> တန်ဖိုးကို အစားသွင်းလိုက်ရုံသာ ဖြစ်သည်။
+          </p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs text-slate-300 space-y-1.5">
+            <p class="font-mono-math text-amber-300">f(x) = (x - c)·Q(x) + R  ⇒  f(c) = (c - c)·Q(c) + R = R</p>
+            <p>• (<em>x</em> - <em>c</em>) ဖြင့် စားလျှင် <em>x</em> = <em>c</em> ထည့်ပါ: <strong><em>R</em> = <em>f(c)</em></strong> (Thm 1.1)</p>
+            <p>• (<em>ax</em> - <em>b</em>) ဖြင့် စားလျှင် <em>ax</em> - <em>b</em> = 0 ⇒ <em>x</em> = <em>b/a</em> ထည့်ပါ: <strong><em>R</em> = <em>f</em>(<em>b/a</em>)</strong> (Thm 1.2)</p>
+          </div>
+        </article>
+
+        <!-- Concept 1.4 -->
+        <article class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md bg-emerald-500/15 px-2.5 py-1 text-xs font-semibold text-emerald-300">1.4 Factor &amp; Rational Root</span>
+            <span class="text-xs text-slate-400">Book pp. 14–25</span>
+          </div>
+          <h3 class="text-base font-bold text-white">ဆခွဲကိန်းသီအိုရမ် နှင့် Rational Root (Thm 1.3–1.5)</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            အကြွင်း <em>R</em> = 0 ဖြစ်ခြင်းသည် အတိအကျ ပြတ်အောင် စားနိုင်ခြင်း (Divisible) ဖြစ်သောကြောင့် (<em>x</em> - <em>c</em>) သည် <em>f(x)</em> ၏ ဆခွဲကိန်း (Factor) ဖြစ်လာသည်။
+          </p>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs text-slate-300 space-y-1.5">
+            <p>• <strong>Factor Theorem:</strong> (<em>x</em> - <em>c</em>) သည် <em>f(x)</em> ၏ Factor ဖြစ်ရန် <em>f(c)</em> = 0 ဖြစ်ရမည် (အပြန်အလှန်မှန်သည်)။</p>
+            <p>• <strong>Rational Root Theorem (Thm 1.5):</strong> မည်သည့် <em>c</em> ကို စမ်းထည့်ရမည်ကို မှန်းဆရန် <em>p/q</em> ပုံစံဖြင့် ရှာသည် (<em>p</em> = ကိန်းသေ <em>a</em><sub>0</sub> ၏ ဆခွဲကိန်းများ၊ <em>q</em> = အမြင့်ဆုံးပါဝါမြှောက်ဖော်ကိန်း <em>a</em><sub>n</sub> ၏ ဆခွဲကိန်းများ)။</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 2: Focused 3D Visual Explorer -->
+    <section id="visual-3d-sec" class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-white sm:text-xl flex items-center gap-2">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-sky-500/20 text-xs font-bold text-sky-300">၂</span>
+            3D Polynomial Remainder &amp; Factor Slicer
+          </h2>
+          <p class="mt-1 text-xs sm:text-sm text-slate-400">
+            <em>x</em> = <em>c</em> ဒေါင်လိုက်ပြင်ညီ (Slicing Plane) ကို ရွှေ့ကြည့်ပါ။ ပြင်ညီနှင့် မျဉ်းကွေး ဖြတ်မှတ်၏ အမြင့်သည် <strong>Remainder <em>R</em> = <em>f(c)</em></strong> ဖြစ်ပြီး၊ အမြင့် 0 (x-axis) နှင့် ထိသောအခါ <strong class="text-emerald-300">Factor (<em>R</em> = 0)</strong> ဖြစ်ကြောင်း 3D ဖြင့် မြင်နိုင်ပါသည်။
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-1.5" id="poly-presets">
+          <button type="button" data-preset="0" class="preset-btn rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-semibold text-white transition">f₁(x) = x³ - 6x² + 11x - 6</button>
+          <button type="button" data-preset="1" class="preset-btn rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">f₂(x) = x³ - 2x² - 5x + 6</button>
+          <button type="button" data-preset="2" class="preset-btn rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">f₃(x) = 2x³ - 3x² - 8x - 3</button>
+        </div>
+      </div>
+
+      <div class="grid gap-4 lg:grid-cols-4">
+        <div class="relative lg:col-span-3 h-72 sm:h-80 overflow-hidden rounded-xl border border-slate-800 bg-slate-950">
+          <canvas id="poly-3d-canvas" class="h-full w-full block"></canvas>
+          <div class="pointer-events-none absolute left-3 top-3 rounded-lg border border-slate-800 bg-slate-900/90 px-3 py-1.5 text-xs text-slate-300">
+            Mouse ဖြင့် လှည့်ကြည့်နိုင်သည်
+          </div>
+          <button id="reset-3d-view" type="button" class="absolute bottom-3 right-3 rounded-lg border border-slate-700 bg-slate-900/90 px-2.5 py-1 text-[11px] font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">
+            View ပြန်ချိန်ရန်
+          </button>
+        </div>
+
+        <!-- Live Readout & Controls -->
+        <div class="flex flex-col justify-between rounded-xl border border-slate-800 bg-slate-950/90 p-4 space-y-4">
+          <div class="space-y-3">
+            <div>
+              <div class="flex items-center justify-between text-xs">
+                <label for="c-slider" class="font-semibold text-slate-300">စားကိန်း (x - c) ၏ c တန်ဖိုး</label>
+                <span id="c-val-badge" class="font-mono-math rounded bg-sky-500/20 px-2 py-0.5 font-bold text-sky-300">c = 1.0</span>
+              </div>
+              <input id="c-slider" type="range" min="-3" max="4" step="0.25" value="1" class="mt-2 w-full accent-sky-400 cursor-pointer" />
+              <div class="mt-1 flex justify-between text-[10px] text-slate-500 font-mono-math">
+                <span>-3</span><span>0</span><span>4</span>
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-3 space-y-2">
+              <div class="text-[11px] text-slate-400">လက်ရှိ စားကိန်း (Divisor)</div>
+              <div id="divisor-display" class="font-mono-math text-sm font-bold text-white">(x - 1.00)</div>
+
+              <div class="border-t border-slate-800 pt-2 text-[11px] text-slate-400">အကြွင်း Remainder R = f(c)</div>
+              <div id="remainder-display" class="font-mono-math text-lg font-extrabold text-emerald-400">0.00</div>
+
+              <div id="factor-status" class="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1.5 text-xs font-semibold text-emerald-300">
+                ✓ R = 0 ဖြစ်သဖြင့် Factor ဖြစ်သည်!
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <p class="text-[11px] font-semibold text-slate-400">အမြန်စမ်းသပ်ရန် Roots များ:</p>
+            <div id="quick-roots" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Synthetic Division Diagram -->
+    <section id="synthetic-sec" class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-white sm:text-xl flex items-center gap-2">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-500/20 text-xs font-bold text-indigo-300">၃</span>
+            Interactive Synthetic Division Diagram
+          </h2>
+          <p class="mt-1 text-xs sm:text-sm text-slate-400">
+            Cubic Polynomial (<em>ax</em><sup>3</sup> + <em>bx</em><sup>2</sup> + <em>dx</em> + <em>e</em>) ကို (<em>x</em> - <em>c</em>) ဖြင့် စားသည့် ဇယားကွက်အဆင့်ဆင့်ကို ကိုယ်တိုင်ကိန်းဂဏန်းပြောင်း၍ စစ်ဆေးကြည့်ပါ။
+          </p>
+        </div>
+      </div>
+
+      <!-- Inputs -->
+      <div class="grid grid-cols-2 gap-3 sm:grid-cols-5">
+        <label class="rounded-xl border border-slate-800 bg-slate-950/80 p-2.5 text-xs">
+          <span class="block text-slate-400 mb-1">x³ coefficient (a)</span>
+          <input id="syn-a" type="number" value="2" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 font-mono-math text-sm text-white focus:border-sky-500 focus:outline-none" />
+        </label>
+        <label class="rounded-xl border border-slate-800 bg-slate-950/80 p-2.5 text-xs">
+          <span class="block text-slate-400 mb-1">x² coefficient (b)</span>
+          <input id="syn-b" type="number" value="-3" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 font-mono-math text-sm text-white focus:border-sky-500 focus:outline-none" />
+        </label>
+        <label class="rounded-xl border border-slate-800 bg-slate-950/80 p-2.5 text-xs">
+          <span class="block text-slate-400 mb-1">x coefficient (d)</span>
+          <input id="syn-d" type="number" value="-5" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 font-mono-math text-sm text-white focus:border-sky-500 focus:outline-none" />
+        </label>
+        <label class="rounded-xl border border-slate-800 bg-slate-950/80 p-2.5 text-xs">
+          <span class="block text-slate-400 mb-1">Constant (e)</span>
+          <input id="syn-e" type="number" value="6" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 font-mono-math text-sm text-white focus:border-sky-500 focus:outline-none" />
+        </label>
+        <label class="col-span-2 sm:col-span-1 rounded-xl border border-sky-500/40 bg-sky-500/10 p-2.5 text-xs">
+          <span class="block font-semibold text-sky-300 mb-1">Divisor c in (x - c)</span>
+          <input id="syn-c" type="number" value="2" class="w-full rounded-lg border border-sky-500/40 bg-slate-900 px-2.5 py-1.5 font-mono-math text-sm font-bold text-sky-300 focus:border-sky-400 focus:outline-none" />
+        </label>
+      </div>
+
+      <!-- Tableau Diagram -->
+      <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/90 p-4">
+        <div id="synthetic-tableau" class="min-w-[420px] space-y-3"></div>
+      </div>
+
+      <div id="synthetic-summary" class="rounded-xl border border-slate-800 bg-slate-900/70 p-3.5 text-sm text-slate-200"></div>
+    </section>
+
+    <!-- Section 4: Complete Formula Collection -->
+    <section id="formulas-sec" class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-bold text-white sm:text-xl flex items-center gap-2">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500/20 text-xs font-bold text-emerald-300">၄</span>
+            အခန်း (၁) Formula အစုအဝေး (Formula Collection)
+          </h2>
+          <p class="mt-1 text-xs sm:text-sm text-slate-400">
+            စာမေးပွဲနှင့် လေ့ကျင့်ခန်း (Ex 1.1 &amp; 1.2) များတွင် မရှိမဖြစ် အသုံးပြုရမည့် Formula များကို စုစည်းပေးထားပါသည်။
+          </p>
+        </div>
+      </div>
+
+      <div id="formula-grid" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-xl border border-emerald-500/40 bg-slate-900/95 px-4 py-2 text-xs font-medium text-emerald-300 opacity-0 shadow-xl transition-all duration-300"></div>
+
+  <script>
+    // ==========================================
+    // 1. FORMULA COLLECTION DATA & RENDERING
+    // ==========================================
+    const FORMULAS = [
+      {
+        tag: "1.1 Division Algorithm",
+        title: "Polynomial စားခြင်း အခြေခံညီမျှခြင်း",
+        formula: "f(x) = g(x) · Q(x) + R(x)",
+        note: "R(x) = 0 သို့မဟုတ် deg R(x) < deg g(x) ဖြစ်ရမည်။",
+        copyText: "f(x) = g(x) * Q(x) + R(x), where R(x) = 0 or deg R(x) < deg g(x)"
+      },
+      {
+        tag: "1.3 Theorem 1.1",
+        title: "Remainder Theorem (x - c)",
+        formula: "R = f(c)",
+        note: "f(x) ကို (x - c) ဖြင့် စားလျှင် အကြွင်း R သည် f(c) ဖြစ်သည်။ (x + c) ဆိုလျှင် f(-c) ဖြစ်သည်။",
+        copyText: "When f(x) is divided by (x - c), Remainder R = f(c)."
+      },
+      {
+        tag: "1.3 Theorem 1.2",
+        title: "Remainder Theorem (ax - b)",
+        formula: "R = f(b / a)   (a ≠ 0)",
+        note: "f(x) ကို (ax - b) ဖြင့် စားလျှင် x = b/a ကို အစားသွင်း၍ အကြွင်းရှာပါ။",
+        copyText: "When f(x) is divided by (ax - b), Remainder R = f(b/a)."
+      },
+      {
+        tag: "1.4 Theorem 1.3",
+        title: "Factor Theorem (x - c)",
+        formula: "(x - c) | f(x)  ⇔  f(c) = 0",
+        note: "(x - c) သည် f(x) ၏ ဆခွဲကိန်းဖြစ်လျှင် f(c) = 0 ဖြစ်ပြီး၊ f(c) = 0 ဖြစ်လျှင် (x - c) သည် ဆခွဲကိန်းဖြစ်သည်။",
+        copyText: "(x - c) is a factor of f(x) if and only if f(c) = 0."
+      },
+      {
+        tag: "1.4 Theorem 1.4",
+        title: "Factor Theorem (ax - b)",
+        formula: "(ax - b) | f(x)  ⇔  f(b / a) = 0",
+        note: "မြှောက်ဖော်ကိန်း a ပါသော Linear factor စစ်ဆေးရန် x = b/a ထည့်၍ 0 ဖြစ်မဖြစ် စစ်ပါ။",
+        copyText: "(ax - b) is a factor of f(x) if and only if f(b/a) = 0."
+      },
+      {
+        tag: "1.4 Theorem 1.5",
+        title: "Rational Root Theorem",
+        formula: "x = p / q  (p | a₀ , q | aₙ)",
+        note: "p သည် ကိန်းသေ a₀ ၏ ဆခွဲကိန်းဖြစ်ပြီး q သည် ဦးဆောင်မြှောက်ဖော်ကိန်း aₙ ၏ ဆခွဲကိန်းဖြစ်သည်။",
+        copyText: "Possible rational roots p/q: p divides constant term a0, q divides leading coefficient an."
+      },
+      {
+        tag: "Quadratic Divisor",
+        title: "(x - a)(x - b) ဖြင့် စားသောအခါ",
+        formula: "R(x) = px + q",
+        note: "စားကိန်းက Degree 2 ဖြစ်၍ အကြွင်းသည် Degree 1 (px + q) ဖြစ်မည်။ f(a)=pa+q နှင့် f(b)=pb+q ဖြင့် ရှာပါ။",
+        copyText: "When dividing by (x - a)(x - b), let R(x) = px + q and solve f(a) = pa + q, f(b) = pb + q."
+      },
+      {
+        tag: "Synthetic (ax - b)",
+        title: "(ax - b) ဖြင့် Synthetic စားခြင်း",
+        formula: "Q_actual(x) = Q_syn(x) / a",
+        note: "c = b/a ဖြင့် Synthetic Division တွက်ပြီးနောက် စားလဒ် Q(x) ကိုသာ a ဖြင့် ပြန်စားပေးရမည်။",
+        copyText: "Divide by (ax - b) using c = b/a, then divide quotient coefficients by a (do not divide R)."
+      },
+      {
+        tag: "Factoring Identities",
+        title: "မကြာခဏသုံးရသော ဆခွဲကိန်းပုံသေနည်းများ",
+        formula: "a³ ± b³ = (a ± b)(a² ∓ ab + b²)",
+        note: "Cubic/Quadratic များကို ဆခွဲကိန်းခွဲပြီးနောက် ထပ်မံခွဲထုတ်ရာတွင် အသုံးဝင်သည်။",
+        copyText: "a^3 + b^3 = (a + b)(a^2 - ab + b^2); a^3 - b^3 = (a - b)(a^2 + ab + b^2)"
+      }
+    ];
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0", "translate-y-4");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-4");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 2200);
+    }
+
+    function copyTextSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast("Formula ကို Copy ကူးပြီးပါပြီ!");
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Formula ကို Copy ကူးပြီးပါပြီ!");
+      } catch (err) {
+        showToast("Copy ကူး၍ မရပါ");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function renderFormulas() {
+      const grid = document.getElementById("formula-grid");
+      if (!grid) return;
+      grid.innerHTML = FORMULAS.map((f, idx) => `
+        <div class="formula-card flex flex-col justify-between rounded-2xl p-4 space-y-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-md bg-sky-500/15 px-2 py-0.5 text-[11px] font-semibold text-sky-300">${f.tag}</span>
+              <button type="button" data-copy-idx="${idx}" class="copy-formula-btn rounded-md border border-slate-700 bg-slate-900/80 px-2 py-0.5 text-[11px] text-slate-300 hover:border-sky-500/50 hover:text-white transition">
+                Copy
+              </button>
+            </div>
+            <h3 class="text-sm font-bold text-white">${f.title}</h3>
+            <div class="rounded-lg border border-slate-800 bg-slate-950/90 px-3 py-2 font-mono-math text-xs sm:text-sm font-semibold text-sky-300 overflow-x-auto">
+              ${f.formula}
+            </div>
+          </div>
+          <p class="text-xs leading-relaxed text-slate-400">${f.note}</p>
+        </div>
+      `).join("");
+
+      grid.querySelectorAll(".copy-formula-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.getAttribute("data-copy-idx"));
+          if (FORMULAS[i]) copyTextSafe(FORMULAS[i].copyText);
+        });
+      });
+    }
+
+    // ==========================================
+    // 2. INTERACTIVE SYNTHETIC DIVISION DIAGRAM
+    // ==========================================
+    function formatNum(n) {
+      if (!Number.isFinite(n)) return "0";
+      return Number.isInteger(n) ? String(n) : n.toFixed(2).replace(/\.?0+$/, "");
+    }
+
+    function formatPolyTerm(coef, power, isFirst) {
+      if (coef === 0) return "";
+      const absC = Math.abs(coef);
+      const sign = coef < 0 ? (isFirst ? "-" : " - ") : (isFirst ? "" : " + ");
+      const numPart = (absC === 1 && power > 0) ? "" : formatNum(absC);
+      const xPart = power === 0 ? "" : (power === 1 ? "x" : `x^${power}`);
+      return `${sign}${numPart}${xPart}`;
+    }
+
+    function updateSyntheticDivision() {
+      const a = parseFloat(document.getElementById("syn-a").value) || 0;
+      const b = parseFloat(document.getElementById("syn-b").value) || 0;
+      const d = parseFloat(document.getElementById("syn-d").value) || 0;
+      const e = parseFloat(document.getElementById("syn-e").value) || 0;
+      const c = parseFloat(document.getElementById("syn-c").value) || 0;
+
+      // Synthetic steps
+      const q2 = a;
+      const m1 = q2 * c;
+      const q1 = b + m1;
+      const m2 = q1 * c;
+      const q0 = d + m2;
+      const m3 = q0 * c;
+      const rem = e + m3;
+
+      const tableau = document.getElementById("synthetic-tableau");
+      if (tableau) {
+        tableau.innerHTML = `
+          <div class="grid grid-cols-5 items-center gap-2 text-center font-mono-math text-sm">
+            <div class="rounded-lg border border-sky-500/40 bg-sky-500/15 py-2 font-bold text-sky-300">c = ${formatNum(c)}</div>
+            <div class="py-2 font-semibold text-white">${formatNum(a)}</div>
+            <div class="py-2 font-semibold text-white">${formatNum(b)}</div>
+            <div class="py-2 font-semibold text-white">${formatNum(d)}</div>
+            <div class="py-2 font-semibold text-white">${formatNum(e)}</div>
+
+            <div class="text-xs text-slate-500 font-sans">× ${formatNum(c)} ↗</div>
+            <div class="py-1.5 text-slate-600">↓</div>
+            <div class="rounded bg-slate-900 py-1.5 text-amber-300">${formatNum(m1)}</div>
+            <div class="rounded bg-slate-900 py-1.5 text-amber-300">${formatNum(m2)}</div>
+            <div class="rounded bg-slate-900 py-1.5 text-amber-300">${formatNum(m3)}</div>
+
+            <div class="border-t border-slate-700 pt-2 text-xs text-slate-400 font-sans">ရလဒ် (+)</div>
+            <div class="border-t border-slate-700 pt-2 font-bold text-indigo-300">${formatNum(q2)} <span class="block text-[10px] text-slate-500">x²</span></div>
+            <div class="border-t border-slate-700 pt-2 font-bold text-indigo-300">${formatNum(q1)} <span class="block text-[10px] text-slate-500">x</span></div>
+            <div class="border-t border-slate-700 pt-2 font-bold text-indigo-300">${formatNum(q0)} <span class="block text-[10px] text-slate-500">const</span></div>
+            <div class="border-t border-slate-700 pt-2">
+              <span class="inline-block rounded-lg border ${Math.abs(rem) < 1e-9 ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-300' : 'border-amber-500/50 bg-amber-500/15 text-amber-300'} px-3 py-1 font-extrabold">
+                R = ${formatNum(rem)}
+              </span>
+            </div>
+          </div>
+        `;
+      }
+
+      // Build Quotient string
+      let qStr = "";
+      if (q2 !== 0) qStr += formatPolyTerm(q2, 2, qStr === "");
+      if (q1 !== 0) qStr += formatPolyTerm(q1, 1, qStr === "");
+      if (q0 !== 0) qStr += formatPolyTerm(q0, 0, qStr === "");
+      if (!qStr) qStr = "0";
+
+      const divisorStr = c >= 0 ? `(x - ${formatNum(c)})` : `(x + ${formatNum(Math.abs(c))})`;
+      const summary = document.getElementById("synthetic-summary");
+      if (summary) {
+        const isFactor = Math.abs(rem) < 1e-9;
+        summary.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-slate-400">စားလဒ် Quotient:</span>
+              <span class="font-mono-math font-bold text-indigo-300 ml-1">Q(x) = ${qStr}</span>
+              <span class="mx-2 text-slate-600">|</span>
+              <span class="text-slate-400">အကြွင်း:</span>
+              <span class="font-mono-math font-bold ${isFactor ? 'text-emerald-400' : 'text-amber-300'} ml-1">R = ${formatNum(rem)}</span>
+            </div>
+            <div class="text-xs font-semibold ${isFactor ? 'text-emerald-300' : 'text-slate-400'}">
+              ${isFactor ? `✓ ${divisorStr} သည် ဆခွဲကိန်း (Factor) ဖြစ်ပါသည်။` : `• ${divisorStr} သည် Factor မဟုတ်ပါ (R ≠ 0)။`}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // ==========================================
+    // 3. FOCUSED 3D POLYNOMIAL SLICER (THREE.JS)
+    // ==========================================
+    const POLY_PRESETS = [
+      {
+        name: "f₁(x) = x³ - 6x² + 11x - 6",
+        fn: (x) => x * x * x - 6 * x * x + 11 * x - 6,
+        roots: [1, 2, 3],
+        defaultC: 1
+      },
+      {
+        name: "f₂(x) = x³ - 2x² - 5x + 6",
+        fn: (x) => x * x * x - 2 * x * x - 5 * x + 6,
+        roots: [-2, 1, 3],
+        defaultC: 1
+      },
+      {
+        name: "f₃(x) = 2x³ - 3x² - 8x - 3",
+        fn: (x) => 2 * x * x * x - 3 * x * x - 8 * x - 3,
+        roots: [-1, -0.5, 3],
+        defaultC: 3
+      }
+    ];
+
+    let activePresetIdx = 0;
+    let currentC = 1;
+
+    function init3DVisualizer() {
+      const canvas = document.getElementById("poly-3d-canvas");
+      if (!canvas || typeof THREE === "undefined") return;
+
+      const parent = canvas.parentElement;
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+
+      let camTheta = 0.65;
+      let camPhi = 1.15;
+      let camRadius = 11.5;
+
+      function updateCamera() {
+        camera.position.x = camRadius * Math.sin(camPhi) * Math.sin(camTheta);
+        camera.position.y = camRadius * Math.cos(camPhi);
+        camera.position.z = camRadius * Math.sin(camPhi) * Math.cos(camTheta);
+        camera.lookAt(0.5, 0, 0);
+      }
+      updateCamera();
+
+      function resize() {
+        const w = parent.clientWidth || 600;
+        const h = parent.clientHeight || 320;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      // Lights
+      scene.add(new THREE.AmbientLight(0xffffff, 0.65));
+      const dirLight = new THREE.DirectionalLight(0x38bdf8, 0.9);
+      dirLight.position.set(6, 10, 8);
+      scene.add(dirLight);
+
+      // Grid on y=0 plane (x-z plane)
+      const grid = new THREE.GridHelper(12, 12, 0x334155, 0x1e293b);
+      scene.add(grid);
+
+      // X-axis & Y-axis lines
+      const xAxisGeo = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(-4.5, 0, 0),
+        new THREE.Vector3(5.0, 0, 0)
+      ]);
+      scene.add(new THREE.Line(xAxisGeo, new THREE.LineBasicMaterial({ color: 0x64748b })));
+
+      const yAxisGeo = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(0, -4.5, 0),
+        new THREE.Vector3(0, 4.5, 0)
+      ]);
+      scene.add(new THREE.Line(yAxisGeo, new THREE.LineBasicMaterial({ color: 0x64748b })));
+
+      // Curve mesh holder
+      let curveMesh = null;
+      const rootSpheres = [];
+
+      // Slicing plane at x = c
+      const planeGeo = new THREE.PlaneGeometry(4.5, 8);
+      const planeMat = new THREE.MeshBasicMaterial({
+        color: 0x38bdf8,
+        transparent: true,
+        opacity: 0.16,
+        side: THREE.DoubleSide
+      });
+      const slicePlane = new THREE.Mesh(planeGeo, planeMat);
+      slicePlane.rotation.y = Math.PI / 2;
+      scene.add(slicePlane);
+
+      // Intersection point sphere
+      const interGeo = new THREE.SphereGeometry(0.18, 24, 24);
+      const interMat = new THREE.MeshStandardMaterial({
+        color: 0x34d399,
+        emissive: 0x10b981,
+        emissiveIntensity: 0.6
+      });
+      const interSphere = new THREE.Mesh(interGeo, interMat);
+      scene.add(interSphere);
+
+      // Vertical drop line from (c, f(c), 0) to (c, 0, 0) showing remainder height
+      const dropGeo = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(0, 0, 0),
+        new THREE.Vector3(0, 0, 0)
+      ]);
+      const dropLine = new THREE.Line(
+        dropGeo,
+        new THREE.LineBasicMaterial({ color: 0xfbbf24 })
+      );
+      scene.add(dropLine);
+
+      function rebuildCurve() {
+        if (curveMesh) {
+          scene.remove(curveMesh);
+          curveMesh.geometry.dispose();
+        }
+        rootSpheres.forEach((s) => scene.remove(s));
+        rootSpheres.length = 0;
+
+        const preset = POLY_PRESETS[activePresetIdx];
+        const pts = [];
+        for (let x = -2.8; x <= 4.0; x += 0.08) {
+          const yRaw = preset.fn(x);
+          const yClamped = Math.max(-4.5, Math.min(4.5, yRaw * 0.35));
+          pts.push(new THREE.Vector3(x, yClamped, 0));
+        }
+        const curve = new THREE.CatmullRomCurve3(pts);
+        const tubeGeo = new THREE.TubeGeometry(curve, 120, 0.06, 12, false);
+        const tubeMat = new THREE.MeshStandardMaterial({
+          color: 0x38bdf8,
+          emissive: 0x0284c7,
+          emissiveIntensity: 0.35,
+          roughness: 0.3
+        });
+        curveMesh = new THREE.Mesh(tubeGeo, tubeMat);
+        scene.add(curveMesh);
+
+        // Mark roots on x-axis
+        preset.roots.forEach((r) => {
+          const rMesh = new THREE.Mesh(
+            new THREE.SphereGeometry(0.11, 16, 16),
+            new THREE.MeshBasicMaterial({ color: 0x6ee7b7 })
+          );
+          rMesh.position.set(r, 0, 0);
+          scene.add(rMesh);
+          rootSpheres.push(rMesh);
+        });
+      }
+
+      function updateSlice() {
+        const preset = POLY_PRESETS[activePresetIdx];
+        const rem = preset.fn(currentC);
+        const yVis = Math.max(-4.5, Math.min(4.5, rem * 0.35));
+
+        slicePlane.position.x = currentC;
+        interSphere.position.set(currentC, yVis, 0);
+
+        const isRoot = Math.abs(rem) < 0.01;
+        if (isRoot) {
+          interMat.color.setHex(0x34d399);
+          interMat.emissive.setHex(0x10b981);
+          planeMat.color.setHex(0x34d399);
+        } else {
+          interMat.color.setHex(0xfbbf24);
+          interMat.emissive.setHex(0xd97706);
+          planeMat.color.setHex(0x38bdf8);
+        }
+
+        const posAttr = dropLine.geometry.attributes.position;
+        posAttr.setXYZ(0, currentC, 0, 0);
+        posAttr.setXYZ(1, currentC, yVis, 0);
+        posAttr.needsUpdate = true;
+
+        // Update UI readouts
+        const cBadge = document.getElementById("c-val-badge");
+        const divDisp = document.getElementById("divisor-display");
+        const remDisp = document.getElementById("remainder-display");
+        const statusEl = document.getElementById("factor-status");
+        if (cBadge) cBadge.textContent = `c = ${formatNum(currentC)}`;
+        if (divDisp) {
+          divDisp.textContent = currentC >= 0
+            ? `(x - ${formatNum(currentC)})`
+            : `(x + ${formatNum(Math.abs(currentC))})`;
+        }
+        if (remDisp) {
+          remDisp.textContent = formatNum(rem);
+          remDisp.className = `font-mono-math text-lg font-extrabold ${isRoot ? "text-emerald-400" : "text-amber-300"}`;
+        }
+        if (statusEl) {
+          if (isRoot) {
+            statusEl.className = "rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1.5 text-xs font-semibold text-emerald-300";
+            statusEl.textContent = "✓ R = 0 ဖြစ်သဖြင့် Factor ဖြစ်သည်!";
+          } else {
+            statusEl.className = "rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1.5 text-xs font-semibold text-amber-300";
+            statusEl.textContent = "• R ≠ 0 ဖြစ်သဖြင့် Factor မဟုတ်ပါ";
+          }
+        }
+      }
+
+      function renderQuickRoots() {
+        const container = document.getElementById("quick-roots");
+        if (!container) return;
+        const roots = POLY_PRESETS[activePresetIdx].roots;
+        container.innerHTML = roots.map((r) => `
+          <button type="button" data-root="${r}" class="quick-root-btn rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-mono-math text-xs font-semibold text-emerald-300 hover:bg-emerald-500/25 transition">
+            c = ${r}
+          </button>
+        `).join("");
+        container.querySelectorAll(".quick-root-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const val = parseFloat(btn.getAttribute("data-root"));
+            currentC = val;
+            const slider = document.getElementById("c-slider");
+            if (slider) slider.value = String(val);
+            updateSlice();
+          });
+        });
+      }
+
+      // Pointer drag for 3D orbit
+      let dragging = false;
+      let prevX = 0;
+      let prevY = 0;
+      canvas.addEventListener("pointerdown", (e) => {
+        dragging = true;
+        prevX = e.clientX;
+        prevY = e.clientY;
+        canvas.setPointerCapture(e.pointerId);
+      });
+      canvas.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - prevX;
+        const dy = e.clientY - prevY;
+        prevX = e.clientX;
+        prevY = e.clientY;
+        camTheta -= dx * 0.008;
+        camPhi = Math.max(0.3, Math.min(2.6, camPhi - dy * 0.008));
+        updateCamera();
+      });
+      canvas.addEventListener("pointerup", () => { dragging = false; });
+      canvas.addEventListener("pointercancel", () => { dragging = false; });
+
+      // Slider & preset listeners
+      const slider = document.getElementById("c-slider");
+      if (slider) {
+        slider.addEventListener("input", () => {
+          currentC = parseFloat(slider.value) || 0;
+          updateSlice();
+        });
+      }
+
+      document.querySelectorAll(".preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-preset"));
+          activePresetIdx = idx;
+          currentC = POLY_PRESETS[idx].defaultC;
+          if (slider) slider.value = String(currentC);
+          document.querySelectorAll(".preset-btn").forEach((b, i) => {
+            b.className = i === idx
+              ? "preset-btn rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-semibold text-white transition"
+              : "preset-btn rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition";
+          });
+          rebuildCurve();
+          renderQuickRoots();
+          updateSlice();
+        });
+      });
+
+      const resetBtn = document.getElementById("reset-3d-view");
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+          camTheta = 0.65;
+          camPhi = 1.15;
+          updateCamera();
+        });
+      }
+
+      rebuildCurve();
+      renderQuickRoots();
+      updateSlice();
+
+      function animate() {
+        requestAnimationFrame(animate);
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    // ==========================================
+    // 4. BOOTSTRAP
+    // ==========================================
+    window.addEventListener("DOMContentLoaded", () => {
+      renderFormulas();
+      updateSyntheticDivision();
+      ["syn-a", "syn-b", "syn-d", "syn-e", "syn-c"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("input", updateSyntheticDivision);
+      });
+      init3DVisualizer();
+    });
+  </script>
+</body>
+</html>
